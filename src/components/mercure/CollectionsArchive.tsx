@@ -178,43 +178,58 @@ export default function CollectionsArchive() {
                   ))}
                 </div>
 
-                <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-7 md:gap-y-20 lg:grid-cols-3 xl:gap-x-9">
-                  {visible.map((item, index) => (
-                    <motion.button
-                      type="button"
-                      layout
-                      initial={{ opacity: 0, y: 24 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-                      transition={{ duration: 0.6, delay: Math.min(index % 3, 2) * 0.09 }}
-                      key={item.name}
-                      onClick={() => setSelected(item)}
-                      className="group block min-w-0 text-left"
-                    >
-                      <div className="relative aspect-[4/5] overflow-hidden bg-[#EFE8D9]">
-                        <img
-                          loading="lazy"
-                          src={item.image}
-                          alt={item.name}
-                          className="h-full w-full object-contain p-[7%] transition-transform duration-[1000ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]"
-                        />
-                        <span className="absolute bottom-4 right-4 grid h-9 w-9 place-items-center rounded-full border border-[#855B2B]/20 bg-[#FFF9F1]/90 text-lg text-[#855B2B] opacity-100 transition-all duration-500 group-hover:-rotate-45 group-hover:bg-[#CAA544] group-hover:text-[#1A1A1A] md:opacity-0 md:group-hover:opacity-100">
-                          ↗
-                        </span>
-                      </div>
-                      <div className="mt-4 flex items-start justify-between gap-4 border-t border-[#462B16]/15 pt-4 md:mt-5">
-                        <div className="min-w-0">
-                          <p className="text-[9px] uppercase tracking-[.18em] text-[#855B2B]">{item.kind}</p>
-                          <h2 className="mt-2 font-display text-[clamp(17px,2vw,29px)] font-normal leading-[1.17] tracking-[-.035em]">
-                            {item.name}
-                          </h2>
+                <div className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-9 xl:gap-y-20">
+                  {visible.map((item, index) => {
+                    // Made-to-order products have no published stock quantity or
+                    // fixed price. Never imply a verified inventory or price.
+                    const details = [
+                      ["Object", item.name],
+                      ["Quantity", "Made to order"],
+                      ["Condition", "New"],
+                      ["Price", "On request"],
+                    ] as const;
+                    const archiveNumber = String(products.findIndex((entry) => entry.name === item.name) + 1).padStart(3, "0");
+
+                    return (
+                      <motion.button
+                        type="button"
+                        layout
+                        initial={{ opacity: 0, y: 24 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+                        transition={{ duration: 0.6, delay: Math.min(index % 3, 2) * 0.09 }}
+                        key={item.name}
+                        onClick={() => setSelected(item)}
+                        aria-label={`View details for ${item.name}`}
+                        className="group block min-w-0 text-left"
+                      >
+                        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EFE8D9]">
+                          <img
+                            loading="lazy"
+                            src={item.image}
+                            alt={item.name}
+                            className="h-full w-full object-contain transition-transform duration-[1000ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.035]"
+                          />
                         </div>
-                        <span className="text-[10px] tracking-[.14em] text-[#855B2B]/55">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                      </div>
-                    </motion.button>
-                  ))}
+
+                        <h2 className="mt-4 pb-3 font-display text-[clamp(23px,2.05vw,33px)] font-medium leading-[1.15] tracking-[-.045em] text-[#462B16]">
+                          Archive #{archiveNumber}
+                        </h2>
+
+                        <dl className="border-t border-[#462B16]/70 text-[#462B16]">
+                          {details.map(([label, value]) => (
+                            <div
+                              key={label}
+                              className="grid grid-cols-[minmax(90px,30%)_minmax(0,1fr)] gap-3 border-b border-[#462B16]/65 py-[9px] text-[clamp(13px,1.25vw,17px)] leading-[1.35]"
+                            >
+                              <dt className="font-medium">{label}</dt>
+                              <dd className="min-w-0 break-words font-medium">{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </motion.button>
+                    );
+                  })}
                 </div>
               </div>
             </motion.section>
