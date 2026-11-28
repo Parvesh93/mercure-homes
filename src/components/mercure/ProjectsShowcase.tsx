@@ -79,6 +79,7 @@ export default function ProjectsShowcase() {
   const trackRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
+  const frameSlotRef = useRef<HTMLDivElement>(null);
   const introTextRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [filter, setFilter] = useState("All");
@@ -88,8 +89,9 @@ export default function ProjectsShowcase() {
     const track = trackRef.current;
     const intro = introRef.current;
     const frame = frameRef.current;
+    const slot = frameSlotRef.current;
     const text = introTextRef.current;
-    if (!stage || !track || !intro || !frame || !text) return;
+    if (!stage || !track || !intro || !frame || !slot || !text) return;
 
     registerGsap();
     const mm = gsap.matchMedia();
@@ -105,15 +107,19 @@ export default function ProjectsShowcase() {
 
         gsap.set(track, { x: 0 });
         gsap.set(intro, { autoAlpha: 1 });
-        gsap.set(frame, {
-          width: "min(42vw, 620px)",
-          height: "33vh",
-          left: "50%",
-          top: "53%",
-          xPercent: -50,
-          yPercent: -50,
-          borderRadius: 0,
-        });
+        // Position the animated photograph over an actual slot in the
+        // centered content stack, so the title can never overlap the image.
+        const initialFrame = () => {
+          const bounds = slot.getBoundingClientRect();
+          const host = stage.getBoundingClientRect();
+          return {
+            left: bounds.left - host.left,
+            top: bounds.top - host.top,
+            width: bounds.width,
+            height: bounds.height,
+          };
+        };
+        gsap.set(frame, { ...initialFrame(), xPercent: 0, yPercent: 0 });
         gsap.set(text, { autoAlpha: 1, y: 0 });
 
         const timeline = gsap.timeline({
@@ -148,6 +154,8 @@ export default function ProjectsShowcase() {
           .to(
             frame,
             {
+              left: 0,
+              top: 0,
               width: "100%",
               height: "100%",
               ease: "power2.inOut",
@@ -240,10 +248,34 @@ export default function ProjectsShowcase() {
             className="absolute inset-0 z-30 overflow-hidden bg-[#FFF9F1] text-[#1A1A1A]"
           >
             <div className="pointer-events-none absolute inset-0 bg-[url('/lovable/assets/detail-marble.jpg')] bg-cover bg-center opacity-[0.09]" />
+            {/* The text and image now have separate rows in one centered stack. */}
+            <div
+              ref={introTextRef}
+              className="pointer-events-none relative z-20 mx-auto flex h-full w-full max-w-[820px] flex-col items-center justify-center gap-[clamp(18px,3vh,32px)] px-6 pt-20 pb-8 text-center"
+            >
+              <div className="w-full shrink-0">
+                <p className="text-[10px] uppercase tracking-[.24em] text-[#855B2B]">
+                  Mercure Homes / Selected Projects
+                </p>
+                <h1 className="mt-3 font-display text-[clamp(42px,4.2vw,70px)] leading-[1.12] tracking-[-.055em]">
+                  Designed to <span className="font-accent italic text-[#855B2B]">belong.</span>
+                </h1>
+              </div>
+              <div
+                ref={frameSlotRef}
+                aria-hidden="true"
+                className="w-full max-w-[550px] shrink-0 aspect-[16/9]"
+              />
+              <div className="w-full max-w-[550px] shrink-0 border-t border-[#855B2B]/35 pt-4 text-[14px] leading-[1.65] text-[#462B16]">
+                <p>A collection of spaces shaped by materials, proportion and the way people live.</p>
+                <p className="mt-3 text-[10px] font-semibold uppercase tracking-[.19em] text-[#855B2B]">
+                  Scroll to enter ↓
+                </p>
+              </div>
+            </div>
             <div
               ref={frameRef}
-              className="absolute z-10 overflow-hidden bg-[#EFE8D9] will-change-[width,height]"
-              style={{ width: "min(42vw, 620px)", height: "33vh", left: "50%", top: "53%", transform: "translate(-50%, -50%)" }}
+              className="pointer-events-none absolute z-10 overflow-hidden bg-[#EFE8D9] will-change-[width,height,top,left]"
             >
               <img
                 src={projects[0].image}
@@ -251,25 +283,6 @@ export default function ProjectsShowcase() {
                 className="h-full w-full object-cover"
                 loading="eager"
               />
-            </div>
-            <div
-              ref={introTextRef}
-              className="pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[780px] flex-col items-center justify-between px-8 pb-[8vh] pt-[13vh] text-center"
-            >
-              <div className="flex w-full flex-col items-center">
-                <p className="text-[10px] uppercase tracking-[.27em] text-[#855B2B]">
-                  Mercure Homes / Selected Projects
-                </p>
-                <h1 className="mt-4 max-w-[780px] font-display text-[clamp(48px,5vw,72px)] leading-[1.13] tracking-[-.06em]">
-                  Designed to <span className="font-accent italic text-[#855B2B]">belong.</span>
-                </h1>
-              </div>
-              <div className="flex max-w-[620px] flex-col items-center border-t border-[#855B2B]/35 pt-4 text-[14px] leading-[1.65] text-[#462B16]">
-                <p>A collection of spaces shaped by materials, proportion and the way people live.</p>
-                <p className="mt-3 text-[10px] font-semibold uppercase tracking-[.19em] text-[#855B2B]">
-                  Scroll to enter ↓
-                </p>
-              </div>
             </div>
           </div>
 
