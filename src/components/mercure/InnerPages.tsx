@@ -54,7 +54,7 @@ export function PageFooter() {
 }
 export function InnerLayout({ children }: { children: ReactNode }) {
   const { setIntroDone } = useSite();
-  useEffect(()=>{setIntroDone(true); window.scrollTo({top:0,behavior:"instant"});},[setIntroDone]);
+  useEffect(()=>{setIntroDone(true); window.scrollTo({top:0,behavior:"auto"});},[setIntroDone]);
   return <main className="bg-ivory text-obsidian">{children}<EndBand/><PageFooter/></main>;
 }
 
@@ -136,7 +136,7 @@ const filters=[["all","All"],["modular","Modular"],["lighting","Miraé"],["sculp
 export function CollectionsPage(){
   const {setEnquiryOpen,setEnquirySubject}=useSite();
   const getFilter=()=>{
-    const query=new URLSearchParams(location.search).get("c");
+    const query=typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("c");
     return filters.some(f=>f[0]===query)?query!:"all";
   };
   const [filter,setFilter]=useState(getFilter);
