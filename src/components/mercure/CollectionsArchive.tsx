@@ -296,11 +296,14 @@ export default function CollectionsArchive() {
               role="dialog"
               aria-modal="true"
               aria-label={selected.name}
+              data-lenis-prevent
+              data-lenis-prevent-wheel
+              data-lenis-prevent-touch
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full w-full max-w-[710px] overflow-y-auto bg-[#FFF9F1] p-6 text-[#1A1A1A] sm:p-12"
+              className="h-[100dvh] min-h-0 w-full max-w-[710px] overflow-y-auto overscroll-contain bg-[#FFF9F1] p-6 pb-20 text-[#1A1A1A] [-webkit-overflow-scrolling:touch] [touch-action:pan-y] sm:p-12 sm:pb-20"
             >
               <div className="flex justify-between gap-5">
                 <p className="text-[10px] uppercase tracking-[.18em] text-[#855B2B]">Collection / {selected.kind}</p>
