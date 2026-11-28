@@ -106,8 +106,8 @@ export default function ProjectsShowcase() {
         gsap.set(track, { x: 0 });
         gsap.set(intro, { autoAlpha: 1 });
         gsap.set(frame, {
-          width: "min(56vw, 940px)",
-          height: "43vh",
+          width: "min(20vw, 330px)",
+          height: "52vh",
           left: "50%",
           top: "53%",
           xPercent: -50,
@@ -243,7 +243,7 @@ export default function ProjectsShowcase() {
             <div
               ref={frameRef}
               className="absolute z-10 overflow-hidden bg-[#EFE8D9] will-change-[width,height]"
-              style={{ width: "min(56vw, 940px)", height: "43vh", left: "50%", top: "53%", transform: "translate(-50%, -50%)" }}
+              style={{ width: "min(20vw, 330px)", height: "52vh", left: "50%", top: "53%", transform: "translate(-50%, -50%)" }}
             >
               <img
                 src={projects[0].image}
