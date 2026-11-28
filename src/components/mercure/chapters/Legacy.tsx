@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { STATS } from "../data";
-import { RevealLines } from "../Reveal";
 import { clamp, smoothstep } from "../motion";
 
 const milestones = [
@@ -108,9 +107,13 @@ export function Legacy() {
       <div className="mx-auto max-w-[1680px] px-6 pb-16 pt-16 md:px-12 lg:px-20 lg:pb-24 lg:pt-20">
         <div className="max-w-4xl">
           <p className="type-eyebrow">05 — The SDP Group Legacy</p>
-          <h2 className="mt-3 text-obsidian">
-            <RevealLines lines={["Fifty years of precision,"]} lineClassName="type-h2" />
-            <RevealLines delay={0.1} lines={["now shaping homes."]} lineClassName="type-accent text-bronze" />
+          <h2 className="mt-3 flex flex-col gap-1 text-obsidian">
+            <span className="block font-display text-[clamp(35px,4.4vw,72px)] leading-[1.13] tracking-[-0.05em]">
+              Fifty years of precision,
+            </span>
+            <span className="block font-accent text-[clamp(35px,4.4vw,72px)] italic leading-[1.13] tracking-[-0.04em] text-bronze">
+              now shaping homes.
+            </span>
           </h2>
           <p className="type-body mt-4 max-w-2xl text-obsidian/70">
             Mercure Homes is the residential house of the SDP Group — a family
