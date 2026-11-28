@@ -108,11 +108,13 @@ export default function ProjectsShowcase() {
           },
         });
 
+        // Hold the first panel in place while the circular image opens.
+        // Only start moving the horizontal track after the opening reveal.
         timeline.fromTo(
           track,
           { x: 0 },
-          { x: () => -getTravel(), ease: "none", duration: 1 },
-          0,
+          { x: () => -getTravel(), ease: "none", duration: 0.82 },
+          0.18,
         );
 
         // Animate photographic depth within the same pinned timeline.
@@ -121,12 +123,17 @@ export default function ProjectsShowcase() {
         // A circular opening gives the first project a spatial, gallery-like
         // reveal before the horizontal narrative takes over.
         if (cards[0]) {
-          timeline.fromTo(
-            cards[0],
-            { clipPath: "circle(28% at 50% 50%)" },
-            { clipPath: "circle(150% at 50% 50%)", duration: 0.16, ease: "none" },
-            0,
-          );
+          const firstPhoto = cards[0].querySelector<HTMLElement>("[data-project-photo]");
+          if (firstPhoto) {
+            // Mask only the photograph, NEVER the complete article:
+            // titles and descriptions must remain fully visible.
+            timeline.fromTo(
+              firstPhoto,
+              { clipPath: "circle(28% at 50% 50%)" },
+              { clipPath: "circle(150% at 50% 50%)", duration: 0.18, ease: "none" },
+              0,
+            );
+          }
         }
         cards.forEach((card, index) => {
           const photo = card.querySelector<HTMLElement>("[data-project-photo]");
