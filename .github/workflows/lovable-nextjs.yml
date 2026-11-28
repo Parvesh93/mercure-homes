@@ -4,13 +4,30 @@ on:
     branches:
       - feature/lovable-nextjs
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Bring Lovable photography and product assets into Next.js
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/Parvesh93/mercure-lovable-structure.git "$RUNNER_TEMP/mercure-lovable"
+          mkdir -p public/lovable/assets
+          cp -R "$RUNNER_TEMP/mercure-lovable/src/assets/." public/lovable/assets/
+          git add public/lovable/assets
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Bundle approved Lovable visual assets in Next.js"
+            git push origin HEAD:feature/lovable-nextjs
+          fi
       - run: npm install --no-audit --no-fund
       - run: npm run build
