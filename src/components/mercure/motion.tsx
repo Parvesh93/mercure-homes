@@ -113,22 +113,20 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   }, [introDone, enquiryOpen, ready]);
 
   const scrollTo: ScrollApi["scrollTo"] = (target, opts = {}) => {
-    // Inner-page destinations are real routes, not CSS selectors.
+    // App Router requires a real route transition, not a synthetic popstate.
+    // A full navigation reliably loads the destination server route and resets
+    // chapter-specific ScrollTrigger/Lenis effects between pages.
     if (typeof target === "string" && target.startsWith("/")) {
       const destination = new URL(target, window.location.origin);
-      const current = window.location.pathname + window.location.search;
-      if (current !== destination.pathname + destination.search) {
-        history.pushState(null, "", destination.pathname + destination.search);
-        window.dispatchEvent(new PopStateEvent("popstate"));
+      if (window.location.pathname + window.location.search !== destination.pathname + destination.search) {
+        window.location.assign(destination.pathname + destination.search + destination.hash);
       } else {
-        window.scrollTo({ top: 0, behavior: "instant" });
+        window.scrollTo({ top: 0, behavior: "auto" });
       }
       return;
     }
     if (typeof target === "string" && target.startsWith("#") && window.location.pathname !== "/") {
-      history.pushState(null, "", "/" + target);
-      window.dispatchEvent(new PopStateEvent("popstate"));
-      window.setTimeout(() => document.querySelector(target)?.scrollIntoView({ behavior: "smooth" }), 80);
+      window.location.assign("/" + target);
       return;
     }
     const l = lenisRef.current;
