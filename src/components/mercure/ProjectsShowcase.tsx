@@ -118,6 +118,16 @@ export default function ProjectsShowcase() {
         // Animate photographic depth within the same pinned timeline.
         // One scroll owner prevents nested triggers from fighting pinning.
         const cards = gsap.utils.toArray<HTMLElement>("[data-project-panel]");
+        // A circular opening gives the first project a spatial, gallery-like
+        // reveal before the horizontal narrative takes over.
+        if (cards[0]) {
+          timeline.fromTo(
+            cards[0],
+            { clipPath: "circle(28% at 50% 50%)" },
+            { clipPath: "circle(150% at 50% 50%)", duration: 0.16, ease: "none" },
+            0,
+          );
+        }
         cards.forEach((card, index) => {
           const photo = card.querySelector<HTMLElement>("[data-project-photo]");
           if (!photo) return;
