@@ -310,8 +310,8 @@ export default function CollectionsArchive() {
                 <button type="button" onClick={() => setSelected(null)} aria-label="Close product details" className="text-2xl">×</button>
               </div>
               <h2 className="mt-8 font-display text-[clamp(37px,5vw,67px)] leading-[1.08] tracking-[-.055em]">{selected.name}</h2>
-              <div className="mt-10 aspect-[4/5] max-h-[450px] bg-[#EFE8D9]">
-                <img src={selected.image} alt={selected.name} className="h-full w-full object-contain p-9" />
+              <div className="mt-8 aspect-[4/5] max-h-[450px] overflow-hidden bg-[#EFE8D9]">
+                <img src={selected.image} alt={selected.name} className="h-full w-full object-contain p-2 sm:p-3" />
               </div>
               <p className="mt-10 text-[15px] leading-[1.85] text-[#462B16]/75">{selected.description}</p>
               <p className="mt-6 text-xs leading-7 text-[#462B16]/55">
