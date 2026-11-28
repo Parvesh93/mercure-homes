@@ -82,7 +82,6 @@ export default function ProjectsShowcase() {
   const frameSlotRef = useRef<HTMLDivElement>(null);
   const introTextRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [filter, setFilter] = useState("All");
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -178,12 +177,6 @@ export default function ProjectsShowcase() {
 
     return () => mm.revert();
   }, []);
-
-  const filtered =
-    filter === "All"
-      ? projects
-      : projects.filter((project) => project.category === filter);
-  const categories = ["All", "Residential", "Hospitality", "Turnkey", "Experience Centre"];
 
   return (
     <div className="bg-[#FFF9F1] text-[#1A1A1A]">
@@ -327,45 +320,6 @@ export default function ProjectsShowcase() {
         </div>
       </section>
 
-      <section className="bg-[#FFF9F1] px-6 py-24 md:px-12 lg:px-20">
-        <div className="mx-auto max-w-[1680px]">
-          <div className="flex flex-col gap-6 border-b border-[#462B16]/20 pb-12 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-[10px] uppercase tracking-[.24em] text-[#855B2B]">Selected work</p>
-              <h2 className="mt-6 font-accent text-[clamp(42px,5vw,82px)] italic leading-[1.12]">Explore the collection.</h2>
-            </div>
-            <nav className="flex flex-wrap gap-2" aria-label="Project filters">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setFilter(category)}
-                  aria-pressed={category === filter}
-                  className={"border px-4 py-3 text-[10px] uppercase tracking-[.1em] transition-colors " + (category === filter ? "border-[#855B2B] bg-[#462B16] text-white" : "border-[#462B16]/20 hover:border-[#855B2B]")}
-                >
-                  {category}
-                </button>
-              ))}
-            </nav>
-          </div>
-          <div className="mt-14 grid gap-9 md:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((project) => (
-              <a key={project.slug} href={"/projects/" + project.slug} className="group block">
-                <div className="aspect-[4/3] overflow-hidden bg-[#EFE8D9]">
-                  <img src={project.image} alt={project.name} className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.05]" />
-                </div>
-                <div className="mt-5 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[.13em] text-[#855B2B]">{project.location} · {project.category}</p>
-                    <h3 className="mt-2 font-display text-2xl">{project.name}</h3>
-                  </div>
-                  <span className="text-xl text-[#855B2B]">↗</span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
