@@ -107,8 +107,8 @@ export function AboutPage() {
   </InnerLayout>;
 }
 
-type Item = { name:string; category:string; kind:string; description:string; image:string };
-const products:Item[] = [
+export type Item = { name:string; category:string; kind:string; description:string; image:string };
+export const products:Item[] = [
   ["Marmo Island Kitchen","modular","Kitchen","An island kitchen built around a single slab of stone, engineered for the way a home actually gathers around food.",marble],
   ["Vetro Handleless Kitchen","modular","Kitchen","Clean, handle-free cabinetry in soft-close precision — designed to disappear into the architecture around it.",walnut],
   ["Custodia Walk-In Wardrobe","modular","Wardrobe","A walk-in wardrobe planned around what you actually own, not a standard module stretched to fit.",walnut],
