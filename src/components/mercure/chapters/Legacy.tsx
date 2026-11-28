@@ -48,8 +48,8 @@ export function Legacy() {
   return (
     <section id="legacy" ref={root} data-chapter data-theme="light" className="relative z-40 -mt-[100vh] h-[460vh] bg-ivory shadow-[0_-40px_80px_-20px_oklch(0.215_0_0/0.35)]">
       <div className="marble sticky top-0 h-screen overflow-hidden">
-        <div className="mx-auto grid h-full grid-cols-12 gap-6 px-6 pb-10 pt-28 md:px-12 lg:px-20">
-          <div className="col-span-12 flex flex-col lg:col-span-6">
+        <div className="mx-auto grid h-full grid-cols-12 items-stretch gap-6 px-6 pb-10 pt-28 md:px-12 lg:px-20">
+          <div className="col-span-12 flex min-h-0 flex-col lg:col-span-6">
             <p className="type-eyebrow">05 — The SDP Group Legacy</p>
             <h2 className="mt-5 text-obsidian">
               <RevealLines lines={["Fifty years of precision,"]} lineClassName="type-h2" />
@@ -76,10 +76,12 @@ export function Legacy() {
                 </li>
               ))}
             </ol>
+            <a href="/sdp-group" className="mt-7 inline-flex w-fit border-b border-ochre pb-2 text-xs uppercase tracking-[.18em] text-bronze">
+              Discover the SDP Group ↗
+            </a>
           </div>
 
-          <a href="/sdp-group" className="col-span-12 mt-6 w-fit border-b border-ochre pb-2 text-xs uppercase tracking-[.18em] text-bronze">Discover the SDP Group ↗</a>
-          <div className="relative col-span-12 hidden lg:col-span-5 lg:col-start-8 lg:block">
+          <div className="relative col-span-12 min-h-[240px] overflow-hidden lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:block lg:h-[min(68vh,720px)] lg:self-center">
             <div className="absolute inset-0">
               {STATS.map((s, i) => (
                 <div
