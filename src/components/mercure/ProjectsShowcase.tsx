@@ -106,8 +106,8 @@ export default function ProjectsShowcase() {
         gsap.set(track, { x: 0 });
         gsap.set(intro, { autoAlpha: 1 });
         gsap.set(frame, {
-          width: "min(20vw, 330px)",
-          height: "52vh",
+          width: "min(42vw, 620px)",
+          height: "33vh",
           left: "50%",
           top: "53%",
           xPercent: -50,
@@ -243,7 +243,7 @@ export default function ProjectsShowcase() {
             <div
               ref={frameRef}
               className="absolute z-10 overflow-hidden bg-[#EFE8D9] will-change-[width,height]"
-              style={{ width: "min(20vw, 330px)", height: "52vh", left: "50%", top: "53%", transform: "translate(-50%, -50%)" }}
+              style={{ width: "min(42vw, 620px)", height: "33vh", left: "50%", top: "53%", transform: "translate(-50%, -50%)" }}
             >
               <img
                 src={projects[0].image}
@@ -254,13 +254,13 @@ export default function ProjectsShowcase() {
             </div>
             <div
               ref={introTextRef}
-              className="pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1680px] flex-col items-center justify-between px-12 pb-[5vh] pt-[12vh] text-center lg:px-20"
+              className="pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[780px] flex-col items-center justify-between px-8 pb-[8vh] pt-[13vh] text-center"
             >
               <div className="flex w-full flex-col items-center">
                 <p className="text-[10px] uppercase tracking-[.27em] text-[#855B2B]">
                   Mercure Homes / Selected Projects
                 </p>
-                <h1 className="mt-4 max-w-[1100px] font-display text-[clamp(54px,5.7vw,94px)] leading-[1.13] tracking-[-.06em]">
+                <h1 className="mt-4 max-w-[780px] font-display text-[clamp(48px,5vw,72px)] leading-[1.13] tracking-[-.06em]">
                   Designed to <span className="font-accent italic text-[#855B2B]">belong.</span>
                 </h1>
               </div>
