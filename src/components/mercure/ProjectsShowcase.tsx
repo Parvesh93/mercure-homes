@@ -184,7 +184,7 @@ export default function ProjectsShowcase() {
         <div
           id="project-journey"
           ref={stageRef}
-          className="relative hidden h-[100svh] w-full overflow-hidden bg-[#1A1A1A] lg:block"
+          className="relative hidden h-[100svh] w-full overflow-hidden bg-[#1A1A1A] lg:block motion-reduce:lg:hidden"
         >
           <div ref={trackRef} className="relative flex h-full w-max will-change-transform">
             {projects.map((project, index) => (
@@ -286,7 +286,7 @@ export default function ProjectsShowcase() {
         </div>
 
         {/* Small screens & reduced-motion desktop: readable normal-flow version. */}
-        <div className="bg-[#FFF9F1] px-6 pb-20 pt-40 md:px-12 lg:hidden">
+        <div className="bg-[#FFF9F1] px-6 pb-20 pt-40 md:px-12 lg:hidden motion-reduce:lg:block">
           <p className="text-[11px] uppercase tracking-[.22em] text-[#855B2B]">
             Mercure Homes / Selected Projects
           </p>
