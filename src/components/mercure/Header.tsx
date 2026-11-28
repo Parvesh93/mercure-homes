@@ -69,7 +69,7 @@ export function Header() {
             overHero ? "h-24" : "h-16",
           )}
         >
-          <a href="#top" onClick={(e) => (e.preventDefault(), go("#top"))} className="shrink-0">
+          <a href="#top" onClick={(e) => (e.preventDefault(), go(window.location.pathname === "/" ? "#top" : "/"))} className="shrink-0">
             <Logo className={lightText ? "!text-ivory" : "!text-obsidian"} />
           </a>
 
