@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-const closing = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/project-shriyaamvita.jpg";
+const closing = "/lovable/assets/project-shriyaamvita.jpg";
 import { Logo } from "../Logo";
 import { CHAPTERS, CONTACT, PAGES } from "../data";
 import { RevealLines } from "../Reveal";

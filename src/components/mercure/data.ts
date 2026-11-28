@@ -2,18 +2,18 @@
  * Homepage content. Copy from the Design Flow / Content Draft where available.
  * Items marked PLACEHOLDER are clearly replaceable.
  */
-const shriyaamvita = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/project-shriyaamvita.jpg";
-const helloBali = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/project-hello-bali.jpg";
-const dMarble = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/detail-marble.jpg";
-const dWalnut = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/detail-walnut.jpg";
-const dBrass = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/detail-brass.jpg";
-const dLinen = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/detail-linen.jpg";
-const dTeak = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/detail-teak.jpg";
-const dStone = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/detail-stone.jpg";
-const lFoundry = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/legacy-foundry.jpg";
-const lQuarry = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/legacy-quarry.jpg";
-const lMachine = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/legacy-machine.jpg";
-const lExperience = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/legacy-experience.jpg";
+const shriyaamvita = "/lovable/assets/project-shriyaamvita.jpg";
+const helloBali = "/lovable/assets/project-hello-bali.jpg";
+const dMarble = "/lovable/assets/detail-marble.jpg";
+const dWalnut = "/lovable/assets/detail-walnut.jpg";
+const dBrass = "/lovable/assets/detail-brass.jpg";
+const dLinen = "/lovable/assets/detail-linen.jpg";
+const dTeak = "/lovable/assets/detail-teak.jpg";
+const dStone = "/lovable/assets/detail-stone.jpg";
+const lFoundry = "/lovable/assets/legacy-foundry.jpg";
+const lQuarry = "/lovable/assets/legacy-quarry.jpg";
+const lMachine = "/lovable/assets/legacy-machine.jpg";
+const lExperience = "/lovable/assets/legacy-experience.jpg";
 export const CHAPTERS = [
   { id: "top", num: "01", name: "Entrance" },
   { id: "statement", num: "02", name: "Statement" },

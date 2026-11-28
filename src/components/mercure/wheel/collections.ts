@@ -1,13 +1,13 @@
-const objMirae = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/obj-mirae.webp";
-const objSculpt = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/obj-sculpt.webp";
-const objTerrain = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/obj-terrain.webp";
-const objModular = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/obj-modular.webp";
-const objTurnkey = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/obj-turnkey.webp";
-const lineMirae = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/line-mirae.webp";
-const lineSculpt = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/line-sculpt.webp";
-const lineTerrain = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/line-terrain.webp";
-const lineModular = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/line-modular.webp";
-const lineTurnkey = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/line-turnkey.webp";
+const objMirae = "/lovable/assets/obj-mirae.webp";
+const objSculpt = "/lovable/assets/obj-sculpt.webp";
+const objTerrain = "/lovable/assets/obj-terrain.webp";
+const objModular = "/lovable/assets/obj-modular.webp";
+const objTurnkey = "/lovable/assets/obj-turnkey.webp";
+const lineMirae = "/lovable/assets/line-mirae.webp";
+const lineSculpt = "/lovable/assets/line-sculpt.webp";
+const lineTerrain = "/lovable/assets/line-terrain.webp";
+const lineModular = "/lovable/assets/line-modular.webp";
+const lineTurnkey = "/lovable/assets/line-turnkey.webp";
 export type CollectionId = "mirae" | "sculpt" | "terrain" | "modular" | "turnkey";
 
 export type Collection = {

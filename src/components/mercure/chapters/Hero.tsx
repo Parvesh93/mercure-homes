@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-const hero = "https://raw.githubusercontent.com/Parvesh93/mercure-lovable-structure/main/src/assets/hero-film.jpg";
+const hero = "/lovable/assets/hero-film.jpg";
 import { RevealLines } from "../Reveal";
 import { EASE, useSite } from "../motion";
 
