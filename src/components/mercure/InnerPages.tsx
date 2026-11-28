@@ -139,7 +139,8 @@ export function CollectionsPage(){
     const query=typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("c");
     return filters.some(f=>f[0]===query)?query!:"all";
   };
-  const [filter,setFilter]=useState(getFilter);
+  const [filter,setFilter]=useState("all");
+  useEffect(()=>{setFilter(getFilter())},[]);
   const [selected,setSelected]=useState<Item|null>(null);
   const [photo,setPhoto]=useState(0);
   useEffect(()=>{const fn=()=>setFilter(getFilter());window.addEventListener("popstate",fn);return()=>window.removeEventListener("popstate",fn)},[]);
