@@ -106,10 +106,10 @@ export default function ProjectsShowcase() {
         gsap.set(track, { x: 0 });
         gsap.set(intro, { autoAlpha: 1 });
         gsap.set(frame, {
-          width: "42vw",
-          height: "58vh",
+          width: "min(56vw, 940px)",
+          height: "43vh",
           left: "50%",
-          top: "50%",
+          top: "53%",
           xPercent: -50,
           yPercent: -50,
           borderRadius: 0,
@@ -243,7 +243,7 @@ export default function ProjectsShowcase() {
             <div
               ref={frameRef}
               className="absolute z-10 overflow-hidden bg-[#EFE8D9] will-change-[width,height]"
-              style={{ width: "42vw", height: "58vh", left: "50%", top: "50%", transform: "translate(-50%, -50%)" }}
+              style={{ width: "min(56vw, 940px)", height: "43vh", left: "50%", top: "53%", transform: "translate(-50%, -50%)" }}
             >
               <img
                 src={projects[0].image}
@@ -254,19 +254,19 @@ export default function ProjectsShowcase() {
             </div>
             <div
               ref={introTextRef}
-              className="pointer-events-none absolute inset-0 z-20 mx-auto flex max-w-[1680px] flex-col justify-between px-12 pb-[10vh] pt-[15vh] lg:px-20"
+              className="pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1680px] flex-col items-center justify-between px-12 pb-[5vh] pt-[12vh] text-center lg:px-20"
             >
-              <div>
-                <p className="text-[11px] uppercase tracking-[.28em] text-[#855B2B]">
+              <div className="flex w-full flex-col items-center">
+                <p className="text-[10px] uppercase tracking-[.27em] text-[#855B2B]">
                   Mercure Homes / Selected Projects
                 </p>
-                <h1 className="mt-7 max-w-[1200px] font-display text-[clamp(70px,9vw,150px)] leading-[1.08] tracking-[-.065em]">
+                <h1 className="mt-4 max-w-[1100px] font-display text-[clamp(54px,5.7vw,94px)] leading-[1.13] tracking-[-.06em]">
                   Designed to <span className="font-accent italic text-[#855B2B]">belong.</span>
                 </h1>
               </div>
-              <div className="ml-auto max-w-[300px] border-t border-[#855B2B]/45 pt-5 text-[14px] leading-[1.85] text-[#462B16]">
-                A collection of spaces shaped by materials, proportion and the way people live.
-                <p className="mt-5 text-[10px] font-semibold uppercase tracking-[.19em] text-[#855B2B]">
+              <div className="flex max-w-[620px] flex-col items-center border-t border-[#855B2B]/35 pt-4 text-[14px] leading-[1.65] text-[#462B16]">
+                <p>A collection of spaces shaped by materials, proportion and the way people live.</p>
+                <p className="mt-3 text-[10px] font-semibold uppercase tracking-[.19em] text-[#855B2B]">
                   Scroll to enter ↓
                 </p>
               </div>
