@@ -13,9 +13,10 @@ import { Legacy } from "./chapters/Legacy";
 import { Process } from "./chapters/Process";
 import { Testimonials } from "./chapters/Testimonials";
 import { Begin } from "./chapters/Begin";
-import { AboutPage, CollectionsPage, InnerLayout } from "./InnerPages";
+import { AboutPage, InnerLayout } from "./InnerPages";
+import CollectionsArchive from "./CollectionsArchive";
 import ProjectsShowcase from "./ProjectsShowcase";
-import { ProjectsPage, ProjectDetailPage, ProcessPage, TeamPage, SDPGroupPage, ContactPage } from "./InnerStories";
+import { ProjectDetailPage, ProcessPage, TeamPage, SDPGroupPage, ContactPage } from "./InnerStories";
 
 type Page = "home" | "about" | "collections" | "projects" | "project" | "process" | "team" | "sdp-group" | "contact";
 export default function NextExperience({ page = "home", slug }: { page?: Page; slug?: string }) {
