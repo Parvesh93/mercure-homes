@@ -104,7 +104,7 @@ export function Legacy() {
       data-theme="light"
       className="marble relative z-40 bg-ivory text-obsidian"
     >
-      <div className="mx-auto max-w-[1680px] px-6 pb-16 pt-16 md:px-12 lg:px-20 lg:pb-24 lg:pt-20">
+      <div className="mx-auto max-w-[1680px] px-6 pb-28 pt-16 md:px-12 lg:px-20 lg:pb-48 lg:pt-20">
         <div className="max-w-4xl">
           <p className="type-eyebrow">05 — The SDP Group Legacy</p>
           <h2 className="mt-3 flex flex-col gap-1 text-obsidian">
@@ -137,7 +137,7 @@ export function Legacy() {
                 ref={(element) => {
                   milestoneRefs.current[index] = element;
                 }}
-                className="relative flex min-h-[44vh] flex-col justify-center border-b border-obsidian/10 py-8 last:border-0 lg:min-h-[56vh]"
+                className="relative flex min-h-[44vh] flex-col justify-center border-b border-obsidian/10 py-8 last:border-0 last:pb-20 lg:min-h-[56vh] lg:last:pb-32"
               >
                 <span
                   aria-hidden="true"
