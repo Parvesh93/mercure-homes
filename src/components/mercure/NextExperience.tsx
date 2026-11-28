@@ -30,7 +30,7 @@ export default function NextExperience({ page = "home", slug }: { page?: Page; s
           <Hero /><Statement /><CollectionsWheel /><Projects /><Legacy /><Process /><Testimonials /><Begin />
         </main>
       ) : page === "about" ? <AboutPage />
-        : page === "collections" ? <CollectionsPage />
+        : page === "collections" ? <CollectionsArchive />
         : page === "projects" ? <InnerLayout><ProjectsShowcase /></InnerLayout>
         : page === "project" ? <ProjectDetailPage slug={slug ?? ""} />
         : page === "process" ? <ProcessPage />
