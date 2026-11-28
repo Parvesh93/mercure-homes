@@ -105,21 +105,21 @@ export function Legacy() {
       data-theme="light"
       className="marble relative z-40 bg-ivory text-obsidian"
     >
-      <div className="mx-auto max-w-[1680px] px-6 pb-24 pt-28 md:px-12 lg:px-20 lg:pb-36 lg:pt-36">
+      <div className="mx-auto max-w-[1680px] px-6 pb-16 pt-16 md:px-12 lg:px-20 lg:pb-24 lg:pt-20">
         <div className="max-w-4xl">
           <p className="type-eyebrow">05 — The SDP Group Legacy</p>
-          <h2 className="mt-5 text-obsidian">
+          <h2 className="mt-3 text-obsidian">
             <RevealLines lines={["Fifty years of precision,"]} lineClassName="type-h2" />
             <RevealLines delay={0.1} lines={["now shaping homes."]} lineClassName="type-accent text-bronze" />
           </h2>
-          <p className="type-body mt-7 max-w-2xl text-obsidian/70">
+          <p className="type-body mt-4 max-w-2xl text-obsidian/70">
             Mercure Homes is the residential house of the SDP Group — a family
             of engineers, machine makers and material specialists. That
             discipline lives in every joint, every finish, every detail.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-[7vw]">
+        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-[5vw]">
           {/* Left: real vertically scrolling milestone timeline */}
           <ol className="relative ml-2 border-l border-ochre/25 pl-8 md:pl-12 lg:pl-14">
             <div
@@ -134,7 +134,7 @@ export function Legacy() {
                 ref={(element) => {
                   milestoneRefs.current[index] = element;
                 }}
-                className="relative flex min-h-[65vh] flex-col justify-center border-b border-obsidian/10 py-16 last:border-0 lg:min-h-[77vh]"
+                className="relative flex min-h-[44vh] flex-col justify-center border-b border-obsidian/10 py-8 last:border-0 lg:min-h-[56vh]"
               >
                 <span
                   aria-hidden="true"
@@ -146,13 +146,13 @@ export function Legacy() {
                 <p className="type-eyebrow text-bronze">
                   {String(index + 1).padStart(2, "0")} / {String(milestones.length).padStart(2, "0")}
                 </p>
-                <p className="mt-5 font-accent text-[clamp(64px,8vw,128px)] leading-none text-bronze">
+                <p className="mt-3 font-accent text-[clamp(64px,8vw,128px)] leading-none text-bronze">
                   {milestone.year}
                 </p>
-                <h3 className="mt-5 max-w-xl font-display text-[clamp(29px,3vw,48px)] leading-[1.12] tracking-[-0.04em]">
+                <h3 className="mt-3 max-w-xl font-display text-[clamp(29px,3vw,48px)] leading-[1.12] tracking-[-0.04em]">
                   {milestone.title}
                 </h3>
-                <p className="type-body mt-6 max-w-lg text-obsidian/70">
+                <p className="type-body mt-4 max-w-lg text-obsidian/70">
                   {milestone.description}
                 </p>
 
