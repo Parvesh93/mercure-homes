@@ -13,7 +13,8 @@ import { Legacy } from "./chapters/Legacy";
 import { Process } from "./chapters/Process";
 import { Testimonials } from "./chapters/Testimonials";
 import { Begin } from "./chapters/Begin";
-import { AboutPage, CollectionsPage } from "./InnerPages";
+import { AboutPage, CollectionsPage, InnerLayout } from "./InnerPages";
+import ProjectsShowcase from "./ProjectsShowcase";
 import { ProjectsPage, ProjectDetailPage, ProcessPage, TeamPage, SDPGroupPage, ContactPage } from "./InnerStories";
 
 type Page = "home" | "about" | "collections" | "projects" | "project" | "process" | "team" | "sdp-group" | "contact";
@@ -30,7 +31,7 @@ export default function NextExperience({ page = "home", slug }: { page?: Page; s
         </main>
       ) : page === "about" ? <AboutPage />
         : page === "collections" ? <CollectionsPage />
-        : page === "projects" ? <ProjectsPage />
+        : page === "projects" ? <InnerLayout><ProjectsShowcase /></InnerLayout>
         : page === "project" ? <ProjectDetailPage slug={slug ?? ""} />
         : page === "process" ? <ProcessPage />
         : page === "team" ? <TeamPage />
