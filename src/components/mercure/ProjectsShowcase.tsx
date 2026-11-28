@@ -115,32 +115,18 @@ export default function ProjectsShowcase() {
           0,
         );
 
-        // Each image expands from a framed view into a cinematic scene.
+        // Animate photographic depth within the same pinned timeline.
+        // One scroll owner prevents nested triggers from fighting pinning.
         const cards = gsap.utils.toArray<HTMLElement>("[data-project-panel]");
         cards.forEach((card, index) => {
           const photo = card.querySelector<HTMLElement>("[data-project-photo]");
-          const copy = card.querySelector<HTMLElement>("[data-project-copy]");
-          if (!photo || !copy) return;
-
-          const frame = index / (projects.length - 1);
-          const windowSize = 1 / (projects.length - 1);
-
-          gsap.fromTo(
-            photo,
-            { scale: 1.10 },
-            {
-              scale: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: stage,
-                start: () => stage.getBoundingClientRect().top + window.scrollY + frame * Math.max(window.innerHeight * (projects.length - 1) * 0.9, getTravel()),
-                end: () => stage.getBoundingClientRect().top + window.scrollY + (frame + windowSize) * Math.max(window.innerHeight * (projects.length - 1) * 0.9, getTravel()),
-                scrub: true,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-          gsap.set(copy, { opacity: 1 });
+          if (!photo) return;
+          gsap.set(photo, { scale: 1.055 });
+          timeline.to(photo, {
+            scale: 1,
+            ease: "none",
+            duration: 1 / (projects.length - 1),
+          }, index / (projects.length - 1));
         });
       }, section);
       return () => context.revert();
@@ -153,7 +139,7 @@ export default function ProjectsShowcase() {
   const categories = ["All", "Residential", "Hospitality", "Turnkey", "Experience Centre"];
 
   return (
-    <main className="bg-[#FFF9F1] text-[#1A1A1A]">
+    <div className="bg-[#FFF9F1] text-[#1A1A1A]">
       <section
         ref={sectionRef}
         className="relative isolate overflow-hidden"
@@ -273,6 +259,6 @@ export default function ProjectsShowcase() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
