@@ -73,22 +73,6 @@ export function Header() {
             <Logo className={lightText ? "!text-ivory" : "!text-obsidian"} />
           </a>
 
-          <nav className="hidden items-center gap-7 xl:flex" aria-label="Primary">
-            {PAGES.map((p) => (
-              <a
-                key={p.label}
-                href={p.href}
-                onClick={(e) => (e.preventDefault(), go(p.href))}
-                className={cn(
-                  "link-underline type-small text-[0.78rem] uppercase tracking-[0.14em] transition-colors duration-300",
-                  lightText ? "!text-ivory/85 hover:!text-ivory" : "!text-obsidian/80 hover:!text-obsidian",
-                )}
-              >
-                {p.label}
-              </a>
-            ))}
-          </nav>
-
           <div className="flex items-center gap-5">
             <button
               onClick={() => setEnquiryOpen(true)}
