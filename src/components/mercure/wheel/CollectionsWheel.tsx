@@ -114,7 +114,9 @@ export function CollectionsWheel() {
   }, []);
 
   const rotation = -active * (360 / TOTAL);
-  const modeTransform = "rotateX(23deg) rotateY(53deg)";
+  // Keep the architectural guide circular and tilt only the inner orbit plane.
+  // A steep X tilt flattens the ring; Z tilt raises its right side, matching the approved reference.
+  const modeTransform = "rotateZ(-20deg) rotateX(65deg)";
 
   return (
     <section
