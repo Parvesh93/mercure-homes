@@ -15,19 +15,15 @@ export type ProductMedia =
 //   { type: "image", src: "/images/products/marmo/detail.jpg" },
 //   { type: "video", src: "/videos/products/marmo.mp4", poster: "/images/products/marmo/front.jpg" },
 // ],
-// Demo stock film is deliberately labeled. Replace with approved client footage.
-// Source: Pexels / Owen Mathias, video 34955049 (free stock license).
-// The URL redirects to Pexels' downloadable MP4; a fallback poster is shown
-// if the remote provider blocks playback. No Mercure product claim is implied.
-export const productGalleries: Record<string, ProductMedia[]> = {
+// Sample footage is served locally from this repository and is for layout\n// demonstration only; replace it with approved product-specific video.\nexport const productGalleries: Record<string, ProductMedia[]> = {
   "Sculpt Sofa": [
     { type: "image", src: "/lovable/assets/detail-linen.jpg", alt: "Upholstery fabric detail" },
     { type: "image", src: "/lovable/assets/detail-walnut.jpg", alt: "Walnut finish study" },
     {
       type: "video",
-      src: "https://www.pexels.com/download/video/34955049/",
+      src: "/videos/about/experience-centre.mp4",
       poster: "/lovable/assets/project-shriyaamvita.jpg",
-      alt: "Stock interior video — visual reference only, not a Mercure Homes product",
+      alt: "Sample interior video — not the actual Sculpt Sofa product",
     },
   ],
 };
@@ -130,6 +126,9 @@ export default function ProductMediaSlider({ item, className = "", onOpen, eager
                   src={active.src}
                   poster={active.poster}
                   controls
+                  autoPlay
+                  muted
+                  loop
                   playsInline
                   preload="metadata"
                   onError={() => setVideoFailed(true)}
@@ -138,7 +137,7 @@ export default function ProductMediaSlider({ item, className = "", onOpen, eager
                 />
               )}
               <span className="pointer-events-none absolute left-3 top-3 bg-[#FFF9F1]/90 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#462B16]">
-                Stock video · Demo only
+                Sample video · Demo only
               </span>
             </div>
           ) : onOpen ? (
