@@ -15,7 +15,9 @@ export type ProductMedia =
 //   { type: "image", src: "/images/products/marmo/detail.jpg" },
 //   { type: "video", src: "/videos/products/marmo.mp4", poster: "/images/products/marmo/front.jpg" },
 // ],
-// Sample footage is served locally from this repository and is for layout\n// demonstration only; replace it with approved product-specific video.\nexport const productGalleries: Record<string, ProductMedia[]> = {
+// Sample footage is served locally from this repository and is for layout
+// demonstration only; replace it with approved product-specific video.
+export const productGalleries: Record<string, ProductMedia[]> = {
   "Sculpt Sofa": [
     { type: "image", src: "/lovable/assets/detail-linen.jpg", alt: "Upholstery fabric detail" },
     { type: "image", src: "/lovable/assets/detail-walnut.jpg", alt: "Walnut finish study" },
