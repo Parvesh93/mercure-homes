@@ -111,12 +111,162 @@ const milestones=[
  ["2023","Mercure Homes","Bengaluru, Karnataka","The culmination of the legacy — where the timeless beauty of natural stone meets the precision of the Group's machines, in bespoke interiors for the home.",heroPhoto],
 ] as const;
 export function SDPGroupPage(){
- return <InnerLayout>
- <PageHero eyebrow="The SDP Group" title="A legacy of precision, a future of beauty." lead="From a 1972 iron foundry to Mercure Homes in 2023 — a journey through stone, machines and interior design." dark/>
- <section className="bg-obsidian py-24 text-ivory"><div className={frame}><p className={eyebrow}>1972 — 2023</p><div className="relative mt-14 border-l border-ochre/50 pl-7 md:ml-[50%] md:pl-16">{milestones.map(([year,name,place,description,image],i)=><motion.article {...rise} key={year} className={"relative mb-24 max-w-[680px] last:mb-0 "+(i%2===0?"md:-ml-[85%] md:pr-10":"")}><span className="absolute -left-[34px] top-5 h-3 w-3 rounded-full border border-ochre bg-obsidian md:-left-[70px]"/><p className="font-accent text-[clamp(48px,6vw,95px)] leading-none text-ochre">{year}</p><h2 className="mt-5 font-display text-[clamp(26px,3vw,43px)]">{name}</h2><p className={eyebrow+" mt-4"}>{place}</p><p className="mt-6 text-[15px] leading-8 text-ivory/75">{description}</p><img src={image} alt={name+" historical visual reference"} className="mt-9 h-[290px] w-full object-cover md:h-[350px]"/></motion.article>)}</div></div></section>
- <section className={frame+" grid gap-12 py-24 md:grid-cols-2 md:py-32"}>{[["SDP Machines","Precision engineering and stone-processing machinery.",machine,"https://www.youtube.com/watch?v=q5CbyGRPTyM","https://sdpmachines.com"],["SDP Stones","International stone sourced from thirty-eight countries.",quarry,"https://www.youtube.com/watch?v=aud6STneDJg","https://sdpstones.com"]].map(([name,description,image,video,link])=><div key={name}><img src={image} alt="" className="aspect-video w-full object-cover"/><p className={eyebrow+" mt-6"}>The SDP Group</p><h2 className="mt-4 font-display text-4xl">{name}</h2><p className={copy+" mt-4"}>{description}</p><div className="mt-7 flex flex-wrap gap-6 text-xs uppercase tracking-[.16em]"><a className="border-b border-ochre pb-2" href={video} target="_blank" rel="noreferrer">Watch film ↗</a><a className="border-b border-ochre pb-2" href={link} target="_blank" rel="noreferrer">Visit website ↗</a></div></div>)}</section>
- <section className="bg-alabaster py-24"><div className={frame+" grid gap-12 lg:grid-cols-2"}><div><p className={eyebrow}>The material bridge</p><h2 className={display+" mt-6"}>Stone becomes <em className="font-accent italic text-bronze">home.</em></h2><p className={copy+" mt-7 max-w-xl"}>The same Italian and international marbles we import through SDP Stones, we use in your home.</p><a href="/collections" className="mt-9 inline-block border-b border-ochre pb-3 text-xs uppercase tracking-[.17em]">Explore collections ↗</a></div><img src={marble} alt="Natural marble" className="aspect-[4/3] w-full object-cover"/></div></section>
- </InnerLayout>;
+  const [activeMilestone, setActiveMilestone] = useState(0);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const milestoneRefs = useRef<(HTMLElement | null)[]>([]);
+  const fillRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let frameId = 0;
+    const update = () => {
+      frameId = 0;
+      const milestonesOnPage = milestoneRefs.current;
+      if (!milestonesOnPage[0] || !milestonesOnPage[milestonesOnPage.length - 1]) return;
+
+      // The progress highlight follows the viewport's reading line,
+      // measured against the actual positions of the milestone dots.
+      const probe = window.innerHeight * 0.45;
+      const markers = milestonesOnPage.map((node) => {
+        if (!node) return 0;
+        const rect = node.getBoundingClientRect();
+        return rect.top + 48;
+      });
+      const first = markers[0];
+      const last = markers[markers.length - 1];
+      const progress = Math.max(0, Math.min(1, (probe - first) / Math.max(1, last - first)));
+
+      if (fillRef.current) fillRef.current.style.transform = `scaleY(${progress})`;
+
+      let current = 0;
+      markers.forEach((position, index) => {
+        if (position <= probe) current = index;
+      });
+      setActiveMilestone((previous) => previous === current ? previous : current);
+    };
+    const requestUpdate = () => {
+      if (!frameId) frameId = window.requestAnimationFrame(update);
+    };
+    requestUpdate();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    return () => {
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
+  }, []);
+
+  return <InnerLayout>
+    <PageHero eyebrow="The SDP Group" title="A legacy of precision, a future of beauty." lead="From a 1972 iron foundry to Mercure Homes in 2023 — a journey through stone, machines and interior design." dark/>
+
+    <section data-chapter data-theme="dark" className="relative bg-obsidian py-20 text-ivory md:py-28">
+      <div className={frame}>
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-5 border-b border-ivory/15 pb-7 md:mb-16">
+          <p className={eyebrow}>01 — Our journey</p>
+          <p className="text-[11px] uppercase tracking-[.2em] text-ivory/45">1972 — 2023 · Six milestones</p>
+        </div>
+
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-[7vw]">
+          <div className="lg:sticky lg:top-[clamp(90px,13vh,150px)]">
+            <div className="max-w-[590px]">
+              <p className="text-[11px] uppercase tracking-[.2em] text-ochre">The story of SDP</p>
+              <h2 className="mt-4 font-display text-[clamp(38px,4vw,70px)] leading-[1.12] tracking-[-.05em]">
+                Built on <span className="font-accent italic text-ochre">precision.</span>
+              </h2>
+              <p className="mt-5 max-w-[500px] text-[15px] leading-[1.85] text-ivory/65">
+                From engineering and stone to considered interiors. Explore the moments that shaped the Group.
+              </p>
+            </div>
+
+            <div className="relative mt-8 hidden aspect-[5/4] overflow-hidden bg-walnut lg:block">
+              {milestones.map((milestone, index) => (
+                <img
+                  key={milestone[0]}
+                  src={milestone[4]}
+                  alt={milestone[1]}
+                  loading="lazy"
+                  className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out ${index === activeMilestone ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"}`}
+                />
+              ))}
+              <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ochre/20"/>
+            </div>
+            <div className="mt-4 hidden items-center justify-between gap-4 lg:flex">
+              <span className="text-[11px] tracking-[.12em] text-ivory/50">{milestones[activeMilestone][1]}</span>
+              <span className="font-accent text-2xl italic text-ochre">{milestones[activeMilestone][0]}</span>
+            </div>
+          </div>
+
+          <div ref={timelineRef} className="relative pl-8 md:pl-12">
+            {/* All elements reference the same axis: no negative dot offsets. */}
+            <div aria-hidden="true" className="pointer-events-none absolute bottom-[48px] left-0 top-[48px] w-px bg-ochre/25">
+              <div ref={fillRef} className="h-full w-[2px] origin-top scale-y-0 bg-ochre shadow-[0_0_12px_rgba(202,165,68,.28)] will-change-transform"/>
+            </div>
+            {milestones.map(([year,name,place,description,image],index) => (
+              <motion.article
+                key={year}
+                ref={(element) => { milestoneRefs.current[index] = element; }}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.65, ease: [.22,1,.36,1] }}
+                className="relative min-h-[45vh] border-b border-ivory/15 pb-12 pt-12 last:min-h-[38vh] last:border-0 lg:min-h-[57vh]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-8 top-[42px] z-10 h-[13px] w-[13px] -translate-x-1/2 rounded-full border-2 border-ochre transition-[background-color,box-shadow] duration-500 md:-left-12 ${activeMilestone >= index ? "bg-ochre shadow-[0_0_14px_rgba(202,165,68,.3)]" : "bg-obsidian"}`}
+                />
+                <p className="text-[10px] uppercase tracking-[.2em] text-ochre">
+                  {String(index + 1).padStart(2, "0")} / {String(milestones.length).padStart(2, "0")}
+                </p>
+                <p className="mt-5 font-accent text-[clamp(56px,7vw,112px)] leading-[.95] text-ochre">{year}</p>
+                <h3 className="mt-5 max-w-[650px] font-display text-[clamp(27px,3.3vw,47px)] leading-[1.15] tracking-[-.04em]">{name}</h3>
+                <p className="mt-4 text-[10px] uppercase tracking-[.2em] text-ochre/80">{place}</p>
+                <p className="mt-5 max-w-[590px] text-[15px] leading-[1.85] text-ivory/70 md:text-[16px]">{description}</p>
+                <img
+                  src={image}
+                  alt={name}
+                  loading="lazy"
+                  className="mt-7 aspect-[4/3] w-full object-cover lg:hidden"
+                />
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-chapter data-theme="light" className={frame+" grid gap-12 py-20 md:grid-cols-2 md:py-28"}>
+      {[
+        ["SDP Machines","Precision engineering and stone-processing machinery.",machine,"https://www.youtube.com/watch?v=q5CbyGRPTyM","https://sdpmachines.com"],
+        ["SDP Stones","International stone sourced from thirty-eight countries.",quarry,"https://www.youtube.com/watch?v=aud6STneDJg","https://sdpstones.com"]
+      ].map(([name,description,image,video,link],index)=>(
+        <motion.div key={name} {...rise} className="min-w-0">
+          <div className="aspect-[4/3] overflow-hidden bg-alabaster">
+            <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.035]"/>
+          </div>
+          <p className={eyebrow+" mt-6"}>0{index + 2} — The SDP Group</p>
+          <h2 className="mt-4 font-display text-[clamp(30px,3vw,48px)] tracking-[-.04em]">{name}</h2>
+          <p className={copy+" mt-4 max-w-xl"}>{description}</p>
+          <div className="mt-7 flex flex-wrap gap-7 text-[11px] uppercase tracking-[.15em]">
+            <a className="border-b border-ochre pb-2" href={video} target="_blank" rel="noreferrer">Watch film ↗</a>
+            <a className="border-b border-ochre pb-2" href={link} target="_blank" rel="noreferrer">Visit website ↗</a>
+          </div>
+        </motion.div>
+      ))}
+    </section>
+
+    <section data-chapter data-theme="light" className="bg-alabaster py-20 md:py-28">
+      <div className={frame+" grid items-center gap-12 lg:grid-cols-2 lg:gap-20"}>
+        <div>
+          <p className={eyebrow}>The material bridge</p>
+          <h2 className={display+" mt-6"}>Stone becomes <em className="font-accent italic text-bronze">home.</em></h2>
+          <p className={copy+" mt-7 max-w-xl"}>The same Italian and international marbles we import through SDP Stones, we use in your home.</p>
+          <a href="/collections" className="mt-9 inline-block border-b border-ochre pb-3 text-xs uppercase tracking-[.17em]">Explore collections ↗</a>
+        </div>
+        <img src={marble} alt="Natural marble" loading="lazy" className="aspect-[4/3] w-full object-cover"/>
+      </div>
+    </section>
+  </InnerLayout>;
 }
 
 export function ContactPage(){
