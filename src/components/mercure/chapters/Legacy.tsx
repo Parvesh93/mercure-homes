@@ -130,11 +130,11 @@ export function Legacy() {
 
         <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-[5vw]">
           {/* Left: real vertically scrolling milestone timeline */}
-          <ol ref={timelineRef} className="relative ml-2 border-l border-ochre/25 pl-8 md:pl-12 lg:pl-14">
+          <ol ref={timelineRef} className="relative ml-2 pl-8 [--timeline-indent:2rem] md:pl-12 md:[--timeline-indent:3rem] lg:pl-14 lg:[--timeline-indent:3.5rem]">\n            <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-full w-[2px] bg-ochre/25" />
             <div
               ref={progressRef}
               aria-hidden="true"
-              className="pointer-events-none absolute -left-px top-0 z-[1] h-0 w-[3px] bg-ochre shadow-[0_0_10px_rgba(202,165,68,0.25)]"
+              className="pointer-events-none absolute left-0 top-0 z-[1] h-0 w-[2px] bg-ochre shadow-[0_0_10px_rgba(202,165,68,0.25)]"
             />
 
             {milestones.map((milestone, index) => (
@@ -148,7 +148,7 @@ export function Legacy() {
                 <span
                   aria-hidden="true"
                   className={
-                    "absolute z-[2] -left-[39px] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 border-ochre transition-colors duration-500 md:-left-[55px] lg:-left-[63px] " +
+                    "absolute z-[2] left-[calc(1px-var(--timeline-indent))] top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ochre transition-colors duration-500 " +
                     (active >= index ? "bg-ochre" : "bg-ivory")
                   }
                 />
