@@ -41,6 +41,8 @@ export function Legacy() {
   const milestoneRefs = useRef<(HTMLLIElement | null)[]>([]);
   const countRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const progressRef = useRef<HTMLDivElement>(null);
+  const imageProgressRef = useRef<HTMLDivElement>(null);
+  const progressPercentRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -68,11 +70,28 @@ export function Legacy() {
         }
       });
 
+      // Timeline progress is measured from the centre of the first milestone
+      // to the centre of the last, at the same viewport reading line used
+      // to select the current milestone. This keeps both indicators aligned.
+      const probe = viewport * 0.42;
+      const first = milestoneRefs.current[0]?.getBoundingClientRect();
+      const last = milestoneRefs.current[milestones.length - 1]?.getBoundingClientRect();
+      const firstCenter = first ? first.top + first.height / 2 : 0;
+      const lastCenter = last ? last.top + last.height / 2 : 1;
+      const timelineProgress = first && last
+        ? clamp((probe - firstCenter) / Math.max(1, lastCenter - firstCenter))
+        : 0;
+
       if (progressRef.current) {
-        progressRef.current.style.transform = `scaleY(${progress})`;
+        progressRef.current.style.transform = `scaleY(${timelineProgress})`;
+      }
+      if (imageProgressRef.current) {
+        imageProgressRef.current.style.transform = `scaleX(${timelineProgress})`;
+      }
+      if (progressPercentRef.current) {
+        progressPercentRef.current.textContent = `${Math.round(timelineProgress * 100)}%`;
       }
 
-      const probe = viewport * 0.42;
       let index = 0;
       milestoneRefs.current.forEach((milestone, i) => {
         if (milestone && milestone.getBoundingClientRect().top <= probe) {
@@ -204,6 +223,24 @@ export function Legacy() {
               <p className="mt-3 hidden min-h-5 text-xs tracking-[0.06em] text-obsidian/60 lg:block">
                 {STATS[active]?.caption}
               </p>
+
+              {/* Reading progress follows the milestones, not the page scroll. */}
+              <div className="mt-5 hidden lg:block" aria-label="Legacy timeline scroll progress">
+                <div className="mb-3 flex items-center justify-between gap-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-bronze">
+                  <span>Our journey</span>
+                  <span ref={progressPercentRef} className="tabular-nums">0%</span>
+                </div>
+                <div className="relative h-[3px] overflow-hidden bg-ochre/20">
+                  <div
+                    ref={imageProgressRef}
+                    aria-hidden="true"
+                    className="absolute inset-0 origin-left scale-x-0 bg-ochre will-change-transform"
+                  />
+                </div>
+                <div className="mt-2 flex justify-between text-[10px] tracking-[0.12em] text-obsidian/45">
+                  <span>1972</span><span>2023</span>
+                </div>
+              </div>
 
               <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-7 border-t border-ochre/35 pt-7 lg:mt-5">
                 {STATS.map((stat, index) => (
