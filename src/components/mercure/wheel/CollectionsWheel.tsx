@@ -4,8 +4,6 @@ import { registerGsap, useSite } from "../motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-type WheelMode = "ferris" | "armillary" | "orbit";
-const MODES: WheelMode[] = ["ferris", "armillary", "orbit"];
 const TOTAL = COLLECTIONS.length;
 
 function wrap(index: number) {
@@ -20,7 +18,6 @@ function wrap(index: number) {
 export function CollectionsWheel() {
   const { scrollTo } = useSite();
   const [active, setActive] = useState(0);
-  const [mode, setMode] = useState<WheelMode>("ferris");
   const [reducedMotion, setReducedMotion] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -117,12 +114,7 @@ export function CollectionsWheel() {
   }, []);
 
   const rotation = -active * (360 / TOTAL);
-  const modeTransform =
-    mode === "armillary"
-      ? "rotateX(63deg) rotateY(-16deg)"
-      : mode === "orbit"
-        ? "rotateX(23deg) rotateY(53deg)"
-        : "rotateX(0deg) rotateY(0deg)";
+  const modeTransform = "rotateX(23deg) rotateY(53deg)";
 
   return (
     <section
@@ -151,25 +143,11 @@ export function CollectionsWheel() {
           </h2>
         </div>
 
-        {/* Right upper mode controls */}
+        {/* Collection position; orbit orientation is fixed by design. */}
         <div className="mh-wheel-settings absolute right-6 top-[104px] z-30 text-right md:right-12 lg:right-[7.5vw]">
           <div className="font-display text-[35px] leading-none tracking-[-.05em]">
             {String(active + 1).padStart(2, "0")}
             <span className="ml-3 text-[13px] tracking-normal text-walnut/60">/ 05</span>
-          </div>
-          <p className="mb-2 mt-4 text-[9px] font-bold uppercase tracking-[.19em] text-ochre">Orientation study</p>
-          <div className="inline-flex border border-ochre/40 bg-ivory/85 backdrop-blur-sm" role="group" aria-label="Wheel orientation">
-            {MODES.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setMode(item)}
-                aria-pressed={mode === item}
-                className={`px-3 py-2.5 text-[10px] uppercase tracking-[.11em] transition-colors duration-300 sm:px-4 ${mode === item ? "bg-ochre text-obsidian" : "text-walnut/75 hover:bg-ochre/10"}`}
-              >
-                {item}
-              </button>
-            ))}
           </div>
         </div>
 
