@@ -169,13 +169,6 @@ export function CollectionsWheel() {
             touchStart.current = null;
           }}
         >
-          <div className="absolute inset-[7%] rounded-full border border-ochre/15" />
-          <div className="absolute inset-0 rounded-full border border-ochre/25" />
-          <div aria-hidden="true" className="absolute inset-[-2%] rounded-full" style={{
-            background: "repeating-conic-gradient(from 0deg, rgba(202,165,68,.52) 0deg .22deg, transparent .22deg 6deg)",
-            WebkitMask: "radial-gradient(circle, transparent 69.6%, #000 70%, #000 70.5%, transparent 70.9%)",
-            mask: "radial-gradient(circle, transparent 69.6%, #000 70%, #000 70.5%, transparent 70.9%)",
-          }} />
 
           <div
             className="absolute inset-[7%] transition-transform duration-[1000ms] ease-[cubic-bezier(.22,1,.36,1)]"
@@ -186,7 +179,6 @@ export function CollectionsWheel() {
               className="absolute inset-0 will-change-transform"
             >
               <div className="absolute inset-0 rounded-full border-[2px] border-ochre/70" />
-              <div className="absolute inset-[3%] rounded-full border border-ochre/25" />
               {COLLECTIONS.map((collection, index) => {
                 const theta = (index / TOTAL) * Math.PI * 2 - Math.PI / 2;
                 const x = 50 + 49 * Math.cos(theta);
@@ -211,10 +203,7 @@ export function CollectionsWheel() {
                   </div>
                 );
               })}
-              <span className="absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ochre/60 bg-ivory/90">
-                <span className="absolute inset-[9px] rounded-full border border-ochre/25" />
-                <span className="absolute inset-[16px] rounded-full bg-ochre" />
-              </span>
+              <span aria-hidden="true" className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ochre" />
             </div>
           </div>
         </div>
@@ -240,8 +229,6 @@ export function CollectionsWheel() {
         {/* Mobile / tablet: wheel + object in a correctly sized flow layout */}
         <div className="relative z-10 mt-10 lg:hidden">
           <div className="relative mx-auto aspect-square w-full max-w-[490px]" style={{ perspective: "900px" }}>
-            <div className="absolute inset-[7%] rounded-full border border-ochre/50" />
-            <div className="absolute inset-[13%] rounded-full border border-ochre/20" />
             <div className="absolute inset-[7%] transition-transform duration-700" style={{ transform: modeTransform }}>
               <div className="absolute inset-0 transition-transform duration-700" style={{ transform: `rotate(${rotation}deg)` }}>
                 {COLLECTIONS.map((c,i)=>{
@@ -254,7 +241,7 @@ export function CollectionsWheel() {
                     </button>
                   );
                 })}
-                <div className="absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-ivory bg-ochre" />
+                <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ochre" />
               </div>
             </div>
             <img key={current.id} src={current.object} alt={current.name} className="mh-wheel-object pointer-events-none absolute bottom-[-13%] left-1/2 h-[58%] w-[62%] -translate-x-1/2 object-contain object-bottom" />
