@@ -122,7 +122,7 @@ export default function ProductMediaSlider({ item, className = "", onOpen, eager
                   <img
                     src={active.poster || item.image}
                     alt={active.alt || item.name}
-                    className="h-full w-full object-contain"
+                    className="h-full w-full object-cover object-center"
                   />
                   <span className="absolute bottom-12 left-3 bg-[#FFF9F1]/90 px-3 py-2 text-[10px] text-[#462B16]">
                     Preview video unavailable
@@ -140,7 +140,7 @@ export default function ProductMediaSlider({ item, className = "", onOpen, eager
                   playsInline
                   preload="metadata"
                   onError={() => setVideoFailed(true)}
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-cover object-center"
                   aria-label={active.alt || `${item.name} video`}
                 />
               )}
