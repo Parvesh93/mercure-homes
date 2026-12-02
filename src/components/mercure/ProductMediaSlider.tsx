@@ -47,6 +47,12 @@ export function mediaForProduct(item: Item): ProductMedia[] {
     ...(material && material !== item.image
       ? [{ type: "image" as const, src: material, alt: `${item.category} material detail` }]
       : []),
+    {
+      type: "video",
+      src: "/videos/about/experience-centre.mp4",
+      poster: item.image,
+      alt: "Sample interior experience video — not footage of this product",
+    },
   ];
 }
 
