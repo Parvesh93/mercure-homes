@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useSite } from "./motion";
 import { InnerLayout, products, type Item } from "./InnerPages";
+import ProductMediaSlider from "./ProductMediaSlider";
 
 type Catalogue = "products" | "services";
 const categoryOptions = [
@@ -191,30 +192,25 @@ export default function CollectionsArchive() {
                     const archiveNumber = String(products.findIndex((entry) => entry.name === item.name) + 1).padStart(3, "0");
 
                     return (
-                      <motion.button
-                        type="button"
+                      <motion.article
                         layout
                         initial={{ opacity: 0, y: 24 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "0px 0px -60px 0px" }}
                         transition={{ duration: 0.6, delay: Math.min(index % 3, 2) * 0.09 }}
                         key={item.name}
-                        onClick={() => setSelected(item)}
-                        aria-label={`View details for ${item.name}`}
                         className="group block min-w-0 text-left"
                       >
-                        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EFE8D9]">
-                          <img
-                            loading="lazy"
-                            src={item.image}
-                            alt={item.name}
-                            className="h-full w-full object-contain transition-transform duration-[1000ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.035]"
-                          />
-                        </div>
+                        <ProductMediaSlider item={item} onOpen={() => setSelected(item)} />
 
-                        <h2 className="mt-4 pb-3 font-display text-[clamp(23px,2.05vw,33px)] font-medium leading-[1.15] tracking-[-.045em] text-[#462B16]">
+                        <button
+                          type="button"
+                          onClick={() => setSelected(item)}
+                          className="mt-4 block w-full pb-3 text-left font-display text-[clamp(23px,2.05vw,33px)] font-medium leading-[1.15] tracking-[-.045em] text-[#462B16] hover:text-[#855B2B]"
+                          aria-label={`Open details for ${item.name}`}
+                        >
                           Archive #{archiveNumber}
-                        </h2>
+                        </button>
 
                         <dl className="border-t border-[#462B16]/70 text-[#462B16]">
                           {details.map(([label, value]) => (
@@ -227,7 +223,7 @@ export default function CollectionsArchive() {
                             </div>
                           ))}
                         </dl>
-                      </motion.button>
+                      </motion.article>
                     );
                   })}
                 </div>
@@ -310,9 +306,7 @@ export default function CollectionsArchive() {
                 <button type="button" onClick={() => setSelected(null)} aria-label="Close product details" className="text-2xl">×</button>
               </div>
               <h2 className="mt-8 font-display text-[clamp(37px,5vw,67px)] leading-[1.08] tracking-[-.055em]">{selected.name}</h2>
-              <div className="mt-8 aspect-[4/5] max-h-[450px] overflow-hidden bg-[#EFE8D9]">
-                <img src={selected.image} alt={selected.name} className="h-full w-full object-contain p-2 sm:p-3" />
-              </div>
+              <ProductMediaSlider key={selected.name} item={selected} className="mt-8 max-h-[540px]" />
               <p className="mt-10 text-[15px] leading-[1.85] text-[#462B16]/75">{selected.description}</p>
               <p className="mt-6 text-xs leading-7 text-[#462B16]/55">
                 Collection imagery is indicative; final materials, finishes and specifications are confirmed for each made-to-order piece.
