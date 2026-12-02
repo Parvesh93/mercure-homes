@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { CONTACT, PROJECTS, PROCESS, type Project } from "./data";
 import { COLLECTIONS } from "./wheel/collections";
 import { registerGsap, useSite } from "./motion";
+import { BrandFooter } from "./chapters/BrandFooter";
 const heroPhoto = "/lovable/assets/legacy-experience.jpg";
 const foundry = "/lovable/assets/legacy-foundry.jpg";
 const machine = "/lovable/assets/legacy-machine.jpg";
@@ -41,21 +42,10 @@ export function EndBand() {
     <button className="mt-9 border border-ochre px-8 py-4 text-xs uppercase tracking-[.2em] text-ivory transition-colors hover:bg-ochre hover:text-obsidian" onClick={() => setEnquiryOpen(true)}>Begin your project ↗</button>
   </section>;
 }
-export function PageFooter() {
-  return <footer data-theme="dark" className="bg-obsidian px-6 py-14 text-ivory/70 md:px-12 lg:px-20">
-    <div className="mx-auto flex max-w-[1600px] flex-wrap justify-between gap-12">
-      <div><strong className="font-display text-2xl font-normal text-ivory">MERCURE <span className="text-ochre">HOMES</span></strong><p className="mt-3 text-sm">An SDP Group company</p></div>
-      <div className="grid grid-cols-2 gap-x-8 gap-y-3 text-xs sm:grid-cols-4">
-        {["About","Collections","Projects","Process","Team","The SDP Group","Contact"].map((name,i)=><a className="hover:text-ivory" href={["/about","/collections","/projects","/process","/team","/sdp-group","/contact"][i]} key={name}>{name}</a>)}
-      </div>
-      <div className="max-w-sm text-sm leading-7"><a href={CONTACT.phoneHref}>{CONTACT.phone}</a><br/><a href={"mailto:"+CONTACT.email}>{CONTACT.email}</a><p>{CONTACT.address}</p></div>
-    </div>
-  </footer>;
-}
 export function InnerLayout({ children }: { children: ReactNode }) {
   const { setIntroDone } = useSite();
   useEffect(()=>{setIntroDone(true); window.scrollTo({top:0,behavior:"auto"});},[setIntroDone]);
-  return <main className="bg-ivory text-obsidian">{children}<EndBand/><PageFooter/></main>;
+  return <main className="bg-ivory text-obsidian">{children}<EndBand/><BrandFooter/></main>;
 }
 
 const values = [
