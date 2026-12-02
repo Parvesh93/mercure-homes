@@ -38,7 +38,20 @@ a { text-decoration: none; color: inherit; }
 .type-eyebrow { font-family: var(--font-body); font-size: .65rem; font-weight: 600; text-transform: uppercase; letter-spacing: .24em; color: var(--ochre); }
 .type-body { font-family: var(--font-body); font-size: clamp(.9rem,1.15vw,1.06rem); line-height: 1.8; }
 .type-small { font-family: var(--font-body); font-size: .66rem; letter-spacing: .13em; }
-.marble { background-image: radial-gradient(circle at 70% 20%,rgba(202,165,68,.045),transparent 45%); }
+/* Original Lovable marble-vein artwork used in the approved philosophy reference. */
+.marble {
+  background-color: #fff9f1;
+  background-image: url("/lovable/assets/marble-vein.jpg");
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+}
+@media (max-width: 767px) {
+  .marble {
+    background-size: auto 100vh;
+    background-repeat: repeat;
+  }
+}
 .grain { pointer-events: none; opacity: .12; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); }
 .hairline-gold { height:1px; background:linear-gradient(90deg,transparent,var(--ochre),transparent); }
 .link-underline { text-decoration: underline; text-decoration-color: rgba(202,165,68,.4); text-underline-offset: .35em; transition: text-decoration-color .3s; }
