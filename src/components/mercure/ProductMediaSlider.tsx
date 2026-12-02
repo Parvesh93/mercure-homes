@@ -15,9 +15,22 @@ export type ProductMedia =
 //   { type: "image", src: "/images/products/marmo/detail.jpg" },
 //   { type: "video", src: "/videos/products/marmo.mp4", poster: "/images/products/marmo/front.jpg" },
 // ],
-// Until approved assets arrive, a material study is the second slide.
-// No unrelated stock footage is presented as product video.
-export const productGalleries: Record<string, ProductMedia[]> = {};
+// Demo stock film is deliberately labeled. Replace with approved client footage.
+// Source: Pexels / Owen Mathias, video 34955049 (free stock license).
+// The URL redirects to Pexels' downloadable MP4; a fallback poster is shown
+// if the remote provider blocks playback. No Mercure product claim is implied.
+export const productGalleries: Record<string, ProductMedia[]> = {
+  "Sculpt Sofa": [
+    { type: "image", src: "/lovable/assets/detail-linen.jpg", alt: "Upholstery fabric detail" },
+    { type: "image", src: "/lovable/assets/detail-walnut.jpg", alt: "Walnut finish study" },
+    {
+      type: "video",
+      src: "https://www.pexels.com/download/video/34955049/",
+      poster: "/lovable/assets/project-shriyaamvita.jpg",
+      alt: "Stock interior video — visual reference only, not a Mercure Homes product",
+    },
+  ],
+};
 
 const materialImages: Record<string, string> = {
   modular: "/lovable/assets/detail-marble.jpg",
@@ -50,11 +63,17 @@ export default function ProductMediaSlider({ item, className = "", onOpen, eager
   const slides = mediaForProduct(item);
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [videoFailed, setVideoFailed] = useState(false);
   const touchX = useRef<number | null>(null);
 
   useEffect(() => {
     setIndex(0);
+    setVideoFailed(false);
   }, [item.name]);
+
+  useEffect(() => {
+    setVideoFailed(false);
+  }, [index]);
 
   const move = (delta: number) => {
     if (slides.length < 2) return;
@@ -93,16 +112,35 @@ export default function ProductMediaSlider({ item, className = "", onOpen, eager
           className="absolute inset-0"
         >
           {active.type === "video" ? (
-            <video
-              key={active.src}
-              src={active.src}
-              poster={active.poster}
-              controls
-              playsInline
-              preload="metadata"
-              className="h-full w-full object-contain"
-              aria-label={active.alt || `${item.name} video`}
-            />
+            <div className="relative h-full w-full">
+              {videoFailed ? (
+                <div className="relative h-full w-full">
+                  <img
+                    src={active.poster || item.image}
+                    alt={active.alt || item.name}
+                    className="h-full w-full object-contain"
+                  />
+                  <span className="absolute bottom-12 left-3 bg-[#FFF9F1]/90 px-3 py-2 text-[10px] text-[#462B16]">
+                    Preview video unavailable
+                  </span>
+                </div>
+              ) : (
+                <video
+                  key={active.src}
+                  src={active.src}
+                  poster={active.poster}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  onError={() => setVideoFailed(true)}
+                  className="h-full w-full object-contain"
+                  aria-label={active.alt || `${item.name} video`}
+                />
+              )}
+              <span className="pointer-events-none absolute left-3 top-3 bg-[#FFF9F1]/90 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#462B16]">
+                Stock video · Demo only
+              </span>
+            </div>
           ) : onOpen ? (
             <button
               type="button"
@@ -130,22 +168,6 @@ export default function ProductMediaSlider({ item, className = "", onOpen, eager
 
       {slides.length > 1 && (
         <>
-          <button
-            type="button"
-            aria-label={`Previous media for ${item.name}`}
-            onClick={() => move(-1)}
-            className="absolute left-3 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-[#462B16]/15 bg-[#FFF9F1]/90 text-[#462B16] shadow-sm transition-colors hover:bg-[#FFF9F1] sm:h-10 sm:w-10"
-          >
-            <span aria-hidden="true">←</span>
-          </button>
-          <button
-            type="button"
-            aria-label={`Next media for ${item.name}`}
-            onClick={() => move(1)}
-            className="absolute right-3 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-[#462B16]/15 bg-[#FFF9F1]/90 text-[#462B16] shadow-sm transition-colors hover:bg-[#FFF9F1] sm:h-10 sm:w-10"
-          >
-            <span aria-hidden="true">→</span>
-          </button>
           <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#FFF9F1]/90 px-3 py-2">
             {slides.map((slide, i) => (
               <button
