@@ -5,8 +5,8 @@ import { registerGsap } from "../motion";
 
 /**
  * 04 — Featured Projects
- * Desktop: each project image remains sticky while the detail gallery
- * travels across the bottom of the viewport as the page scrolls.
+ * Desktop: each project scene remains sticky while its detail gallery
+ * travels across the bottom; the incoming chapter overlaps the fixed scene.
  * Mobile: gallery is swipeable and never blocks the project description.
  */
 export function Projects() {
@@ -92,9 +92,10 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
           .fromTo(shade, { opacity: 0.72 }, { opacity: 1, duration: 0.35, ease: "none" }, 0)
           .fromTo(copy, { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.2, ease: "power2.out" }, 0);
 
-        // Animate the gallery through the middle of the sticky chapter,
-        // then HOLD the final frame before the following project enters.
-        // Ending at "bottom 165%" leaves 65vh of pinned viewing time.
+        // Complete the materials strip before the next project enters.
+        // Each next panel overlaps by 100vh: it first appears when this
+        // timeline reaches the final part of its sticky chapter.
+        // "bottom 200%" finishes the gallery before that takeover begins.
         const rightMargin = () => Math.min(window.innerWidth * 0.08, 125);
         const startX = () => window.innerWidth * 0.7;
         const endX = () =>
@@ -110,7 +111,7 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
             scrollTrigger: {
               trigger: root,
               start: "top top",
-              end: "bottom 165%",
+              end: "bottom 200%",
               scrub: 0.45,
               invalidateOnRefresh: true,
             },
@@ -127,7 +128,7 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
   return (
     <div
       ref={rootRef}
-      className="relative h-auto bg-obsidian lg:h-[330vh]"
+      className={`relative isolate h-auto bg-obsidian lg:h-[330vh] ${index > 0 ? "lg:-mt-[100vh]" : ""}`}
       style={{ zIndex: index + 1 }}
     >
       <div className="relative min-h-screen overflow-hidden lg:sticky lg:top-0 lg:h-screen">
