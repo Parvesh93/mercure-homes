@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { PROJECTS, type Project } from "../data";
-import { RevealLines } from "../Reveal";
 import { registerGsap } from "../motion";
 
 /**
@@ -19,15 +18,15 @@ export function Projects() {
       className="relative z-30 bg-obsidian text-ivory"
     >
       <div className="hairline-gold opacity-60" />
-      <div className="mx-auto flex min-h-[65vh] flex-col justify-end px-6 pb-16 pt-32 md:px-12 lg:px-20">
+      <div className="mx-auto px-6 pb-12 pt-20 md:px-12 md:pb-16 md:pt-24 lg:px-20 lg:pb-16 lg:pt-28">
         <p className="type-eyebrow">04 — Featured Projects</p>
-        <h2 className="mt-5 text-ivory">
-          <RevealLines lines={["Spaces, composed"]} lineClassName="type-display" />
-          <RevealLines
-            delay={0.1}
-            lines={["from first line to final detail."]}
-            lineClassName="type-accent text-ochre"
-          />
+        <h2 className="mt-5 max-w-[1150px] text-ivory">
+          <span className="block font-display text-[clamp(44px,5.5vw,100px)] leading-[1.1] tracking-[-0.055em]">
+            Spaces, composed
+          </span>
+          <span className="mt-1 block font-accent text-[clamp(42px,5.4vw,98px)] italic leading-[1.13] tracking-[-0.04em] text-ochre">
+            from first line to final detail.
+          </span>
         </h2>
       </div>
       {PROJECTS.map((project, index) => (
