@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 const closing = "/lovable/assets/project-shriyaamvita.jpg";
-import { Logo } from "../Logo";
 import { CHAPTERS, CONTACT, PAGES } from "../data";
 import { RevealLines } from "../Reveal";
 import { registerGsap, useSite } from "../motion";
@@ -60,7 +59,7 @@ export function Begin() {
       <footer data-footer className="relative overflow-hidden border-t border-ochre/25">
         <div className="mx-auto grid gap-12 px-6 pb-10 pt-20 md:grid-cols-12 md:px-12 lg:px-20">
           <div className="md:col-span-4">
-            <Logo className="text-ivory [&_span]:text-ivory" />
+            <a href="/" aria-label="Mercure Homes — Home" className="inline-block"><img src="/brand/logos/mercure-full-white.svg" alt="Mercure Homes" className="h-auto w-[180px] max-w-full md:w-[220px]" /></a>
             <p className="mt-6 max-w-xs font-accent text-xl italic text-ivory/70">Where craft becomes personal.</p>
           </div>
           <div className="md:col-span-2">
@@ -95,10 +94,14 @@ export function Begin() {
             Back to {CHAPTERS[0].name} ↑
           </button>
         </div>
-        <div aria-hidden className="pointer-events-none select-none overflow-hidden">
-          <p data-mark className="text-outline -mb-[3vw] text-center font-display text-[20vw] leading-[0.8] tracking-[-0.02em]">
-            MERCURE
-          </p>
+        <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden px-6 pb-8 pt-6 md:px-12 lg:px-20">
+          <img
+            data-mark
+            src="/brand/logos/mercure-full-white.svg"
+            alt=""
+            className="mx-auto block h-auto w-full max-w-[1050px] opacity-[0.12] will-change-transform"
+            draggable={false}
+          />
         </div>
       </footer>
     </section>
