@@ -131,7 +131,7 @@ export function CollectionsWheel() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.16]" style={{
         backgroundImage: "repeating-linear-gradient(125deg, transparent 0px, transparent 190px, rgba(133,91,43,.09) 191px, transparent 192px)"
       }} />
-      <span aria-hidden="true" className="mh-wheel-ghost pointer-events-none absolute left-1/2 top-[43%] w-full -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[clamp(64px,17.94vw,82px)] font-light leading-none tracking-[-.085em] text-transparent" style={{ WebkitTextStroke: "1px rgba(70,43,22,.17)" }}>
+      <span aria-hidden="true" className="mh-wheel-ghost pointer-events-none absolute left-1/2 top-[43%] w-full -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[clamp(76px,14vw,110px)] lg:text-[clamp(160px,13vw,240px)] font-light leading-none tracking-[-.085em] text-transparent" style={{ WebkitTextStroke: "1px rgba(70,43,22,.17)" }}>
         {current.word}
       </span>
 
