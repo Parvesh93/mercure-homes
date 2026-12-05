@@ -5,7 +5,7 @@ import { useSite } from "../motion";
 export function BrandFooter() {
   const { scrollTo } = useSite();
   return (
-      <footer data-footer className="relative overflow-hidden border-t border-ochre/25">
+      <footer data-footer data-theme="dark" data-header-theme="dark" className="relative overflow-hidden border-t border-ochre/25 bg-obsidian text-ivory">
         <div className="mx-auto grid gap-12 px-6 pb-10 pt-20 md:grid-cols-12 md:px-12 lg:px-20">
           <div className="md:col-span-4">
             <a href="/" aria-label="Mercure Homes — Home" className="inline-block"><img src="/brand/logos/mercure-full-white.svg" alt="Mercure Homes" className="h-auto w-[180px] max-w-full md:w-[220px]" /></a>
