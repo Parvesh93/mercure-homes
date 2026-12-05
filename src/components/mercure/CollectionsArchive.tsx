@@ -105,7 +105,7 @@ export default function CollectionsArchive() {
                   initial={{ opacity: 0, y: 35 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-display text-[clamp(62px,11vw,180px)] font-normal leading-[1.08] tracking-[-.075em]"
+                  className="font-display text-[clamp(51px,8.58vw,82px)] font-normal leading-[1.08] tracking-[-.075em]"
                 >
                   The <span className="font-accent italic text-[#855B2B]">collection.</span>
                 </motion.h1>
@@ -243,7 +243,7 @@ export default function CollectionsArchive() {
                 <p className="text-[10px] uppercase tracking-[.22em] text-[#855B2B]">01 / Turnkey interiors</p>
                 <div className="mt-7 grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
                   <div>
-                    <h2 className="font-display text-[clamp(56px,7vw,112px)] leading-[1.06] tracking-[-.06em]">
+                    <h2 className="font-display text-[clamp(46px,5.46vw,82px)] leading-[1.06] tracking-[-.06em]">
                       One continuous <span className="font-accent italic text-[#855B2B]">process.</span>
                     </h2>
                     <p className="mt-8 max-w-xl text-[16px] leading-[1.85] text-[#462B16]/70">
@@ -305,7 +305,7 @@ export default function CollectionsArchive() {
                 <p className="text-[10px] uppercase tracking-[.18em] text-[#855B2B]">Collection / {selected.kind}</p>
                 <button type="button" onClick={() => setSelected(null)} aria-label="Close product details" className="text-2xl">×</button>
               </div>
-              <h2 className="mt-8 font-display text-[clamp(37px,5vw,67px)] leading-[1.08] tracking-[-.055em]">{selected.name}</h2>
+              <h2 className="mt-8 font-display text-[clamp(31px,3.9vw,51px)] leading-[1.08] tracking-[-.055em]">{selected.name}</h2>
               <ProductMediaSlider key={selected.name} item={selected} className="mt-8 max-h-[540px]" />
               <p className="mt-10 text-[15px] leading-[1.85] text-[#462B16]/75">{selected.description}</p>
               <p className="mt-6 text-xs leading-7 text-[#462B16]/55">

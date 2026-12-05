@@ -210,10 +210,10 @@ export default function ProjectsShowcase() {
                     <p className="text-[11px] uppercase tracking-[.25em] text-[#CAA544]">
                       {number(index)} / {number(projects.length)} · {project.location}
                     </p>
-                    <p className="mt-7 font-accent text-[clamp(28px,3.7vw,63px)] italic leading-[1.15] text-[#CAA544]">
+                    <p className="mt-7 font-accent text-[clamp(23px,2.89vw,48px)] italic leading-[1.15] text-[#CAA544]">
                       {project.category}
                     </p>
-                    <h2 className="mt-3 max-w-[890px] font-display text-[clamp(48px,5.7vw,96px)] leading-[1.12] tracking-[-.055em]">
+                    <h2 className="mt-3 max-w-[890px] font-display text-[clamp(40px,4.45vw,73px)] leading-[1.12] tracking-[-.055em]">
                       {project.name}
                     </h2>
                   </div>
@@ -250,7 +250,7 @@ export default function ProjectsShowcase() {
                 <p className="text-[10px] uppercase tracking-[.24em] text-[#855B2B]">
                   Mercure Homes / Selected Projects
                 </p>
-                <h1 className="mt-3 font-display text-[clamp(42px,4.2vw,70px)] leading-[1.12] tracking-[-.055em]">
+                <h1 className="mt-3 font-display text-[clamp(35px,3.28vw,53px)] leading-[1.12] tracking-[-.055em]">
                   Designed to <span className="font-accent italic text-[#855B2B]">belong.</span>
                 </h1>
               </div>
@@ -296,7 +296,7 @@ export default function ProjectsShowcase() {
           <p className="text-[11px] uppercase tracking-[.22em] text-[#855B2B]">
             Mercure Homes / Selected Projects
           </p>
-          <h1 className="mt-6 font-display text-[clamp(48px,9vw,86px)] leading-[1.12] tracking-[-.055em]">
+          <h1 className="mt-6 font-display text-[clamp(40px,7.02vw,65px)] leading-[1.12] tracking-[-.055em]">
             Designed to <span className="font-accent italic text-[#855B2B]">belong.</span>
           </h1>
           <p className="mt-7 max-w-xl text-[15px] leading-[1.8] text-[#462B16]/75">
@@ -311,7 +311,7 @@ export default function ProjectsShowcase() {
                 <p className="mt-6 text-[10px] uppercase tracking-[.17em] text-[#855B2B]">
                   {number(index)} / {number(projects.length)} · {project.category} · {project.location}
                 </p>
-                <h2 className="mt-3 font-display text-[clamp(34px,7vw,65px)] leading-[1.12] tracking-[-.055em]">{project.name}</h2>
+                <h2 className="mt-3 font-display text-[clamp(28px,5.46vw,49px)] leading-[1.12] tracking-[-.055em]">{project.name}</h2>
                 <p className="mt-4 max-w-2xl text-sm leading-7 text-[#462B16]/70">{project.description}</p>
                 <span className="mt-5 inline-block border-b border-[#CAA544] pb-2 text-[11px] uppercase tracking-[.15em]">Discover project ↗</span>
               </a>

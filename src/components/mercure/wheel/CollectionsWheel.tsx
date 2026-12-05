@@ -131,7 +131,7 @@ export function CollectionsWheel() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.16]" style={{
         backgroundImage: "repeating-linear-gradient(125deg, transparent 0px, transparent 190px, rgba(133,91,43,.09) 191px, transparent 192px)"
       }} />
-      <span aria-hidden="true" className="mh-wheel-ghost pointer-events-none absolute left-1/2 top-[43%] w-full -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[clamp(120px,23vw,410px)] font-light leading-none tracking-[-.085em] text-transparent" style={{ WebkitTextStroke: "1px rgba(70,43,22,.17)" }}>
+      <span aria-hidden="true" className="mh-wheel-ghost pointer-events-none absolute left-1/2 top-[43%] w-full -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[clamp(64px,17.94vw,82px)] font-light leading-none tracking-[-.085em] text-transparent" style={{ WebkitTextStroke: "1px rgba(70,43,22,.17)" }}>
         {current.word}
       </span>
 
@@ -139,7 +139,7 @@ export function CollectionsWheel() {
         {/* Top-left: same copy hierarchy as Lovable reference */}
         <div className="relative z-20 max-w-[430px]">
           <p className="type-eyebrow">03 — The Collections</p>
-          <h2 className="mt-4 font-display text-[clamp(31px,3.2vw,50px)] leading-[1.08] tracking-[-.052em]">
+          <h2 className="mt-4 font-display text-[clamp(26px,2.5vw,38px)] leading-[1.08] tracking-[-.052em]">
             Five collections.<br />
             <em className="font-accent font-normal text-bronze">One philosophy.</em>
           </h2>
@@ -217,7 +217,7 @@ export function CollectionsWheel() {
         {/* Active details anchored bottom left */}
         <div className="mh-wheel-details relative z-20 mt-[clamp(70px,9vw,130px)] max-w-[430px] lg:absolute lg:bottom-[7.5vh] lg:left-[3.2vw] lg:mt-0">
           <p className="text-[12px] font-semibold uppercase tracking-[.17em] text-ochre">{current.kind}</p>
-          <h3 key={current.id} className="mh-wheel-name mt-2 font-display text-[clamp(48px,4.2vw,72px)] leading-none tracking-[-.055em]">
+          <h3 key={current.id} className="mh-wheel-name mt-2 font-display text-[clamp(40px,3.28vw,55px)] leading-none tracking-[-.055em]">
             {current.name}
           </h3>
           <p className="mt-5 max-w-[420px] text-[15px] leading-[1.9] text-obsidian/65">{current.teaser}</p>

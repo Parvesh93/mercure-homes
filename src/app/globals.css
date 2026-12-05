@@ -33,11 +33,11 @@ a { text-decoration: none; color: inherit; }
 ::selection { background: #caa544; color: #1a1a1a; }
 .font-display { font-family: var(--font-display); }
 .font-accent { font-family: var(--font-accent); }
-.type-display { font-family: var(--font-display); font-size: clamp(3.2rem,7.6vw,9rem); font-weight: 400; letter-spacing: -.065em; line-height: .95; }
-.type-accent { font-family: var(--font-accent); font-size: clamp(3rem,7vw,8.2rem); font-weight: 400; font-style: italic; letter-spacing: -.065em; line-height: 1.04; }
-.type-eyebrow { font-family: var(--font-body); font-size: .65rem; font-weight: 600; text-transform: uppercase; letter-spacing: .24em; color: var(--ochre); }
+.type-display { font-family: var(--font-display); font-size: clamp(2.75rem,5.2vw,5.25rem); font-weight: 400; letter-spacing: -.065em; line-height: .95; }
+.type-accent { font-family: var(--font-accent); font-size: clamp(2.5rem,5vw,5rem); font-weight: 400; font-style: italic; letter-spacing: -.065em; line-height: 1.04; }
+.type-eyebrow { font-family: var(--font-body); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .24em; color: var(--ochre); }
 .type-body { font-family: var(--font-body); font-size: clamp(.9rem,1.15vw,1.06rem); line-height: 1.8; }
-.type-small { font-family: var(--font-body); font-size: .66rem; letter-spacing: .13em; }
+.type-small { font-family: var(--font-body); font-size: .75rem; letter-spacing: .13em; }
 /* Subtle ivory marble finish matching the reference: the source artwork
    is intentionally washed out so veining remains behind the typography. */
 .marble {
@@ -63,5 +63,11 @@ a { text-decoration: none; color: inherit; }
 @keyframes slow-pan { 0%,100% { transform:scale(1.02) translateX(0) } 50% { transform:scale(1.08) translateX(-1.5%) } }
 @keyframes leaf-drift { 0%,100% { transform:translateX(-2%) scale(1.04) } 50% { transform:translateX(2%) scale(1.08) } }
 @keyframes scroll-cue { 0% { transform:scaleY(.3); transform-origin:top;opacity:.4 } 60% { transform:scaleY(1); transform-origin:top;opacity:1 } 100% { transform:scaleY(.3);transform-origin:bottom;opacity:.3 } }
-@media (max-width:767px) { .type-display { font-size:clamp(2.75rem,11vw,5rem); } .type-accent { font-size:clamp(2.6rem,10vw,4.7rem); } }
+@media (max-width:767px) { .type-display { font-size:clamp(2.25rem,9vw,3.5rem); } .type-accent { font-size:clamp(2.15rem,8.5vw,3.35rem); } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
+
+/* Consistent reading scale across editorial pages. */
+html { font-size: 16px; }
+body { font-size: 1rem; line-height: 1.65; }
+p { overflow-wrap: break-word; }
+@media (max-width: 767px) { body { font-size: .9375rem; } }

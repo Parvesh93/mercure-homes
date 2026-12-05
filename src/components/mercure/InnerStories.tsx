@@ -19,7 +19,7 @@ const bali = "/lovable/assets/project-hello-bali.jpg";
 const shri = "/lovable/assets/project-shriyaamvita.jpg";
 const frame="mx-auto max-w-[1680px] px-6 md:px-12 lg:px-20";
 const eyebrow="type-eyebrow text-ochre";
-const display="font-display text-[clamp(43px,6vw,100px)] leading-[1.05] tracking-[-.05em]";
+const display="font-display text-[clamp(36px,4.68vw,76px)] leading-[1.05] tracking-[-.05em]";
 const copy="text-[15px] leading-[1.9] text-walnut/75 md:text-[17px]";
 const rise={initial:{opacity:0,y:32},whileInView:{opacity:1,y:0},viewport:{once:true,amount:.15},transition:{duration:.75,ease:[.22,1,.36,1] as const}};
 const projectRows=[
@@ -35,7 +35,7 @@ export function ProjectsPage(){
   return <InnerLayout><PageHero eyebrow="Projects" title="Spaces shaped with intention." lead="A glimpse of our most recent residences and show spaces, each composed around its site, its light, and the people who live in it." image={shri}/>
     <section className={frame+" py-20"}>
       <nav className="mb-12 flex flex-wrap gap-3" aria-label="Filter projects">{["All","Residential","Hospitality","Turnkey"].map(name=><button key={name} onClick={()=>setFilter(name)} aria-pressed={filter===name} className={"border px-5 py-3 text-xs uppercase tracking-[.17em] "+(filter===name?"border-ochre bg-ochre text-obsidian":"border-walnut/20")}>{name}</button>)}</nav>
-      <div className="grid gap-7 md:grid-cols-2">{matches.map((p,i)=><a href={"/projects/"+p.slug} className={"group relative block overflow-hidden "+(i%3===0?"md:row-span-2":"")} key={p.slug}><img src={p.image} alt={p.name+" project"} className={"w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] "+(i%3===0?"h-[500px] md:h-[850px]":"h-[400px] md:h-[440px]")}/><div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"/><div className="absolute bottom-7 left-7 right-7 translate-y-0 text-ivory transition-transform duration-500 md:translate-y-5 md:group-hover:translate-y-0"><p className={eyebrow}>{p.location} · {p.sqft} sq ft</p><h2 className="mt-2 font-display text-[clamp(28px,3vw,48px)]">{p.name} ↗</h2></div></a>)}</div>
+      <div className="grid gap-7 md:grid-cols-2">{matches.map((p,i)=><a href={"/projects/"+p.slug} className={"group relative block overflow-hidden "+(i%3===0?"md:row-span-2":"")} key={p.slug}><img src={p.image} alt={p.name+" project"} className={"w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] "+(i%3===0?"h-[500px] md:h-[850px]":"h-[400px] md:h-[440px]")}/><div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"/><div className="absolute bottom-7 left-7 right-7 translate-y-0 text-ivory transition-transform duration-500 md:translate-y-5 md:group-hover:translate-y-0"><p className={eyebrow}>{p.location} · {p.sqft} sq ft</p><h2 className="mt-2 font-display text-[clamp(23px,2.34vw,36px)]">{p.name} ↗</h2></div></a>)}</div>
     </section>
   </InnerLayout>;
 }
@@ -65,7 +65,7 @@ export function ProjectDetailPage({slug}:{slug:string}){
   <section ref={galleryRef} className="overflow-hidden bg-alabaster py-24 lg:flex lg:h-screen lg:items-center lg:py-0"><div className={frame+" w-full"}><p className={eyebrow}>Material details</p><div ref={galleryTrack} className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto lg:w-max lg:overflow-visible">{p.details.map((img,i)=><figure key={i} className="w-[75vw] max-w-[420px] shrink-0 snap-start lg:w-[33vw]"><img src={img} alt="Material closeup" className="aspect-[4/3] w-full object-cover"/><figcaption className="mt-3 text-xs text-walnut/60">Detail {i+1}</figcaption></figure>)}</div></div></section>
   <section className={frame+" py-24"}><p className={eyebrow}>Materials & collections</p><div className="mt-6 flex flex-wrap gap-4">{relevant.map(c=><a key={c.id} href={c.href} className="border border-ochre/45 px-5 py-3 text-xs uppercase tracking-[.14em] hover:bg-alabaster">{c.name} ↗</a>)}<a href="/sdp-group" className="border border-ochre/45 px-5 py-3 text-xs uppercase tracking-[.14em]">Our heritage ↗</a></div></section>
   {p.slug==="hello-bali"&&<button onClick={()=>{setEnquirySubject("Hello Bali");setEnquiryOpen(true)}} className="fixed bottom-5 right-5 z-[65] bg-ochre px-5 py-4 text-xs font-semibold uppercase tracking-[.12em] text-obsidian shadow-lg">Enquire about Hello Bali ↗</button>}
-  <a href={"/projects/"+next.slug} className="group relative block overflow-hidden bg-obsidian text-ivory"><img src={next.image} alt="" className="h-[340px] w-full object-cover opacity-50 transition-transform duration-700 group-hover:scale-[1.04]"/><div className="absolute inset-0 flex flex-col items-center justify-center"><p className={eyebrow}>Next project</p><h2 className="mt-4 font-accent text-[clamp(40px,6vw,95px)]">{next.name} ↗</h2></div></a>
+  <a href={"/projects/"+next.slug} className="group relative block overflow-hidden bg-obsidian text-ivory"><img src={next.image} alt="" className="h-[340px] w-full object-cover opacity-50 transition-transform duration-700 group-hover:scale-[1.04]"/><div className="absolute inset-0 flex flex-col items-center justify-center"><p className={eyebrow}>Next project</p><h2 className="mt-4 font-accent text-[clamp(33px,4.68vw,72px)]">{next.name} ↗</h2></div></a>
  </InnerLayout>;
 }
 
@@ -96,7 +96,7 @@ export function ProcessPage(){
 export function TeamPage(){
  return <InnerLayout>
  <PageHero eyebrow="The team" title="The people behind Mercure Homes." lead="The Bengaluru studio bringing Italian design sensibility and Indian craftsmanship to the spaces we make." image={heroPhoto}/>
- <section className={frame+" grid gap-12 py-24 md:py-32 lg:grid-cols-2 lg:gap-24"}><div className="flex min-h-[460px] items-center justify-center border border-ochre/25 bg-alabaster text-center text-xs uppercase tracking-[.16em] text-walnut/60">Founder portrait pending approval</div><div className="flex flex-col justify-center"><p className={eyebrow}>Founder's note</p><h2 className="mt-6 font-accent text-[clamp(44px,5vw,72px)] leading-[1.15]">A personal note from the atelier.</h2><p className={copy+" mt-8"}>The founder's first-person note, name, signature and portrait are awaiting the studio's approval.</p><div className="mt-12 border-t border-ochre/40 pt-5 text-sm text-walnut/60">Founder · Mercure Homes</div></div></section>
+ <section className={frame+" grid gap-12 py-24 md:py-32 lg:grid-cols-2 lg:gap-24"}><div className="flex min-h-[460px] items-center justify-center border border-ochre/25 bg-alabaster text-center text-xs uppercase tracking-[.16em] text-walnut/60">Founder portrait pending approval</div><div className="flex flex-col justify-center"><p className={eyebrow}>Founder's note</p><h2 className="mt-6 font-accent text-[clamp(37px,3.9vw,55px)] leading-[1.15]">A personal note from the atelier.</h2><p className={copy+" mt-8"}>The founder's first-person note, name, signature and portrait are awaiting the studio's approval.</p><div className="mt-12 border-t border-ochre/40 pt-5 text-sm text-walnut/60">Founder · Mercure Homes</div></div></section>
  <section className="bg-alabaster py-20"><div className={frame}><p className={eyebrow}>Our studio</p><div className="relative mt-8"><img src={heroPhoto} alt="Mercure Experience Centre; team photograph pending" className="h-[50vh] w-full object-cover"/><span className="absolute bottom-6 left-6 bg-obsidian/75 px-4 py-2 text-xs text-ivory">Team photograph pending</span></div></div></section>
  <section className={frame+" grid gap-10 py-24 lg:grid-cols-2"}><div><p className={eyebrow}>Meet our people</p><h2 className={display+" mt-5"}>A shared point of view.</h2></div><div><p className={copy}>The second brand representative's details and approved social profile are pending confirmation.</p><a href={CONTACT.instagram} target="_blank" rel="noreferrer" className="mt-7 inline-block border-b border-ochre pb-2 text-xs uppercase tracking-[.18em]">Instagram ↗</a></div></section>
  </InnerLayout>;
@@ -170,7 +170,7 @@ export function SDPGroupPage(){
           <div className="lg:sticky lg:top-[clamp(90px,13vh,150px)]">
             <div className="max-w-[590px]">
               <p className="text-[11px] uppercase tracking-[.2em] text-ochre">The story of SDP</p>
-              <h2 className="mt-4 font-display text-[clamp(38px,4vw,70px)] leading-[1.12] tracking-[-.05em]">
+              <h2 className="mt-4 font-display text-[clamp(32px,3.12vw,53px)] leading-[1.12] tracking-[-.05em]">
                 Built on <span className="font-accent italic text-ochre">precision.</span>
               </h2>
               <p className="mt-5 max-w-[500px] text-[15px] leading-[1.85] text-ivory/65">
@@ -218,8 +218,8 @@ export function SDPGroupPage(){
                 <p className="text-[10px] uppercase tracking-[.2em] text-ochre">
                   {String(index + 1).padStart(2, "0")} / {String(milestones.length).padStart(2, "0")}
                 </p>
-                <p className="mt-5 font-accent text-[clamp(56px,7vw,112px)] leading-[.95] text-ochre">{year}</p>
-                <h3 className="mt-5 max-w-[650px] font-display text-[clamp(27px,3.3vw,47px)] leading-[1.15] tracking-[-.04em]">{name}</h3>
+                <p className="mt-5 font-accent text-[clamp(46px,5.46vw,82px)] leading-[.95] text-ochre">{year}</p>
+                <h3 className="mt-5 max-w-[650px] font-display text-[clamp(22px,2.57vw,36px)] leading-[1.15] tracking-[-.04em]">{name}</h3>
                 <p className="mt-4 text-[10px] uppercase tracking-[.2em] text-ochre/80">{place}</p>
                 <p className="mt-5 max-w-[590px] text-[15px] leading-[1.85] text-ivory/70 md:text-[16px]">{description}</p>
                 <img
@@ -245,7 +245,7 @@ export function SDPGroupPage(){
             <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.035]"/>
           </div>
           <p className={eyebrow+" mt-6"}>0{index + 2} — The SDP Group</p>
-          <h2 className="mt-4 font-display text-[clamp(30px,3vw,48px)] tracking-[-.04em]">{name}</h2>
+          <h2 className="mt-4 font-display text-[clamp(25px,2.34vw,36px)] tracking-[-.04em]">{name}</h2>
           <p className={copy+" mt-4 max-w-xl"}>{description}</p>
           <div className="mt-7 flex flex-wrap gap-7 text-[11px] uppercase tracking-[.15em]">
             <a className="border-b border-ochre pb-2" href={video} target="_blank" rel="noreferrer">Watch film ↗</a>
@@ -282,7 +282,7 @@ export function ContactPage(){
  return <InnerLayout>
   <PageHero eyebrow="Contact" title="Crafting your story, one statement at a time." lead="Let’s begin with yours." image={heroPhoto}/>
   <section className={frame+" grid gap-16 py-24 lg:grid-cols-[1.2fr_.8fr] lg:gap-28"}>
-   <div><p className={eyebrow}>Begin your project</p><h2 className="mt-5 font-accent text-[clamp(39px,4vw,68px)]">Tell us about your space.</h2>
+   <div><p className={eyebrow}>Begin your project</p><h2 className="mt-5 font-accent text-[clamp(32px,3.12vw,52px)]">Tell us about your space.</h2>
     <form onSubmit={submit} className="mt-12 grid gap-8 sm:grid-cols-2">
      <label className="text-xs uppercase tracking-[.15em]">Full Name<input required className={field} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label>
      <label className="text-xs uppercase tracking-[.15em]">Email<input required type="email" className={field} value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label>

@@ -114,10 +114,10 @@ export function Legacy() {
         <div className="max-w-4xl">
           <p className="type-eyebrow">05 — The SDP Group Legacy</p>
           <h2 className="mt-3 flex flex-col gap-1 text-obsidian">
-            <span className="block font-display text-[clamp(35px,4.4vw,72px)] leading-[1.13] tracking-[-0.05em]">
+            <span className="block font-display text-[clamp(29px,3.43vw,55px)] leading-[1.13] tracking-[-0.05em]">
               Fifty years of precision,
             </span>
-            <span className="block font-accent text-[clamp(35px,4.4vw,72px)] italic leading-[1.13] tracking-[-0.04em] text-bronze">
+            <span className="block font-accent text-[clamp(29px,3.43vw,55px)] italic leading-[1.13] tracking-[-0.04em] text-bronze">
               now shaping homes.
             </span>
           </h2>
@@ -155,10 +155,10 @@ export function Legacy() {
                 <p className="type-eyebrow text-bronze">
                   {String(index + 1).padStart(2, "0")} / {String(milestones.length).padStart(2, "0")}
                 </p>
-                <p className="mt-3 font-accent text-[clamp(64px,8vw,128px)] leading-none text-bronze">
+                <p className="mt-3 font-accent text-[clamp(53px,6.24vw,82px)] leading-none text-bronze">
                   {milestone.year}
                 </p>
-                <h3 className="mt-3 max-w-xl font-display text-[clamp(29px,3vw,48px)] leading-[1.12] tracking-[-0.04em]">
+                <h3 className="mt-3 max-w-xl font-display text-[clamp(24px,2.34vw,36px)] leading-[1.12] tracking-[-0.04em]">
                   {milestone.title}
                 </h3>
                 <p className="type-body mt-4 max-w-lg text-obsidian/70">
@@ -214,7 +214,7 @@ export function Legacy() {
               <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-7 border-t border-ochre/35 pt-7 lg:mt-5">
                 {STATS.map((stat, index) => (
                   <div key={stat.label}>
-                    <p className="font-display text-[clamp(32px,3.2vw,54px)] leading-none text-obsidian">
+                    <p className="font-display text-[clamp(27px,2.5vw,41px)] leading-none text-obsidian">
                       <span ref={(element) => { countRefs.current[index] = element; }}>0</span>
                       <span className="text-ochre">{stat.suffix}</span>
                       {stat.unit && (
