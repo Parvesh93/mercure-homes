@@ -96,7 +96,7 @@ export function Legacy() {
               <a href="/sdp-group" className="mt-6 inline-flex w-fit border-b border-ochre pb-2 text-xs uppercase tracking-[.16em] text-bronze">Discover the SDP Group ↗</a>
             </div>
             <figure className="min-w-0">
-              <div className="aspect-[16/7.5] max-h-[220px] overflow-hidden bg-alabaster">
+              <div className="h-[180px] w-full overflow-hidden bg-alabaster sm:h-[220px]">
                 <img key={stat.image} src={stat.image} alt={stat.caption} loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-2 text-xs tracking-[.04em] text-obsidian/55">{stat.caption}</figcaption>
