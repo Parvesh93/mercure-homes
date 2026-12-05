@@ -58,7 +58,7 @@ export function Legacy() {
 
   return (
     <section id="legacy" ref={rootRef} data-chapter data-theme="light" className="marble relative z-40 bg-ivory text-obsidian">
-      <div className="mx-auto max-w-[1680px] px-6 py-7 md:px-12 lg:px-20 lg:py-9">
+      <div className="mx-auto max-w-[1680px] px-6 pb-7 pt-12 md:px-12 lg:px-20 lg:pb-9 lg:pt-14">
         <div className="grid gap-3 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14">
           <div><p className="type-eyebrow">05 — The SDP Group Legacy</p>
           <h2 className="mt-3 flex flex-col gap-1 text-obsidian">
