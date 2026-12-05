@@ -51,7 +51,7 @@ export function Statement() {
       data-theme="light"
       className="marble relative z-10 -mt-[100vh] bg-ivory shadow-[0_-40px_80px_-20px_oklch(0.215_0_0/0.35)]"
     >
-      <div className="mx-auto grid min-h-screen grid-cols-12 gap-x-6 px-6 pb-24 pt-32 md:px-12 lg:px-20">
+      <div className="mx-auto grid grid-cols-12 gap-x-6 px-6 pb-12 pt-32 md:px-12 lg:px-20 lg:pb-14">
         <div data-side className="col-span-12 mb-12 flex items-start justify-between lg:col-span-2 lg:mb-0 lg:flex-col">
           <p className="type-eyebrow">02 — Our Philosophy</p>
         </div>
@@ -83,7 +83,6 @@ export function Statement() {
       <div className="px-6 md:px-12 lg:px-20">
         <div data-line className="hairline-gold origin-left" />
       </div>
-      <div className="h-[12vh]" />
     </section>
   );
 }
