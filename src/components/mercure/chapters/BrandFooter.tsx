@@ -43,14 +43,23 @@ export function BrandFooter() {
             Back to {CHAPTERS[0].name} ↑
           </button>
         </div>
-        <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden px-6 pb-8 pt-6 md:px-12 lg:px-20">
-          <img
-            data-mark
-            src="/brand/logos/mercure-full-white.svg"
-            alt=""
-            className="mx-auto block h-auto w-full max-w-[1050px] opacity-[0.12] will-change-transform"
-            draggable={false}
-          />
+        <div aria-label="Mercure Homes" className="mercure-logo-marquee overflow-hidden border-t border-ochre/15 py-5 md:py-6">
+          <div className="mercure-logo-marquee-track">
+            {[0, 1].map((copy) => (
+              <div key={copy} aria-hidden={copy === 1 ? "true" : undefined} className="mercure-logo-marquee-group">
+                {Array.from({ length: 8 }, (_, index) => (
+                  <img
+                    key={index}
+                    src="/brand/logos/mercure-full-white.svg"
+                    alt=""
+                    loading="lazy"
+                    draggable={false}
+                    className="mercure-logo-marquee-logo"
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </footer>
   );

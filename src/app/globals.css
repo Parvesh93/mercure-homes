@@ -71,3 +71,36 @@ html { font-size: 16px; }
 body { font-size: 1rem; line-height: 1.65; }
 p { overflow-wrap: break-word; }
 @media (max-width: 767px) { body { font-size: .9375rem; } }
+
+/* Small, seamless brand signature at the very bottom of the shared footer. */
+.mercure-logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mercure-logo-marquee 38s linear infinite;
+  will-change: transform;
+}
+.mercure-logo-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3rem;
+  padding-right: 3rem;
+}
+.mercure-logo-marquee-logo {
+  display: block;
+  width: 126px;
+  height: auto;
+  flex: 0 0 auto;
+  opacity: 0.35;
+}
+@keyframes mercure-logo-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 767px) {
+  .mercure-logo-marquee-group { gap: 2rem; padding-right: 2rem; }
+  .mercure-logo-marquee-logo { width: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mercure-logo-marquee-track { animation: none; will-change: auto; }
+}
