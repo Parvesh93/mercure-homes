@@ -56,7 +56,7 @@ export function Statement() {
           <p className="type-eyebrow">02 — Our Philosophy</p>
         </div>
         <div className="col-span-12 lg:col-span-10">
-          <p data-sentence className="font-display text-[clamp(2rem,4.3vw,4.4rem)] leading-[1.12] tracking-[-0.01em] text-obsidian">
+          <p data-sentence className="font-display text-[clamp(1.85rem,3.05vw,3.2rem)] leading-[1.22] tracking-[-0.01em] text-obsidian">
             {WORDS.map((x, i) => (
               <span key={i}>
                 <span data-word className={x.accent ? "font-accent italic text-bronze" : undefined}>
@@ -65,8 +65,8 @@ export function Statement() {
               </span>
             ))}
           </p>
-          <div className="mt-16 grid gap-10 md:grid-cols-2">
-            <p data-side className="type-body text-obsidian/70">
+          <div className="mt-12 grid gap-10 md:grid-cols-2">
+            <p data-side className="max-w-[600px] text-[clamp(0.95rem,1.05vw,1.06rem)] leading-[1.8] text-obsidian/70">
               Rooted in the SDP Group's fifty years of manufacturing precision, every piece is shaped in-house — from the first
               sketch to the final, hand-finished detail.
             </p>
