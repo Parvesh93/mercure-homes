@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useSite } from "./motion";
-import { InnerLayout, products, type Item } from "./InnerPages";
+import { InnerLayout, PageHero, products, type Item } from "./InnerPages";
 import ProductMediaSlider from "./ProductMediaSlider";
 
 type Catalogue = "products" | "services";
@@ -87,40 +87,12 @@ export default function CollectionsArchive() {
   return (
     <InnerLayout>
       <div className="bg-[#FFF9F1] text-[#1A1A1A]">
-        {/* Intro is intentionally restrained, more editorial than a traditional page hero. */}
-        <section
-          data-chapter
-          data-theme="light"
-          data-header-theme="light"
-          className="relative overflow-hidden border-b border-[#462B16]/15 px-6 pb-12 pt-[clamp(150px,15vw,240px)] md:px-12 lg:px-20 lg:pb-20"
-        >
-          <div className="mx-auto max-w-[1680px]">
-            <div className="flex items-center justify-between gap-6 text-[10px] font-semibold uppercase tracking-[.24em] text-[#855B2B]">
-              <span>Mercure Homes — Archive</span>
-              <span className="hidden md:inline">Furniture · Lighting · Interiors</span>
-            </div>
-            <div className="mt-[clamp(48px,7vw,105px)] grid gap-8 lg:grid-cols-[1fr_300px] lg:items-end">
-              <div>
-                <motion.h1
-                  initial={{ opacity: 0, y: 35 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-display text-[clamp(51px,8.58vw,82px)] font-normal leading-[1.08] tracking-[-.075em]"
-                >
-                  The <span className="font-accent italic text-[#855B2B]">collection.</span>
-                </motion.h1>
-              </div>
-              <motion.p
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.25 }}
-                className="max-w-[320px] pb-2 text-[14px] leading-[1.8] text-[#462B16]/75"
-              >
-                Considered furniture, modular spaces, lighting and textiles. Designed to become entirely your own.
-              </motion.p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          eyebrow="Collections"
+          title="The collection."
+          lead="Considered furniture, modular spaces, lighting and textiles. Designed to become entirely your own."
+          image="/lovable/assets/legacy-experience.jpg"
+        />
 
         {/* Products and services are distinct, but share one minimal archive navigation. */}
         <div className="sticky top-16 z-40 border-b border-[#462B16]/15 bg-[#FFF9F1]/95 px-6 backdrop-blur-xl md:px-12 lg:px-20">
