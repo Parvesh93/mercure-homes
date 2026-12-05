@@ -151,7 +151,7 @@ export default function CollectionsArchive() {
                   ))}
                 </div>
 
-                <div className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-9 xl:gap-y-20">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-16">
                   {visible.map((item, index) => {
                     // Made-to-order products have no published stock quantity or
                     // fixed price. Never imply a verified inventory or price.
@@ -178,7 +178,7 @@ export default function CollectionsArchive() {
                         <button
                           type="button"
                           onClick={() => setSelected(item)}
-                          className="mt-4 block w-full pb-3 text-left font-display text-[clamp(23px,2.05vw,33px)] font-medium leading-[1.15] tracking-[-.045em] text-[#462B16] hover:text-[#855B2B]"
+                          className="mt-3 block w-full pb-2 text-left font-display text-[clamp(17px,1.75vw,27px)] font-medium leading-[1.15] tracking-[-.045em] text-[#462B16] hover:text-[#855B2B]"
                           aria-label={`Open details for ${item.name}`}
                         >
                           Archive #{archiveNumber}
@@ -188,7 +188,7 @@ export default function CollectionsArchive() {
                           {details.map(([label, value]) => (
                             <div
                               key={label}
-                              className="grid grid-cols-[minmax(90px,30%)_minmax(0,1fr)] gap-3 border-b border-[#462B16]/65 py-[9px] text-[clamp(13px,1.25vw,17px)] leading-[1.35]"
+                              className="grid grid-cols-1 gap-0.5 border-b border-[#462B16]/40 py-2 text-[11px] leading-[1.35] sm:text-[12px] xl:grid-cols-[minmax(60px,34%)_minmax(0,1fr)] xl:gap-2 xl:text-[13px]"
                             >
                               <dt className="font-medium">{label}</dt>
                               <dd className="min-w-0 break-words font-medium">{value}</dd>
