@@ -23,7 +23,7 @@ export function Legacy() {
     const root = rootRef.current;
     if (!root) return;
     const update = (p: number) => {
-      if (lineRef.current) lineRef.current.style.transform = "scaleX(" + p + ")";
+      if (lineRef.current) lineRef.current.style.width = (p * 100) + "%";
       const index = Math.min(milestones.length - 1, Math.floor(p * milestones.length));
       setActive(previous => previous === index ? previous : index);
       STATS.forEach((item, i) => {
@@ -58,28 +58,29 @@ export function Legacy() {
 
   return (
     <section id="legacy" ref={rootRef} data-chapter data-theme="light" className="marble relative z-40 bg-ivory text-obsidian">
-      <div className="mx-auto max-w-[1680px] px-6 py-8 md:px-12 lg:px-20 lg:py-10">
-        <div className="max-w-4xl">
-          <p className="type-eyebrow">05 — The SDP Group Legacy</p>
+      <div className="mx-auto max-w-[1680px] px-6 py-7 md:px-12 lg:px-20 lg:py-9">
+        <div className="grid gap-3 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14">
+          <div><p className="type-eyebrow">05 — The SDP Group Legacy</p>
           <h2 className="mt-3 flex flex-col gap-1 text-obsidian">
             <span className="block font-display text-[clamp(29px,3.43vw,55px)] leading-[1.13] tracking-[-0.05em]">Fifty years of precision,</span>
             <span className="block font-accent text-[clamp(29px,3.43vw,55px)] italic leading-[1.13] tracking-[-0.04em] text-bronze">now shaping homes.</span>
           </h2>
-          <p className="type-body mt-4 max-w-2xl text-obsidian/70">
+          </div>
+          <p className="type-body max-w-[490px] text-obsidian/70 lg:pb-1">
             Mercure Homes is the residential house of the SDP Group — a family of engineers,
             machine makers and material specialists. That discipline lives in every joint,
             every finish, every detail.
           </p>
         </div>
 
-        <div className="mt-5 lg:mt-7" aria-label="SDP Group history">
-          <div className="w-full pb-2" role="group" aria-label="Scroll to explore the timeline">
-            <div className="relative grid grid-cols-4 pt-4">
-              <div aria-hidden="true" className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[22px] h-px bg-ochre/40" /><div ref={lineRef} aria-hidden="true" className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[22px] h-[2px] origin-left scale-x-0 bg-ochre" />
+        <div className="mt-6 lg:mt-7" aria-label="SDP Group history">
+          <div className="w-full pb-1" role="group" aria-label="Scroll to explore the timeline">
+            <div className="relative grid grid-cols-4 pt-3">
+              <div aria-hidden="true" className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[18px] h-[3px] rounded-full bg-bronze/20"><div ref={lineRef} className="h-full w-0 rounded-full bg-ochre shadow-[0_0_9px_rgba(202,165,68,0.45)]" /></div>
               {milestones.map((item, index) => (
-                <div key={item.year} aria-current={index === active ? "step" : undefined} className="group relative flex min-h-[82px] flex-col items-center px-1 text-center md:px-3"
+                <div key={item.year} aria-current={index === active ? "step" : undefined} className="group relative flex min-h-[72px] flex-col items-center px-1 text-center md:px-3"
                 >
-                  <span aria-hidden="true" className={"relative z-10 block h-[13px] w-[13px] rounded-full border-2 border-ochre transition-[background-color,transform] duration-300 " + (index === active ? "scale-125 bg-ochre" : "bg-ivory group-hover:bg-ochre/50")} />
+                  <span aria-hidden="true" className={"relative z-10 block h-[13px] w-[13px] rounded-full border-2 border-ochre transition-[background-color,transform] duration-300 " + (index <= active ? "scale-125 bg-ochre shadow-[0_0_0_3px_rgba(202,165,68,0.14)]" : "bg-ivory")} />
                   <span className={"mt-4 font-accent text-[clamp(25px,2.4vw,38px)] leading-none transition-colors " + (index === active ? "text-bronze" : "text-obsidian/55")}>{item.year}</span>
                   <span className={"mt-2 font-display text-[12px] leading-snug transition-colors md:text-[13px] " + (index === active ? "text-obsidian" : "text-obsidian/60")}>{item.title}</span>
                 </div>
@@ -87,7 +88,7 @@ export function Legacy() {
             </div>
           </div>
 
-          <div className="mt-3 grid items-center gap-4 border-t border-ochre/35 pt-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+          <div className="mt-1 grid items-center gap-4 border-t border-ochre/35 pt-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
             <div aria-live="polite" className="lg:pr-5">
               <p className="type-eyebrow text-bronze">{String(active + 1).padStart(2, "0")} / {String(milestones.length).padStart(2, "0")} — {milestone.year}</p>
               <h3 className="mt-3 font-display text-[clamp(23px,2.25vw,34px)] leading-[1.2] tracking-[-0.035em]">{milestone.title}</h3>
@@ -95,7 +96,7 @@ export function Legacy() {
               <a href="/sdp-group" className="mt-6 inline-flex w-fit border-b border-ochre pb-2 text-xs uppercase tracking-[.16em] text-bronze">Discover the SDP Group ↗</a>
             </div>
             <figure className="min-w-0">
-              <div className="aspect-[16/7] max-h-[235px] overflow-hidden bg-alabaster">
+              <div className="aspect-[16/7.5] max-h-[220px] overflow-hidden bg-alabaster">
                 <img key={stat.image} src={stat.image} alt={stat.caption} loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-2 text-xs tracking-[.04em] text-obsidian/55">{stat.caption}</figcaption>
@@ -103,7 +104,7 @@ export function Legacy() {
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-4 border-t border-ochre/25 pt-4 sm:grid-cols-4">
+        <div className="mt-3 grid grid-cols-2 gap-4 border-t border-ochre/25 pt-3 sm:grid-cols-4">
           {STATS.map((item) => (
             <div key={item.label}>
               <p className="font-display text-[clamp(23px,2vw,32px)] leading-none">
