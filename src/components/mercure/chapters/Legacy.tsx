@@ -31,8 +31,10 @@ export function Legacy() {
         if (node) node.textContent = Math.round(item.value * smoothstep(i / STATS.length, (i + 1) / STATS.length, p)).toLocaleString("en-IN");
       });
     };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches) {
       update(1);
+      setActive(0);
+      if (lineRef.current) lineRef.current.style.width = "0%";
       return;
     }
     const ctx = gsap.context(() => {
@@ -62,7 +64,7 @@ export function Legacy() {
         <div className="grid gap-3 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14">
           <div><p className="type-eyebrow">05 — The SDP Group Legacy</p>
           <h2 className="mt-3 flex flex-col gap-1 text-obsidian">
-            <span className="block font-display text-[clamp(29px,3.43vw,55px)] leading-[1.13] tracking-[-0.05em]">Fifty years of precision,</span>
+            <span className="block font-display text-[clamp(25px,3.43vw,55px)] leading-[1.13] tracking-[-0.05em]">Fifty years of precision,</span>
             <span className="block font-accent text-[clamp(29px,3.43vw,55px)] italic leading-[1.13] tracking-[-0.04em] text-bronze">now shaping homes.</span>
           </h2>
           </div>
@@ -78,12 +80,12 @@ export function Legacy() {
             <div className="relative grid grid-cols-4 pt-3">
               <div aria-hidden="true" className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[18px] h-[3px] rounded-full bg-bronze/20"><div ref={lineRef} className="h-full w-0 rounded-full bg-ochre shadow-[0_0_9px_rgba(202,165,68,0.45)]" /></div>
               {milestones.map((item, index) => (
-                <div key={item.year} aria-current={index === active ? "step" : undefined} className="group relative flex min-h-[72px] flex-col items-center px-1 text-center md:px-3"
+                <button type="button" key={item.year} onClick={() => { if (window.matchMedia("(max-width: 767px)").matches) setActive(index); }} aria-current={index === active ? "step" : undefined} aria-label={`View ${item.year} milestone`} className="group relative flex min-h-[72px] flex-col items-center px-1 text-center md:px-3"
                 >
                   <span aria-hidden="true" className={"relative z-10 block h-[13px] w-[13px] rounded-full border-2 border-ochre transition-[background-color,transform] duration-300 " + (index <= active ? "scale-125 bg-ochre shadow-[0_0_0_3px_rgba(202,165,68,0.14)]" : "bg-ivory")} />
-                  <span className={"mt-4 font-accent text-[clamp(25px,2.4vw,38px)] leading-none transition-colors " + (index === active ? "text-bronze" : "text-obsidian/55")}>{item.year}</span>
+                  <span className={"mt-4 font-accent text-[clamp(18px,2.4vw,38px)] leading-none transition-colors " + (index === active ? "text-bronze" : "text-obsidian/55")}>{item.year}</span>
                   <span className={"mt-2 font-display text-[12px] leading-snug transition-colors md:text-[13px] " + (index === active ? "text-obsidian" : "text-obsidian/60")}>{item.title}</span>
-                </div>
+                </button>
               ))}
             </div>
           </div>

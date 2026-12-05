@@ -20,7 +20,8 @@ export function Hero() {
   useEffect(() => {
     const onScroll = () => {
       const vh = window.innerHeight;
-      const p = Math.min(1, Math.max(0, window.scrollY / vh));
+      const mobile = window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches;
+      const p = mobile ? 0 : Math.min(1, Math.max(0, window.scrollY / vh));
       if (film.current) film.current.style.transform = `scale(${1 + p * 0.08})`;
       if (copy.current) {
         copy.current.style.transform = `translate3d(0, ${-window.scrollY * 0.6}px, 0)`;
@@ -61,8 +62,8 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="top" ref={wrap} data-chapter data-theme="dark" className="relative h-[200vh] bg-obsidian">
-      <div className="sticky top-0 h-screen overflow-hidden">
+    <section id="top" ref={wrap} data-chapter data-theme="dark" className="relative h-[100svh] bg-obsidian lg:h-[200vh]">
+      <div className="relative top-0 h-[100svh] overflow-hidden lg:sticky lg:h-screen">
         <div ref={film} className="absolute inset-0 will-change-transform">
           <img
             src={hero}
@@ -98,9 +99,9 @@ export function Hero() {
 
         <div ref={shade} className="pointer-events-none absolute inset-0 bg-obsidian opacity-0" />
 
-        <div ref={copy} className="relative flex h-full flex-col justify-end px-6 pb-[14vh] md:px-12 lg:px-20">
+        <div ref={copy} className="relative flex h-full flex-col justify-end px-6 pb-[max(80px,12svh)] pt-24 md:px-12 lg:px-20 lg:pb-[14vh]">
           <motion.p
-            className="type-eyebrow mb-6"
+            className="type-eyebrow mb-3 sm:mb-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: introDone ? 1 : 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
@@ -112,7 +113,7 @@ export function Hero() {
             <RevealLines play={introDone} delay={0.12} lines={["Crafted for living."]} lineClassName="type-accent !leading-[1.13] text-ochre" />
           </h1>
           <motion.div
-            className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+            className="mt-5 flex flex-col gap-4 sm:mt-8 md:flex-row md:items-end md:justify-between"
             initial={{ opacity: 0, y: 20 }}
             animate={introDone ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, ease: EASE.settle, delay: 0.6 }}
@@ -120,17 +121,17 @@ export function Hero() {
             <p className="type-body max-w-md text-ivory/80">
               Furniture, lighting and complete interiors — shaped around how you live, and built with the precision of five decades.
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-2.5 sm:gap-4">
               <button
                 onClick={() => scrollTo("#wheel")}
-                className="group inline-flex items-center gap-3 bg-ivory px-7 py-4 type-small uppercase tracking-[0.16em] text-obsidian transition-colors duration-300 hover:bg-ochre"
+                className="group inline-flex items-center gap-3 bg-ivory px-4 py-3 type-small sm:px-7 sm:py-4 uppercase tracking-[0.16em] text-obsidian transition-colors duration-300 hover:bg-ochre"
               >
                 Explore collections
                 <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </button>
               <button
                 onClick={() => setEnquiryOpen(true)}
-                className="inline-flex items-center gap-3 border border-ivory/40 px-7 py-4 type-small uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:border-ochre hover:text-ochre"
+                className="inline-flex items-center gap-3 border border-ivory/40 px-4 py-3 type-small sm:px-7 sm:py-4 uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:border-ochre hover:text-ochre"
               >
                 Book a visit
               </button>
@@ -140,7 +141,7 @@ export function Hero() {
 
         <motion.button
           onClick={() => scrollTo("#statement")}
-          className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3"
+          className="absolute bottom-4 left-1/2 hidden md:flex flex -translate-x-1/2 flex-col items-center gap-3"
           initial={{ opacity: 0 }}
           animate={{ opacity: introDone ? 1 : 0 }}
           transition={{ delay: 1.1, duration: 0.8 }}

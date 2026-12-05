@@ -49,14 +49,14 @@ export function Statement() {
       ref={root}
       data-chapter
       data-theme="light"
-      className="marble relative z-10 -mt-[100vh] bg-ivory shadow-[0_-40px_80px_-20px_oklch(0.215_0_0/0.35)]"
+      className="marble relative z-10 lg:-mt-[100vh] bg-ivory shadow-[0_-40px_80px_-20px_oklch(0.215_0_0/0.35)]"
     >
-      <div className="mx-auto grid grid-cols-12 gap-x-6 px-6 pb-12 pt-32 md:px-12 lg:px-20 lg:pb-14">
-        <div data-side className="col-span-12 mb-12 flex items-start justify-between lg:col-span-2 lg:mb-0 lg:flex-col">
+      <div className="mx-auto grid grid-cols-12 gap-x-6 px-6 pb-12 pt-20 md:px-12 lg:px-20 lg:pb-14 lg:pt-32">
+        <div data-side className="col-span-12 mb-7 flex items-start justify-between lg:col-span-2 lg:mb-0 lg:flex-col">
           <p className="type-eyebrow">02 — Our Philosophy</p>
         </div>
         <div className="col-span-12 lg:col-span-10">
-          <p data-sentence className="font-display text-[clamp(1.85rem,3.05vw,3.2rem)] leading-[1.22] tracking-[-0.01em] text-obsidian">
+          <p data-sentence className="font-display text-[clamp(1.7rem,3.05vw,3.2rem)] leading-[1.22] tracking-[-0.01em] text-obsidian">
             {WORDS.map((x, i) => (
               <span key={i}>
                 <span data-word className={x.accent ? "font-accent italic text-bronze" : undefined}>
@@ -65,7 +65,7 @@ export function Statement() {
               </span>
             ))}
           </p>
-          <div className="mt-12 grid gap-10 md:grid-cols-2">
+          <div className="mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-10">
             <p data-side className="max-w-[600px] text-[clamp(0.95rem,1.05vw,1.06rem)] leading-[1.8] text-obsidian/70">
               Rooted in the SDP Group's fifty years of manufacturing precision, every piece is shaped in-house — from the first
               sketch to the final, hand-finished detail.

@@ -18,13 +18,13 @@ export function Projects() {
       className="relative z-30 bg-obsidian text-ivory"
     >
       <div className="hairline-gold opacity-60" />
-      <div className="mx-auto px-6 pb-12 pt-20 md:px-12 md:pb-16 md:pt-24 lg:px-20 lg:pb-16 lg:pt-28">
+      <div className="mx-auto px-6 pb-9 pt-16 md:px-12 md:pb-16 md:pt-24 lg:px-20 lg:pb-16 lg:pt-28">
         <p className="type-eyebrow">04 — Featured Projects</p>
         <h2 className="mt-5 max-w-[1150px] text-ivory">
-          <span className="block font-display text-[clamp(37px,4.29vw,76px)] leading-[1.1] tracking-[-0.055em]">
+          <span className="block font-display text-[clamp(29px,4.29vw,76px)] leading-[1.1] tracking-[-0.055em]">
             Spaces, composed
           </span>
-          <span className="mt-1 block font-accent text-[clamp(35px,4.21vw,74px)] italic leading-[1.13] tracking-[-0.04em] text-ochre">
+          <span className="mt-1 block font-accent text-[clamp(27px,4.21vw,74px)] italic leading-[1.13] tracking-[-0.04em] text-ochre">
             from first line to final detail.
           </span>
         </h2>
@@ -131,7 +131,7 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
       className={`relative isolate h-auto bg-obsidian lg:h-[330vh] ${index > 0 ? "lg:-mt-[100vh]" : ""}`}
       style={{ zIndex: index + 1 }}
     >
-      <div className="relative min-h-screen overflow-hidden lg:sticky lg:top-0 lg:h-screen">
+      <div className="relative min-h-[0] overflow-hidden lg:sticky lg:top-0 lg:h-screen">
         <div ref={frameRef} className="absolute inset-0 overflow-hidden">
           <img
             ref={imageRef}
@@ -150,7 +150,7 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
 
         {/* Content is confined to the upper part on desktop, leaving a
             dedicated bottom runway for the horizontal image gallery. */}
-        <div className="relative z-10 flex min-h-screen flex-col px-6 pb-10 pt-28 md:px-12 lg:h-full lg:min-h-0 lg:pb-0 lg:pt-[16vh] lg:px-20">
+        <div className="relative z-10 flex min-h-[550px] flex-col px-6 pb-9 pt-20 md:px-12 lg:h-full lg:min-h-0 lg:pb-0 lg:pt-[16vh] lg:px-20">
           <div ref={copyRef} className="grid gap-7 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               <p className="type-eyebrow">
@@ -159,7 +159,7 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
               <p className="mt-4 font-accent text-[clamp(1.6rem,2.6vw,2.4rem)] italic leading-none text-ochre">
                 {p.accent}
               </p>
-              <h3 className="mt-1 font-display text-[clamp(2.75rem,5.4vw,5.5rem)] uppercase leading-[0.96] tracking-[0.02em] text-ivory">
+              <h3 className="mt-1 font-display text-[clamp(2.1rem,5.4vw,5.5rem)] uppercase leading-[0.96] tracking-[0.02em] text-ivory">
                 {p.caps}
               </h3>
               <p className="mt-3 font-display text-lg tracking-[0.12em] text-ivory/85">{p.name}</p>
@@ -182,7 +182,7 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
           </div>
 
           {/* Mobile: swipeable gallery, always visible and in normal flow. */}
-          <div className="relative z-20 mt-10 w-full lg:hidden">
+          <div className="relative z-20 mt-7 w-full lg:hidden">
             <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:-mx-12 md:px-12">
               {p.details.map((detail) => (
                 <figure key={detail.caption} className="w-[72vw] max-w-[340px] shrink-0 snap-center">

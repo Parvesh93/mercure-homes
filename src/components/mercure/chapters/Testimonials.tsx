@@ -29,8 +29,8 @@ export function Testimonials() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="mx-auto grid min-h-screen grid-cols-12 items-center gap-x-6 gap-y-12 px-6 py-28 md:px-12 lg:px-20">
-        <div className="relative col-span-12 aspect-[4/5] overflow-hidden lg:col-span-4">
+      <div className="mx-auto grid grid-cols-12 items-center gap-x-6 gap-y-7 px-6 py-16 lg:min-h-screen lg:gap-y-12 lg:py-28 md:px-12 lg:px-20">
+        <div className="relative col-span-12 aspect-[4/3] overflow-hidden sm:aspect-[4/5] lg:col-span-4">
           <AnimatePresence initial={false}>
             <motion.img
               key={i}
@@ -51,12 +51,12 @@ export function Testimonials() {
             <p className="type-eyebrow">07 — In their words</p>
             <span className="type-small text-obsidian/50">Placeholder quotes</span>
           </div>
-          <span className="mt-8 block font-accent text-[7rem] leading-[0.5] text-ochre" aria-hidden>
+          <span className="mt-8 block font-accent text-[4rem] leading-[0.5] sm:text-[7rem] text-ochre" aria-hidden>
             “
           </span>
-          <div className="relative min-h-[14rem] md:min-h-[12rem]">
+          <div className="relative min-h-[10rem] md:min-h-[12rem]">
             <AnimatePresence mode="wait">
-              <motion.blockquote key={i} className="font-accent text-[clamp(1.6rem,2.7vw,2.6rem)] italic leading-[1.25] text-obsidian" exit={{ opacity: 0, y: -10, transition: { duration: 0.35 } }}>
+              <motion.blockquote key={i} className="font-accent text-[clamp(1.4rem,2.7vw,2.6rem)] italic leading-[1.25] text-obsidian" exit={{ opacity: 0, y: -10, transition: { duration: 0.35 } }}>
                 {t.quote.split(" ").map((w, k) => (
                   <span key={k} className="inline-block overflow-hidden align-bottom">
                     <motion.span

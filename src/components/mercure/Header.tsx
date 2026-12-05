@@ -66,7 +66,7 @@ export function Header() {
         <div
           className={cn(
             "mx-auto flex items-center justify-between px-6 transition-[height] duration-300 md:px-10",
-            overHero ? "h-24" : "h-16",
+            overHero ? "h-20 sm:h-24" : "h-16",
           )}
         >
           <a href="#top" onClick={(e) => (e.preventDefault(), go(window.location.pathname === "/" ? "#top" : "/"))} className="shrink-0">
@@ -88,7 +88,7 @@ export function Header() {
               onClick={() => setMenu((m) => !m)}
               aria-label={menu ? "Close menu" : "Open menu"}
               aria-expanded={menu}
-              className="relative z-[60] flex h-10 w-10 flex-col items-center justify-center gap-[6px]"
+              className="relative z-[60] flex h-11 w-11 flex-col items-center justify-center gap-[6px]"
             >
               <span
                 className={cn(
@@ -133,7 +133,7 @@ function MenuOverlay({ open, onGo }: { open: boolean; onGo: (href: string) => vo
           transition={{ duration: 0.8, ease: EASE.atelier }}
           data-lenis-prevent
         >
-          <div className="mx-auto grid min-h-full grid-cols-1 gap-10 px-6 pb-12 pt-28 md:px-10 lg:grid-cols-12">
+          <div className="mx-auto grid min-h-full grid-cols-1 gap-8 px-6 pb-12 pt-24 md:px-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="type-eyebrow mb-8">Menu</p>
               <ul className="space-y-1">
@@ -153,7 +153,7 @@ function MenuOverlay({ open, onGo }: { open: boolean; onGo: (href: string) => vo
                       <span className="type-eyebrow w-8 text-[0.68rem]">{p.num}</span>
                       <span
                         className={cn(
-                          "font-display text-[2.6rem] leading-[1.05] transition-[color,transform] duration-500 md:text-[3.5rem] xl:text-[4.25rem]",
+                          "font-display text-[clamp(1.95rem,8vw,2.6rem)] leading-[1.1] transition-[color,transform] duration-500 md:text-[3.5rem] xl:text-[4.25rem]",
                           hover === i ? "translate-x-3 text-ivory" : "text-ivory/45",
                         )}
                       >
@@ -164,7 +164,7 @@ function MenuOverlay({ open, onGo }: { open: boolean; onGo: (href: string) => vo
                 ))}
               </ul>
 
-              <div className="mt-14 grid gap-10 sm:grid-cols-2">
+              <div className="mt-9 grid gap-8 sm:grid-cols-2">
                 <div>
                   <p className="type-eyebrow mb-4">On this page</p>
                   <ul className="grid grid-cols-2 gap-x-6 gap-y-2">

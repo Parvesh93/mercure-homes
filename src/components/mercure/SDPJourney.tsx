@@ -58,7 +58,7 @@ export function SDPJourney({ milestones }: { milestones: readonly JourneyMilesto
   return (
     <section ref={sectionRef} data-chapter data-theme="dark" className="relative isolate overflow-hidden bg-obsidian text-ivory lg:min-h-[100svh]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_30%,rgba(133,91,43,0.14),transparent_58%)]" />
-      <div className="relative mx-auto flex w-full max-w-[1680px] flex-col justify-center px-6 py-16 md:px-12 lg:min-h-[100svh] lg:px-20 lg:py-20">
+      <div className="relative mx-auto flex w-full max-w-[1680px] flex-col justify-center px-6 py-12 md:px-12 lg:min-h-[100svh] lg:px-20 lg:py-20">
         <div className="flex items-center justify-between gap-5 border-b border-ivory/15 pb-5">
           <p className="type-eyebrow">01 — Our journey</p>
           <p className="text-[10px] uppercase tracking-[.18em] text-ivory/45">1972 — 2023 · Six milestones</p>
@@ -112,11 +112,11 @@ export function SDPJourney({ milestones }: { milestones: readonly JourneyMilesto
         </div>
 
         {/* Natural scrolling and readable cards on touch devices. */}
-        <div className="mt-10 space-y-10 lg:hidden">
+        <div className="mt-8 space-y-8 lg:hidden">
           {milestones.map((milestone, index) => (
             <article key={milestone[0]} className="border-t border-ochre/30 pt-5">
               <div className="flex items-baseline justify-between gap-4">
-                <p className="font-accent text-[50px] leading-none text-ochre">{milestone[0]}</p>
+                <p className="font-accent text-[42px] leading-none text-ochre">{milestone[0]}</p>
                 <span className="text-[10px] tracking-[.16em] text-ochre">{String(index + 1).padStart(2, "0")} / 06</span>
               </div>
               <h3 className="mt-3 font-display text-[clamp(23px,5vw,32px)] leading-tight">{milestone[1]}</h3>

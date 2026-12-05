@@ -131,11 +131,11 @@ export function CollectionsWheel() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.16]" style={{
         backgroundImage: "repeating-linear-gradient(125deg, transparent 0px, transparent 190px, rgba(133,91,43,.09) 191px, transparent 192px)"
       }} />
-      <span aria-hidden="true" className="mh-wheel-ghost pointer-events-none absolute left-1/2 top-[43%] w-full -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[clamp(76px,14vw,110px)] lg:text-[clamp(160px,13vw,240px)] font-light leading-none tracking-[-.085em] text-transparent" style={{ WebkitTextStroke: "1px rgba(70,43,22,.17)" }}>
+      <span aria-hidden="true" className="mh-wheel-ghost pointer-events-none absolute left-1/2 top-[43%] w-full -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[clamp(54px,12vw,100px)] lg:text-[clamp(160px,13vw,240px)] font-light leading-none tracking-[-.085em] text-transparent" style={{ WebkitTextStroke: "1px rgba(70,43,22,.17)" }}>
         {current.word}
       </span>
 
-      <div className="relative mx-auto min-h-[100svh] max-w-[1920px] px-6 pb-12 pt-[105px] md:px-12 lg:px-[3.2vw] lg:pb-9 lg:pt-[105px]">
+      <div className="relative mx-auto min-h-[100svh] max-w-[1920px] px-6 pb-16 pt-[90px] md:px-12 lg:px-[3.2vw] lg:pb-9 lg:pt-[105px]">
         {/* Top-left: same copy hierarchy as Lovable reference */}
         <div className="relative z-20 max-w-[430px]">
           <p className="type-eyebrow">03 — The Collections</p>
@@ -146,7 +146,7 @@ export function CollectionsWheel() {
         </div>
 
         {/* Collection position; orbit orientation is fixed by design. */}
-        <div className="mh-wheel-settings absolute right-6 top-[104px] z-30 text-right md:right-12 lg:right-[7.5vw]">
+        <div className="mh-wheel-settings absolute right-6 top-[92px] z-30 text-right md:right-12 lg:right-[7.5vw]">
           <div className="font-display text-[35px] leading-none tracking-[-.05em]">
             {String(active + 1).padStart(2, "0")}
             <span className="ml-3 text-[13px] tracking-normal text-walnut/60">/ 05</span>
@@ -215,9 +215,9 @@ export function CollectionsWheel() {
         </div>
 
         {/* Active details anchored bottom left */}
-        <div className="mh-wheel-details relative z-20 mt-[clamp(70px,9vw,130px)] max-w-[430px] lg:absolute lg:bottom-[7.5vh] lg:left-[3.2vw] lg:mt-0">
+        <div className="mh-wheel-details relative z-20 mt-8 max-w-[430px] lg:absolute lg:bottom-[7.5vh] lg:left-[3.2vw] lg:mt-0">
           <p className="text-[12px] font-semibold uppercase tracking-[.17em] text-ochre">{current.kind}</p>
-          <h3 key={current.id} className="mh-wheel-name mt-2 font-display text-[clamp(40px,3.28vw,55px)] leading-none tracking-[-.055em]">
+          <h3 key={current.id} className="mh-wheel-name mt-2 font-display text-[clamp(30px,3.28vw,55px)] leading-none tracking-[-.055em]">
             {current.name}
           </h3>
           <p className="mt-5 max-w-[420px] text-[15px] leading-[1.9] text-obsidian/65">{current.teaser}</p>
@@ -227,7 +227,7 @@ export function CollectionsWheel() {
         </div>
 
         {/* Mobile / tablet: wheel + object in a correctly sized flow layout */}
-        <div className="relative z-10 mt-10 lg:hidden">
+        <div className="relative z-10 mt-8 lg:hidden">
           <div className="relative mx-auto aspect-square w-full max-w-[490px]" style={{ perspective: "900px" }}>
             <div className="absolute inset-[7%] transition-transform duration-700" style={{ transform: modeTransform }}>
               <div className="absolute inset-0 transition-transform duration-700" style={{ transform: `rotate(${rotation}deg)` }}>
