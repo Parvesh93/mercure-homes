@@ -113,7 +113,7 @@ const milestones=[
 ] as const;
 export function SDPGroupPage(){
   return <InnerLayout>
-    <PageHero eyebrow="The SDP Group" title="A legacy of precision, a future of beauty." lead="From a 1972 iron foundry to Mercure Homes in 2023 — a journey through stone, machines and interior design." dark/>
+    <PageHero eyebrow="The SDP Group" title="A legacy of precision, a future of beauty." lead="From a 1972 iron foundry to Mercure Homes in 2023 — a journey through stone, machines and interior design." image={heroPhoto}/>
 
     <SDPJourney milestones={milestones} />
 
