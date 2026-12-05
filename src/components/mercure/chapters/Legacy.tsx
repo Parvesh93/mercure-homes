@@ -57,8 +57,8 @@ export function Legacy() {
   const stat = STATS[active];
 
   return (
-    <section id="legacy" ref={rootRef} data-chapter data-theme="light" className="marble relative z-40 bg-ivory text-obsidian">
-      <div className="mx-auto max-w-[1680px] px-6 py-7 md:px-12 lg:px-20 lg:py-9">
+    <section id="legacy" ref={rootRef} data-chapter data-theme="light" className="marble relative z-40 bg-ivory text-obsidian lg:min-h-[100svh]">
+      <div className="mx-auto max-w-[1680px] px-6 py-7 md:px-12 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:px-20 lg:py-4">
         <div className="grid gap-3 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14">
           <div><p className="type-eyebrow">05 — The SDP Group Legacy</p>
           <h2 className="mt-3 flex flex-col gap-1 text-obsidian">
@@ -73,7 +73,7 @@ export function Legacy() {
           </p>
         </div>
 
-        <div className="mt-6 lg:mt-7" aria-label="SDP Group history">
+        <div className="mt-6 lg:mt-4" aria-label="SDP Group history">
           <div className="w-full pb-1" role="group" aria-label="Scroll to explore the timeline">
             <div className="relative grid grid-cols-4 pt-3">
               <div aria-hidden="true" className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[18px] h-[3px] rounded-full bg-bronze/20"><div ref={lineRef} className="h-full w-0 rounded-full bg-ochre shadow-[0_0_9px_rgba(202,165,68,0.45)]" /></div>
@@ -88,15 +88,15 @@ export function Legacy() {
             </div>
           </div>
 
-          <div className="mt-1 grid items-center gap-4 border-t border-ochre/35 pt-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
+          <div className="mt-1 grid items-center gap-4 border-t border-ochre/35 pt-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
             <div aria-live="polite" className="lg:pr-5">
               <p className="type-eyebrow text-bronze">{String(active + 1).padStart(2, "0")} / {String(milestones.length).padStart(2, "0")} — {milestone.year}</p>
               <h3 className="mt-3 font-display text-[clamp(23px,2.25vw,34px)] leading-[1.2] tracking-[-0.035em]">{milestone.title}</h3>
               <p className="type-body mt-3 max-w-xl text-obsidian/70">{milestone.description}</p>
-              <a href="/sdp-group" className="mt-6 inline-flex w-fit border-b border-ochre pb-2 text-xs uppercase tracking-[.16em] text-bronze">Discover the SDP Group ↗</a>
+              <a href="/sdp-group" className="mt-4 inline-flex w-fit border-b border-ochre pb-2 text-xs uppercase tracking-[.16em] text-bronze">Discover the SDP Group ↗</a>
             </div>
             <figure className="min-w-0">
-              <div className="h-[250px] w-full overflow-hidden bg-alabaster sm:h-[300px] lg:h-[320px]">
+              <div className="h-[250px] w-full overflow-hidden bg-alabaster sm:h-[300px] lg:h-[clamp(170px,calc(100svh-610px),320px)]">
                 <img key={stat.image} src={stat.image} alt={stat.caption} loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-2 text-xs tracking-[.04em] text-obsidian/55">{stat.caption}</figcaption>
@@ -104,7 +104,7 @@ export function Legacy() {
           </div>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-4 border-t border-ochre/25 pt-3 sm:grid-cols-4">
+        <div className="mt-3 grid grid-cols-2 gap-4 border-t border-ochre/25 pt-3 sm:grid-cols-4 lg:mt-2 lg:pt-2">
           {STATS.map((item) => (
             <div key={item.label}>
               <p className="font-display text-[clamp(23px,2vw,32px)] leading-none">
