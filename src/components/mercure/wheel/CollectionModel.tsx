@@ -1,77 +1,156 @@
 "use client";
 
 import { Component, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Bounds, Center, OrbitControls, useGLTF } from "@react-three/drei";
+import { Canvas, useThree } from "@react-three/fiber";
+import { OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 
 type Props = { model: string; image: string; label: string; className?: string };
 
-class ModelErrorBoundary extends Component<{ children: ReactNode; fallback: ReactNode; resetKey: string }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() { return { failed: true }; }
-  componentDidUpdate(previous: Readonly<{ resetKey: string }>) {
-    if (previous.resetKey !== this.props.resetKey && this.state.failed) this.setState({ failed: false });
+class ModelErrorBoundary extends Component<
+  { children: ReactNode; fallback: (message: string) => ReactNode; resetKey: string },
+  { error: Error | null }
+> {
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
   }
-  render() { return this.state.failed ? this.props.fallback : this.props.children; }
+
+  componentDidCatch(error: Error) {
+    console.error("[Mercure 3D] Model failed to load:", this.props.resetKey, error);
+  }
+
+  componentDidUpdate(previous: Readonly<{ resetKey: string }>) {
+    if (previous.resetKey !== this.props.resetKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+
+  render() {
+    return this.state.error
+      ? this.props.fallback(this.state.error.message)
+      : this.props.children;
+  }
 }
 
-function LoadedModel({ url, onReady }: { url: string; onReady: () => void }) {
+function ModelScene({ url, onReady }: { url: string; onReady: () => void }) {
   const { scene } = useGLTF(url);
-  const clone = useMemo(() => scene.clone(true), [scene]);
-  useEffect(() => {
-    clone.traverse(object => {
-      if (object instanceof THREE.Mesh) {
-        object.castShadow = true;
-        object.receiveShadow = true;
+  const { camera, invalidate } = useThree();
+
+  // GLB exports have different scales and origins. Normalise each model so
+  // even a far-off-origin Meshy export remains visible in the same viewport.
+  const { object, position, scale } = useMemo(() => {
+    const object = scene.clone(true);
+    const bounds = new THREE.Box3().setFromObject(object);
+    const size = bounds.getSize(new THREE.Vector3());
+    const center = bounds.getCenter(new THREE.Vector3());
+    const largest = Math.max(size.x, size.y, size.z);
+    if (!Number.isFinite(largest) || largest <= 0) {
+      throw new Error("Model has no visible geometry.");
+    }
+
+    object.traverse(child => {
+      if (child instanceof THREE.Mesh) {
+        child.castShadow = false;
+        child.receiveShadow = false;
       }
     });
+
+    const scale = 2.9 / largest;
+    return {
+      object,
+      scale,
+      position: [-center.x * scale, -center.y * scale, -center.z * scale] as [number, number, number],
+    };
+  }, [scene]);
+
+  useEffect(() => {
+    camera.position.set(0, 1.2, 5.8);
+    camera.lookAt(0, 0, 0);
+    invalidate();
     onReady();
-  }, [clone, onReady]);
-  return <Bounds fit clip observe margin={1.3}><Center><primitive object={clone} /></Center></Bounds>;
+  }, [camera, invalidate, onReady, url]);
+
+  return <group position={position} scale={scale}><primitive object={object} /></group>;
 }
 
-function PreviewFallback({ image, label }: { image: string; label: string }) {
-  return <img src={image} alt={label} loading="lazy" className="h-full w-full object-contain object-center" />;
+function StaticFallback({ image, label, message }: { image: string; label: string; message?: string }) {
+  return (
+    <div className="relative h-full w-full">
+      <img src={image} alt={label} loading="lazy" className="h-full w-full object-contain" />
+      {message && (
+        <span className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] text-walnut/60">
+          3D preview unavailable
+        </span>
+      )}
+    </div>
+  );
 }
 
-/** Rotatable active collection preview. Desktop orbit and scroll pin remain unchanged. */
 export default function CollectionModel({ model, image, label, className = "" }: Props) {
   const [supported, setSupported] = useState(false);
   const [ready, setReady] = useState(false);
+
   useEffect(() => {
     setReady(false);
     const canvas = document.createElement("canvas");
-    let context: RenderingContext | null = null;
-    try { context = canvas.getContext("webgl2") || canvas.getContext("webgl"); } catch {}
-    setSupported(Boolean(context));
+    try {
+      setSupported(Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl")));
+    } catch {
+      setSupported(false);
+    }
   }, [model]);
-  const fallback = <PreviewFallback image={image} label={label} />;
+
+  const fallback = (message?: string) => <StaticFallback image={image} label={label} message={message} />;
+
   return (
-    <div className={"relative h-full w-full " + className} aria-label={label + " interactive 3D preview"}>
-      {supported ? (
-        <ModelErrorBoundary resetKey={model} fallback={fallback}>
+    <div className={"relative h-full w-full " + className} aria-label={label + " rotatable 3D model"}>
+      {!supported ? fallback() : (
+        <ModelErrorBoundary resetKey={model} fallback={message => fallback(message)}>
           <div className="relative h-full w-full">
-            {!ready && <div className="pointer-events-none absolute inset-0 z-0">{fallback}</div>}
-            <Canvas key={model} camera={{ position: [3.2, 2.1, 4.8], fov: 38, near: 0.01, far: 1000 }}
-              dpr={[1, 1.5]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
-              style={{ background: "transparent", touchAction: "pan-y", cursor: "grab" }}
-              onCreated={({ gl }) => gl.setClearColor(0xffffff, 0)}>
-              <ambientLight intensity={1.7} />
-              <hemisphereLight args={[0xffffff, 0xb4a18b, 2.1]} />
-              <directionalLight position={[4, 7, 5]} intensity={3} />
-              <directionalLight position={[-5, 3, -4]} intensity={1.1} />
+            {!ready && (
+              <div className="pointer-events-none absolute inset-0">
+                {fallback()}
+                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] uppercase tracking-[.12em] text-walnut/60">
+                  Loading 3D model…
+                </span>
+              </div>
+            )}
+            <Canvas
+              key={model}
+              camera={{ position: [0, 1.2, 5.8], fov: 39, near: 0.01, far: 200 }}
+              dpr={[1, 1.5]}
+              gl={{ alpha: true, antialias: true, powerPreference: "default" }}
+              style={{ position: "relative", zIndex: 1, background: "transparent", touchAction: "none", cursor: "grab" }}
+            >
+              <ambientLight intensity={2.2} />
+              <hemisphereLight args={[0xffffff, 0xb7a18a, 2]} />
+              <directionalLight position={[4, 7, 5]} intensity={2.8} />
+              <directionalLight position={[-5, 3, -4]} intensity={1.2} />
               <Suspense fallback={null}>
-                <LoadedModel url={model} onReady={() => setReady(true)} />
+                <ModelScene url={model} onReady={() => setReady(true)} />
               </Suspense>
-              <OrbitControls makeDefault enableDamping dampingFactor={0.08} enablePan={false}
-                enableZoom={false} minPolarAngle={Math.PI * 0.26} maxPolarAngle={Math.PI * 0.78}
-                rotateSpeed={0.7} />
+              <OrbitControls
+                makeDefault
+                enableRotate
+                enableDamping
+                dampingFactor={0.1}
+                enablePan={false}
+                enableZoom={false}
+                minPolarAngle={0.1}
+                maxPolarAngle={Math.PI - 0.1}
+                rotateSpeed={0.85}
+              />
             </Canvas>
           </div>
         </ModelErrorBoundary>
-      ) : fallback}
-      {supported && ready && <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-medium uppercase tracking-[.18em] text-walnut/50">Drag to rotate 360°</span>}
+      )}
+      {ready && supported && (
+        <span className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-medium uppercase tracking-[.14em] text-walnut/65">
+          Drag to rotate 360°
+        </span>
+      )}
     </div>
   );
 }
