@@ -121,13 +121,13 @@ export default function CollectionModel({ model, image, label, className = "" }:
               key={model}
               camera={{ position: [0, 1.2, 5.8], fov: 39, near: 0.01, far: 200 }}
               dpr={[1, 1.5]}
-              gl={{ alpha: true, antialias: true, powerPreference: "default" }}
+              gl={{ alpha: true, antialias: true, powerPreference: "default", toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.85 }}
               style={{ position: "relative", zIndex: 1, background: "transparent", touchAction: "none", cursor: "grab" }}
             >
-              <ambientLight intensity={2.2} />
-              <hemisphereLight args={[0xffffff, 0xb7a18a, 2]} />
-              <directionalLight position={[4, 7, 5]} intensity={2.8} />
-              <directionalLight position={[-5, 3, -4]} intensity={1.2} />
+              <ambientLight intensity={0.65} />
+              <hemisphereLight args={[0xfff9ef, 0xb7a18a, 0.65]} />
+              <directionalLight position={[4, 7, 5]} intensity={1.4} />
+              <directionalLight position={[-5, 3, -4]} intensity={0.45} />
               <Suspense fallback={null}>
                 <ModelScene url={model} onReady={() => setReady(true)} />
               </Suspense>
