@@ -65,11 +65,11 @@ export function Legacy() {
           <div><p className="type-eyebrow">The SDP Group</p>
           <h2 className="mt-3 flex flex-col gap-1 text-obsidian">
             <span className="block font-display text-[clamp(25px,3.43vw,55px)] leading-[1.13] tracking-[-0.05em]">Backed by the SDP Group,</span>
-            <span className="block font-accent text-[clamp(29px,3.43vw,55px)] italic leading-[1.13] tracking-[-0.04em] text-bronze">in stone and manufacturing since 1972.</span>
+            <span className="block font-accent text-[clamp(26px,2.8vw,46px)] italic leading-[1.13] tracking-[-0.04em] text-bronze">in stone and manufacturing since 1972.</span>
           </h2>
           </div>
-          <p className="type-body max-w-[490px] text-obsidian/70 lg:pb-1">
-            Mercure Homes is the interiors house of the SDP Group, built on more than fifty years in stone and steel. The story began in 1972, with an iron foundry in Ajmer. Today SDP Machines is South Asia\'s leading manufacturer of stone-processing machinery. SDP Stones sources exotic marble and quartz from across the world, selected slab by slab. Mercure inherits both, the stone and the precision to shape it, and brings them to every interior it creates.
+          <p className="max-w-[560px] text-[14px] leading-[1.6] text-obsidian/70 lg:pb-1">
+            Mercure Homes is the interiors house of the SDP Group, built on more than fifty years in stone and steel. The story began in 1972, with an iron foundry in Ajmer. Today SDP Machines is South Asia's leading manufacturer of stone-processing machinery. SDP Stones sources exotic marble and quartz from across the world, selected slab by slab. Mercure inherits both, the stone and the precision to shape it, and brings them to every interior it creates.
           </p>
         </div>
 

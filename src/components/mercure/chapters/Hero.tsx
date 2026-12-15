@@ -120,7 +120,7 @@ export function Hero() {
             transition={{ duration: 0.9, ease: EASE.settle, delay: 0.6 }}
           >
             <p className="type-body max-w-md text-ivory/80">
-              An interior atelier specialising in personalised furniture and decorative lighting, made in-house and backed by the SDP Group\'s fifty-plus years in stone and precision manufacturing.
+              An interior atelier specialising in personalised furniture and decorative lighting, made in-house and backed by the SDP Group's fifty-plus years in stone and precision manufacturing.
             </p>
             <div className="flex flex-wrap gap-2.5 sm:gap-4">
               <button
