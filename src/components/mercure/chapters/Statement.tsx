@@ -55,7 +55,7 @@ export function Statement() {
           <p data-sentence className="font-display text-[clamp(1.7rem,3.05vw,3.2rem)] leading-[1.22] tracking-[-0.01em] text-obsidian">
             {WORDS.map((x, i) => (
               <span key={i}>
-                <span data-word className={x.accent ? "font-accent italic text-bronze" : undefined}>
+                <span data-word>
                   {x.w}
                 </span>{" "}
               </span>
