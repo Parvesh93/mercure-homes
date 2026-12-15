@@ -21,8 +21,7 @@ export const CHAPTERS = [
   { id: "projects", num: "04", name: "Projects" },
   { id: "legacy", num: "05", name: "Legacy" },
   { id: "process", num: "06", name: "Process" },
-  { id: "testimonials", num: "07", name: "Voices" },
-  { id: "begin", num: "08", name: "Begin" },
+  { id: "begin", num: "09", name: "Begin" },
 ] as const;
 
 /** Full inner-page navigation in the approved sitemap order. */

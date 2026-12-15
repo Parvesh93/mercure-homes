@@ -9,7 +9,7 @@ import { EASE, useSite } from "../motion";
  * it. A gold blueprint layer is revealed around the cursor.
  */
 export function Hero() {
-  const { introDone, scrollTo, setEnquiryOpen } = useSite();
+  const { introDone, scrollTo, setEnquiryOpen, setEnquirySubject } = useSite();
   const wrap = useRef<HTMLElement>(null);
   const film = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
@@ -131,7 +131,7 @@ export function Hero() {
                 <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </button>
               <button
-                onClick={() => setEnquiryOpen(true)}
+                onClick={() => { setEnquirySubject("Experience Centre visit"); setEnquiryOpen(true); }}
                 className="inline-flex items-center gap-3 border border-ivory/40 px-4 py-3 type-small sm:px-7 sm:py-4 uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:border-ochre hover:text-ochre"
               >
                 Book a visit
@@ -142,7 +142,7 @@ export function Hero() {
 
         <motion.button
           onClick={() => scrollTo("#statement")}
-          className="absolute bottom-4 left-1/2 hidden md:flex flex -translate-x-1/2 flex-col items-center gap-3"
+          className="absolute bottom-4 left-1/2 hidden md:flex -translate-x-1/2 flex-col items-center gap-3"
           initial={{ opacity: 0 }}
           animate={{ opacity: introDone ? 1 : 0 }}
           transition={{ delay: 1.1, duration: 0.8 }}
