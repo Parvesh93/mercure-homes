@@ -28,7 +28,7 @@ export default function NextExperience({ page = "home", slug }: { page?: Page; s
       <Cursor />
       {page === "home" ? (
         <main>
-          <Hero /><Statement /><CollectionsWheel /><Projects /><Legacy /><Process /><Testimonials /><Begin />
+          <Hero /><Statement /><CollectionsWheel /><Projects /><Legacy /><Process /><Begin />
         </main>
       ) : page === "about" ? <AboutPage />
         : page === "collections" ? <CollectionsArchive />

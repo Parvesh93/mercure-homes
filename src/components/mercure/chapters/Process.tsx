@@ -3,7 +3,7 @@ import { PROCESS } from "../data";
 import { clamp, useMedia } from "../motion";
 import { cn } from "@/lib/utils";
 
-/** 06 — Our Process. Pinned horizontal track; a gold line draws through six stages. */
+/** How we work. Pinned horizontal track; a gold line draws through six stages. */
 export function Process() {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -55,11 +55,11 @@ export function Process() {
         <div className="relative px-6 pt-16 md:px-12 lg:pt-28 lg:px-20">
           <p className="type-eyebrow">06 — Our Process</p>
           <h2 className="mt-5 max-w-3xl font-display text-[clamp(1.7rem,3.4vw,3.2rem)] leading-[1.08] text-ivory">
-            Six movements, <span className="font-accent italic text-ochre">one quiet line</span> from your first conversation to the
-            day you move in.
+            Six steps from <span className="font-accent italic text-ochre">first conversation to handover.</span>
           </h2>
         </div>
 
+        <p className="relative z-10 mx-6 mt-5 max-w-2xl text-[14px] leading-relaxed text-ivory/75 md:mx-12 lg:mx-20">Our standard lead time is 6–8 weeks, and the relationship continues after handover.</p>
         <a href="/process" className="relative z-10 ml-6 mt-7 inline-block border-b border-ochre pb-2 text-xs uppercase tracking-[.15em] text-ivory md:ml-12 lg:ml-20">See how we work ↗</a>
         <div className={cn("relative", desktop ? "mt-[12vh]" : "mt-10 px-6 pb-16")}>
           <div ref={track} className={cn("relative will-change-transform", desktop ? "flex w-max items-start pl-20 pr-[30vw]" : "flex flex-col gap-12 pl-10")}>

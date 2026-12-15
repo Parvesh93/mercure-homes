@@ -24,7 +24,7 @@ export function Hero() {
       const p = mobile ? 0 : Math.min(1, Math.max(0, window.scrollY / vh));
       if (film.current) film.current.style.transform = `scale(${1 + p * 0.08})`;
       if (copy.current) {
-        copy.current.style.transform = `translate3d(0, ${-window.scrollY * 0.6}px, 0)`;
+        copy.current.style.transform = `translate3d(0, ${mobile ? 0 : -window.scrollY * 0.6}px, 0)`;
         copy.current.style.opacity = String(1 - p * 1.3);
       }
       if (shade.current) shade.current.style.opacity = String(p * 0.7);
@@ -106,12 +106,13 @@ export function Hero() {
             animate={{ opacity: introDone ? 1 : 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
           >
-            Mercure Homes · Bengaluru
+            Interior design and custom furniture · Bangalore
           </motion.p>
-          <h1 className="text-ivory [overflow-wrap:normal]">
-            <RevealLines play={introDone} lines={["Considered design."]} lineClassName="type-display !leading-[1.04]" />
-            <RevealLines play={introDone} delay={0.12} lines={["Crafted for living."]} lineClassName="type-accent !leading-[1.13] text-ochre" />
-          </h1>
+          <div className="text-ivory [overflow-wrap:normal]" aria-hidden="true">
+            <RevealLines play={introDone} lines={["Crafting your story,"]} lineClassName="type-display !leading-[1.04]" />
+            <RevealLines play={introDone} delay={0.12} lines={["one statement at a time."]} lineClassName="type-accent !leading-[1.13] text-ochre" />
+          </div>
+          <h1 className="sr-only">Luxury interior design and custom furniture in Bangalore</h1>
           <motion.div
             className="mt-5 flex flex-col gap-4 sm:mt-8 md:flex-row md:items-end md:justify-between"
             initial={{ opacity: 0, y: 20 }}
@@ -119,14 +120,14 @@ export function Hero() {
             transition={{ duration: 0.9, ease: EASE.settle, delay: 0.6 }}
           >
             <p className="type-body max-w-md text-ivory/80">
-              Furniture, lighting and complete interiors — shaped around how you live, and built with the precision of five decades.
+              An interior atelier specialising in personalised furniture and decorative lighting, made in-house and backed by the SDP Group\'s fifty-plus years in stone and precision manufacturing.
             </p>
             <div className="flex flex-wrap gap-2.5 sm:gap-4">
               <button
-                onClick={() => scrollTo("#wheel")}
+                onClick={() => setEnquiryOpen(true)}
                 className="group inline-flex items-center gap-3 bg-ivory px-4 py-3 type-small sm:px-7 sm:py-4 uppercase tracking-[0.16em] text-obsidian transition-colors duration-300 hover:bg-ochre"
               >
-                Explore collections
+                Begin your project
                 <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </button>
               <button

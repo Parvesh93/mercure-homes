@@ -138,11 +138,12 @@ export function CollectionsWheel() {
       <div className="relative mx-auto min-h-[100svh] max-w-[1920px] px-6 pb-16 pt-[90px] md:px-12 lg:px-[3.2vw] lg:pb-9 lg:pt-[105px]">
         {/* Top-left: same copy hierarchy as Lovable reference */}
         <div className="relative z-20 max-w-[430px]">
-          <p className="type-eyebrow">03 — The Collections</p>
+          <p className="type-eyebrow">Collections</p>
           <h2 className="mt-4 font-display text-[clamp(26px,2.5vw,38px)] leading-[1.08] tracking-[-.052em]">
-            Five collections.<br />
-            <em className="font-accent font-normal text-bronze">One philosophy.</em>
+            Five collections,<br />
+            <em className="font-accent font-normal text-bronze">designed and made in-house.</em>
           </h2>
+          <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-obsidian/70">Lighting, furniture, kitchens and complete homes, each made to order for the space it is going into.</p>
         </div>
 
         {/* Collection position; orbit orientation is fixed by design. */}
@@ -266,7 +267,7 @@ export function CollectionsWheel() {
           ))}
         </nav>
         <p className="pointer-events-none absolute bottom-7 left-1/2 hidden -translate-x-1/2 text-[10px] font-semibold uppercase tracking-[.18em] text-ochre/75 lg:block">
-          Scroll to rotate · Five collections
+          Made in-house. Designed around the way you live.
         </p>
       </div>
       {!reducedMotion && <style>{`

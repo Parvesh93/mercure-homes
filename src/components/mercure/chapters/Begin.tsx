@@ -8,7 +8,7 @@ import { registerGsap, useSite } from "../motion";
 
 /** 08 — Begin Your Project + footer. */
 export function Begin() {
-  const { setEnquiryOpen } = useSite();
+  const { setEnquiryOpen, setEnquirySubject } = useSite();
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -28,13 +28,13 @@ export function Begin() {
         <img data-bg src={closing} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40 will-change-transform" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian/50 to-obsidian" />
         <div className="relative mx-auto w-full px-6 py-32 text-center md:px-12">
-          <p className="type-eyebrow">08 — Begin your project</p>
+          <p className="type-eyebrow">Begin your project</p>
           <h2 className="mx-auto mt-8 max-w-5xl">
-            <RevealLines lines={["Your home,"]} lineClassName="type-display text-ivory" />
-            <RevealLines delay={0.1} lines={["composed around you."]} lineClassName="type-accent text-ochre" />
+            <RevealLines lines={["Begin your project"]} lineClassName="type-display text-ivory" />
+
           </h2>
           <p className="type-body mx-auto mt-8 max-w-lg text-ivory/70">
-            Visit the 18,000 sq ft Experience Centre in Bengaluru, or tell us about your space. We respond within 24 hours.
+            Tell us about your home, or visit our 18,000 sq ft Experience Centre in Bengaluru to see the collections in person. We respond within 24 hours.
           </p>
           <div className="mt-12 flex flex-wrap justify-center gap-4">
             <button
@@ -45,6 +45,7 @@ export function Begin() {
               Begin your project
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </button>
+            <button type="button" onClick={() => { setEnquirySubject("Experience Centre visit"); setEnquiryOpen(true); }} className="inline-flex items-center gap-3 border border-ivory/30 px-9 py-5 type-small uppercase tracking-[0.18em] text-ivory transition-colors duration-300 hover:border-ochre hover:text-ochre">Book a visit</button>
             <a
               href={CONTACT.whatsapp}
               target="_blank"

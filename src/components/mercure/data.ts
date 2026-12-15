@@ -41,9 +41,9 @@ export const CONTACT = {
   phoneHref: "tel:+918431001900",
   whatsapp: "https://wa.me/918431001900",
   email: "info@mercurehomes.com",
-  instagram: "https://instagram.com/", // PLACEHOLDER handle
+  instagram: "https://www.instagram.com/mercurehomes/",
   address:
-    "Bengaluru, India · Experience Centre address awaiting client confirmation",
+    "1st and 3rd Floor, Axis Inspiron, BTM 4th Stage, Bengaluru, Karnataka 560076",
 };
 
 export type Project = {
@@ -61,13 +61,13 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     slug: "shriyaamvita",
-    accent: "A Courtyard",
+    accent: "A Kerala",
     caps: "Residence",
     name: "Shriyaamvita",
     location: "Kanakapura",
     sqft: "50,000",
     copy:
-      "A family home composed around light, stone and a living courtyard. Every room was furnished in-house — Italian marble hand-set into floors, walnut panelling milled to the millimetre, and Sculpt pieces shaped to the rituals of the family.",
+      "A Kerala-inspired residence in Kanakapura, furnished with Mercure\'s Modular Solutions, Sculpt furniture and Miraé lighting. Earthy hues, softened pastels and linen blends echo the greenery outside, and traditional references show through proportion and material rather than imitation.",
     image: shriyaamvita,
     details: [
       { src: dMarble, caption: "Calacatta, book-matched" },
@@ -78,13 +78,13 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "hello-bali",
-    accent: "An Island",
-    caps: "Retreat",
+    accent: "Balinese",
+    caps: "Sanctuary",
     name: "Hello Bali",
     location: "Tamil Nadu",
     sqft: "20,000",
     copy:
-      "A hospitality retreat that carries the ease of Bali to the Tamil Nadu coast. Teak pavilions, woven Terrain lounges and honed stone settle into the landscape — furniture made for salt air, slow evenings and long stays.",
+      "A 20,000 sq ft villa project in Tamil Nadu, designed in Tropical Modernism so that coming home feels like arriving in Ubud. Open-plan rooms dissolve into the gardens, finished in textured travertine, honed limestone, warm timber and metal accents made in-house.",
     image: helloBali,
     details: [
       { src: dTeak, caption: "Teak & woven rope" },
@@ -103,12 +103,12 @@ export const STATS = [
 ];
 
 export const PROCESS = [
-  { name: "Discover", line: "We listen before we draw." },
-  { name: "Understand", line: "Your rituals, light and land." },
-  { name: "Curate", line: "Materials chosen with intent." },
-  { name: "Define", line: "Every line, finish and dimension." },
-  { name: "Make", line: "Crafted in-house, by hand." },
-  { name: "Deliver", line: "Placed, finished, made yours." },
+  { name: "Discover", line: "An introduction to Mercure." },
+  { name: "Understand", line: "A conversation before a concept." },
+  { name: "Curate", line: "A direction shaped around you." },
+  { name: "Define", line: "Clarity in every detail." },
+  { name: "Make", line: "Crafted with intention." },
+  { name: "Deliver", line: "Made for its final setting." },
 ];
 
 /** PLACEHOLDER testimonials — replace with approved client quotes. */

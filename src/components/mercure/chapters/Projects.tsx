@@ -4,7 +4,7 @@ import { PROJECTS, type Project } from "../data";
 import { registerGsap } from "../motion";
 
 /**
- * 04 — Featured Projects
+ * Projects
  * Desktop: each project scene remains sticky while its detail gallery
  * travels across the bottom; the incoming chapter overlaps the fixed scene.
  * Mobile: gallery is swipeable and never blocks the project description.
@@ -22,10 +22,10 @@ export function Projects() {
         <p className="type-eyebrow">04 — Featured Projects</p>
         <h2 className="mt-5 max-w-[1150px] text-ivory">
           <span className="block font-display text-[clamp(29px,4.29vw,76px)] leading-[1.1] tracking-[-0.055em]">
-            Spaces, composed
+            Recent projects,
           </span>
           <span className="mt-1 block font-accent text-[clamp(27px,4.21vw,74px)] italic leading-[1.13] tracking-[-0.04em] text-ochre">
-            from first line to final detail.
+            designed and made by Mercure Homes.
           </span>
         </h2>
       </div>

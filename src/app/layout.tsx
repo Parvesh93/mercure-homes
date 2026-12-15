@@ -5,5 +5,5 @@ export const metadata: Metadata = {
  description: "Mercure Homes is a luxury interior design atelier in Bengaluru and part of the SDP Group. Explore furniture, collections and bespoke interiors.",
 };
 export default function RootLayout({children}:{children:React.ReactNode}) {
- return <html lang="en"><body>{children}</body></html>;
+ return <html lang="en-IN"><body>{children}</body></html>;
 }
