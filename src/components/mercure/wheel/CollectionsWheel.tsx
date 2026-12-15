@@ -1,9 +1,11 @@
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { COLLECTIONS } from "./collections";
-import { registerGsap, useSite } from "../motion";
+import { registerGsap, useSite, useMedia } from "../motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+const CollectionModel = dynamic(() => import("./CollectionModel"), { ssr: false });
 const TOTAL = COLLECTIONS.length;
 
 function wrap(index: number) {
@@ -17,6 +19,7 @@ function wrap(index: number) {
  */
 export function CollectionsWheel() {
   const { scrollTo } = useSite();
+  const desktop = useMedia("(min-width: 1024px)");
   const [active, setActive] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -212,7 +215,7 @@ export function CollectionsWheel() {
         {/* Active collection visual: slightly beneath ring, as in reference */}
         <div aria-live="polite" className="mh-wheel-active absolute bottom-[2vh] left-1/2 z-10 hidden h-[clamp(160px,23vh,270px)] w-[clamp(200px,27vw,390px)] -translate-x-1/2 lg:block">
           <div className="pointer-events-none absolute inset-[10%] rounded-full bg-ochre/[.10] blur-3xl" />
-          <img key={current.id} src={current.object} alt={current.name} className="mh-wheel-object relative h-full w-full object-contain object-bottom drop-shadow-[0_20px_22px_rgba(70,43,22,.12)]" />
+          {desktop && <CollectionModel key={current.id} model={current.model} image={current.object} label={current.name} className="relative drop-shadow-[0_20px_22px_rgba(70,43,22,.12)]" />}
         </div>
 
         {/* Active details anchored bottom left */}
@@ -245,7 +248,7 @@ export function CollectionsWheel() {
                 <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ochre" />
               </div>
             </div>
-            <img key={current.id} src={current.object} alt={current.name} className="mh-wheel-object pointer-events-none absolute bottom-[-13%] left-1/2 h-[58%] w-[62%] -translate-x-1/2 object-contain object-bottom" />
+            <div className="absolute bottom-[-13%] left-1/2 z-20 h-[58%] w-[62%] -translate-x-1/2">{!desktop && <CollectionModel key={current.id} model={current.model} image={current.object} label={current.name} />}</div>
           </div>
           <div className="mt-12 flex items-center justify-center gap-6">
             <button onClick={()=>select(active-1)} type="button" aria-label="Previous collection" className="flex h-12 w-12 items-center justify-center rounded-full border border-ochre/60 text-lg">←</button>

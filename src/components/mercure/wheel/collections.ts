@@ -21,6 +21,7 @@ export type Collection = {
   backdrop: string;
   theme: "light" | "dark";
   object: string;
+  model: string;
   line: string;
   /** visual aspect of the object image (w/h) */
   aspect: number;
@@ -37,6 +38,7 @@ export const COLLECTIONS: Collection[] = [
     backdrop: "var(--ivory)",
     theme: "light",
     object: objMirae,
+    model: "/images/home/collection-section/Meshy_AI_Leaf_Pattern_Table_Lamp_20261207_generate.glb",
     line: lineMirae,
     aspect: 0.58,
   },
@@ -50,6 +52,7 @@ export const COLLECTIONS: Collection[] = [
     backdrop: "var(--alabaster)",
     theme: "light",
     object: objSculpt,
+    model: "/images/home/collection-section/Meshy_AI_Woven_Serenity_Chair_20261207_generate.glb",
     line: lineSculpt,
     aspect: 1.06,
   },
@@ -63,6 +66,7 @@ export const COLLECTIONS: Collection[] = [
     backdrop: "color-mix(in oklab, var(--alabaster) 85%, var(--bronze))",
     theme: "light",
     object: objTerrain,
+    model: "/images/home/collection-section/Meshy_AI_Ocean_Breeze_Chaise_20261207_generate.glb",
     line: lineTerrain,
     aspect: 1.1,
   },
@@ -76,6 +80,7 @@ export const COLLECTIONS: Collection[] = [
     backdrop: "var(--ivory)",
     theme: "light",
     object: objModular,
+    model: "/images/home/collection-section/Meshy_AI_Luminous_Balance_20261207_generate.glb",
     line: lineModular,
     aspect: 1.62,
   },
@@ -89,6 +94,7 @@ export const COLLECTIONS: Collection[] = [
     backdrop: "var(--walnut)",
     theme: "dark",
     object: objTurnkey,
+    model: "/images/home/collection-section/Meshy_AI_Golden_Glow_Loop_20261207_generate.glb",
     line: lineTurnkey,
     aspect: 0.4,
   },
