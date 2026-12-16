@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 const hero = "/lovable/assets/hero-film.jpg";
 import { RevealLines } from "../Reveal";
@@ -9,12 +10,15 @@ import { EASE, useSite } from "../motion";
  * it. A gold blueprint layer is revealed around the cursor.
  */
 export function Hero() {
-  const { introDone, scrollTo, setEnquiryOpen, setEnquirySubject } = useSite();
+  const { introDone, scrollTo, setEnquiryOpen } = useSite();
   const wrap = useRef<HTMLElement>(null);
   const film = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const shade = useRef<HTMLDivElement>(null);
   const blue = useRef<HTMLDivElement>(null);
+  const [walkthroughOpen, setWalkthroughOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const walkthroughVideoRef = useRef<HTMLVideoElement>(null);
 
   // scroll: film scales 1→1.08, copy drifts at 0.6×, frame darkens as Statement covers it
   useEffect(() => {
@@ -33,6 +37,41 @@ export function Hero() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // A click opens the walkthrough with sound; escape/close pauses it and restores focus.
+  useEffect(() => {
+    if (!walkthroughOpen) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setWalkthroughOpen(false);
+      if (event.key === "Tab") {
+        const dialog = document.getElementById("mercure-walkthrough-dialog");
+        if (!dialog) return;
+        const elements = Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled]), video[controls]')).filter(el => el.getClientRects().length);
+        if (!elements.length) return;
+        const first = elements[0];
+        const last = elements[elements.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    // Playback with audio follows the explicit button click; browser restrictions may require Play.
+    const video = walkthroughVideoRef.current;
+    if (video) {
+      video.muted = false;
+      void video.play().catch(() => { /* native video controls allow manual playback */ });
+    }
+    return () => {
+      video?.pause();
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      previousFocus?.focus();
+    };
+  }, [walkthroughOpen]);
 
   // cursor blueprint mask, trailing
   useEffect(() => {
@@ -131,10 +170,11 @@ export function Hero() {
                 <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </button>
               <button
-                onClick={() => { setEnquirySubject("Experience Centre visit"); setEnquiryOpen(true); }}
+                onClick={() => setWalkthroughOpen(true)}
+                aria-haspopup="dialog"
                 className="inline-flex items-center gap-3 border border-ivory/40 px-4 py-3 type-small sm:px-7 sm:py-4 uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:border-ochre hover:text-ochre"
               >
-                Book a visit
+                Watch the walkthrough
               </button>
             </div>
           </motion.div>
@@ -152,6 +192,46 @@ export function Hero() {
           <span className="block h-10 w-px animate-[scroll-cue_2.4s_var(--ease-atelier)_infinite] bg-ochre" />
         </motion.button>
       </div>
+      {walkthroughOpen && typeof document !== "undefined" && createPortal(
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-obsidian/95 p-3 backdrop-blur-md sm:p-8"
+          role="presentation"
+          onMouseDown={(event) => { if (event.target === event.currentTarget) setWalkthroughOpen(false); }}
+        >
+          <div
+            id="mercure-walkthrough-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mercure Homes Experience Centre walkthrough video"
+            className="relative w-full max-w-6xl"
+          >
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <p className="type-eyebrow text-ochre">The Experience Centre · Walkthrough</p>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={() => setWalkthroughOpen(false)}
+                aria-label="Close walkthrough video"
+                className="flex h-11 w-11 items-center justify-center border border-ivory/40 text-ivory transition-colors hover:border-ochre hover:text-ochre focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ochre"
+              >
+                <span aria-hidden="true" className="text-2xl leading-none">×</span>
+              </button>
+            </div>
+            <video
+              ref={walkthroughVideoRef}
+              className="aspect-video max-h-[78svh] w-full bg-black object-contain"
+              controls
+              playsInline
+              preload="metadata"
+              src="/videos/about/experience-centre.mp4"
+              aria-label="Mercure Homes Experience Centre walkthrough"
+            >
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+        </div>,
+        document.body
+      )}
     </section>
   );
 }
