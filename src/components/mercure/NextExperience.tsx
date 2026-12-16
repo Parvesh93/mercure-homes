@@ -12,6 +12,7 @@ import { Projects } from "./chapters/Projects";
 import { Legacy } from "./chapters/Legacy";
 import { Process } from "./chapters/Process";
 import { Testimonials } from "./chapters/Testimonials";
+import { Journal } from "./chapters/Journal";
 import { Begin } from "./chapters/Begin";
 import { AboutPage, InnerLayout } from "./InnerPages";
 import CollectionsArchive from "./CollectionsArchive";
@@ -28,7 +29,7 @@ export default function NextExperience({ page = "home", slug }: { page?: Page; s
       <Cursor />
       {page === "home" ? (
         <main>
-          <Hero /><Statement /><CollectionsWheel /><Projects /><Legacy /><Process /><Begin />
+          <Hero /><Statement /><CollectionsWheel /><Projects /><Legacy /><Process /><Testimonials /><Journal /><Begin />
         </main>
       ) : page === "about" ? <AboutPage />
         : page === "collections" ? <CollectionsArchive />
