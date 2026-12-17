@@ -98,7 +98,7 @@ export default function CollectionModel({ model, label, className = "" }: Props)
   return (
     <div className={"relative h-full w-full " + className} aria-label={label + " rotatable 3D model"}>
       {!supported ? fallback() : (
-        <ModelErrorBoundary resetKey={model} fallback={message => fallback(message)}>
+        <ModelErrorBoundary resetKey={model} fallback={fallback}>
           <div className="relative h-full w-full">
             {!ready && (
               <div className="pointer-events-none absolute inset-0">
