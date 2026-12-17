@@ -10,7 +10,7 @@ import { EASE, useSite } from "../motion";
  * it. A gold blueprint layer is revealed around the cursor.
  */
 export function Hero() {
-  const { introDone, scrollTo, setEnquiryOpen } = useSite();
+  const { introDone, scrollTo } = useSite();
   const wrap = useRef<HTMLElement>(null);
   const film = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
@@ -162,13 +162,6 @@ export function Hero() {
               An interior atelier specialising in personalised furniture and decorative lighting, made in-house and backed by the SDP Group's fifty-plus years in stone and precision manufacturing.
             </p>
             <div className="flex flex-wrap gap-2.5 sm:gap-4">
-              <button
-                onClick={() => setEnquiryOpen(true)}
-                className="group inline-flex items-center gap-3 bg-ivory px-4 py-3 type-small sm:px-7 sm:py-4 uppercase tracking-[0.16em] text-obsidian transition-colors duration-300 hover:bg-ochre"
-              >
-                Begin your project
-                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </button>
               <button
                 onClick={() => setWalkthroughOpen(true)}
                 aria-haspopup="dialog"
