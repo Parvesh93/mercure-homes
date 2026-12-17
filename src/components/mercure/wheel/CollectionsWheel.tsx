@@ -142,7 +142,7 @@ export function CollectionsWheel() {
         {/* Top-left: same copy hierarchy as Lovable reference */}
         <div className="relative z-20 max-w-[520px]">
           <p className="type-eyebrow">Collections</p>
-          <h2 className="mt-4 font-display text-[clamp(30px,3.28vw,55px)] font-normal leading-[1.08] tracking-[-.055em] text-obsidian">
+          <h2 className="mt-4 font-display text-[clamp(26px,2.5vw,38px)] font-normal leading-[1.12] tracking-[-.045em] text-obsidian">
             Five collections,<br />
             designed and made in-house.
           </h2>
