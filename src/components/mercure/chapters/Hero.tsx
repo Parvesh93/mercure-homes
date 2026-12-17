@@ -149,17 +149,18 @@ export function Hero() {
           </motion.p>
           <div className="text-ivory [overflow-wrap:normal]" aria-hidden="true">
             <RevealLines play={introDone} lines={["Crafting your story,"]} lineClassName="type-display !leading-[1.04]" />
-            <RevealLines play={introDone} delay={0.12} lines={["one statement at a time."]} lineClassName="type-accent !leading-[1.13] text-ochre" />
+            <RevealLines play={introDone} delay={0.12} lines={["one statement at a time."]} lineClassName="type-display !leading-[1.04] text-ivory" />
           </div>
           <h1 className="sr-only">Luxury interior design and custom furniture in Bangalore</h1>
           <motion.div
-            className="mt-5 flex flex-col gap-4 sm:mt-8 md:flex-row md:items-end md:justify-between"
+            className="mt-5 flex flex-col items-start gap-6 sm:mt-8"
             initial={{ opacity: 0, y: 20 }}
             animate={introDone ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, ease: EASE.settle, delay: 0.6 }}
           >
-            <p className="type-body max-w-md text-ivory/80">
-              An interior atelier specialising in personalised furniture and decorative lighting, made in-house and backed by the SDP Group's fifty-plus years in stone and precision manufacturing.
+            <p className="type-body w-full max-w-[1080px] text-ivory/80">
+              An interior atelier specialising in personalised furniture and decorative lighting,
+              <br className="hidden lg:block" /> made in-house and backed by the SDP Group&apos;s fifty-plus years in stone and precision manufacturing.
             </p>
             <div className="flex flex-wrap gap-2.5 sm:gap-4">
               <button
