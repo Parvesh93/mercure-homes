@@ -201,7 +201,7 @@ export function CollectionsWheel() {
                       className="absolute z-10 flex h-[clamp(50px,8vw,96px)] w-[clamp(50px,8vw,96px)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ochre/20 bg-ivory/50 transition-[border-color,background] hover:border-ochre hover:bg-ivory/90"
                       style={{ left: `${x}%`, top: `${y}%`, transform: `translate(-50%, -50%) rotate(${-rotation}deg)` }}
                     >
-                      <img src={collection.line} alt="" className="h-[80%] w-[80%] object-contain opacity-75" draggable={false} />
+                      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ochre/70" />
                     </button>
                     <span aria-hidden="true" className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ochre" style={{left: `${x}%`,top: `${y}%`}} />
                   </div>
@@ -213,9 +213,9 @@ export function CollectionsWheel() {
         </div>
 
         {/* Active collection visual: slightly beneath ring, as in reference */}
-        <div aria-live="polite" className="mh-wheel-active absolute bottom-[2vh] left-1/2 z-10 hidden h-[clamp(160px,23vh,270px)] w-[clamp(200px,27vw,390px)] -translate-x-1/2 lg:block">
+        <div aria-live="polite" className="mh-wheel-active absolute bottom-[11vh] left-1/2 z-10 hidden h-[clamp(230px,32vh,350px)] w-[clamp(280px,33vw,455px)] -translate-x-1/2 lg:block">
           <div className="pointer-events-none absolute inset-[10%] rounded-full bg-ochre/[.10] blur-3xl" />
-          {desktop && <CollectionModel key={current.id} model={current.model} image={current.object} label={current.name} className="relative drop-shadow-[0_20px_22px_rgba(70,43,22,.12)]" />}
+          {desktop && <CollectionModel key={current.id} model={current.model} label={current.name} className="relative drop-shadow-[0_20px_22px_rgba(70,43,22,.12)]" />}
         </div>
 
         {/* Active details anchored bottom left */}
@@ -241,14 +241,14 @@ export function CollectionsWheel() {
                     <button key={c.id} type="button" onClick={()=>select(i)} aria-label={`Select ${c.name}`}
                       className="absolute z-10 flex h-[15%] w-[15%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ochre/30 bg-ivory"
                       style={{left:`${50+48*Math.cos(th)}%`,top:`${50+48*Math.sin(th)}%`,transform:`translate(-50%,-50%) rotate(${-rotation}deg)`}}>
-                      <img src={c.line} alt="" className="h-[80%] w-[80%] object-contain" />
+                      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ochre/70" />
                     </button>
                   );
                 })}
                 <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ochre" />
               </div>
             </div>
-            <div className="absolute bottom-[-13%] left-1/2 z-20 h-[58%] w-[62%] -translate-x-1/2">{!desktop && <CollectionModel key={current.id} model={current.model} image={current.object} label={current.name} />}</div>
+            <div className="absolute bottom-[-9%] left-1/2 z-20 h-[68%] w-[74%] -translate-x-1/2">{!desktop && <CollectionModel key={current.id} model={current.model} label={current.name} />}</div>
           </div>
           <div className="mt-12 flex items-center justify-center gap-6">
             <button onClick={()=>select(active-1)} type="button" aria-label="Previous collection" className="flex h-12 w-12 items-center justify-center rounded-full border border-ochre/60 text-lg">←</button>
@@ -269,9 +269,10 @@ export function CollectionsWheel() {
             </button>
           ))}
         </nav>
-        <p className="pointer-events-none absolute bottom-7 left-1/2 hidden -translate-x-1/2 text-[10px] font-semibold uppercase tracking-[.18em] text-ochre/75 lg:block">
-          Made in-house. Designed around the way you live.
-        </p>
+        <div className="pointer-events-none absolute bottom-3 left-1/2 z-30 hidden w-[min(90vw,650px)] -translate-x-1/2 flex-col items-center gap-1 text-center lg:flex">
+          <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-ochre/80">Made in-house. Designed around the way you live.</p>
+          <p className="text-[10px] font-medium uppercase tracking-[.14em] text-walnut/65">Drag to rotate 360°</p>
+        </div>
       </div>
       {!reducedMotion && <style>{`
         @keyframes mh-wheel-in { from { opacity: 0; transform: translateY(16px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
