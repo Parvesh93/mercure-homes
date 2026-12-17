@@ -5,7 +5,7 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 
-type Props = { model: string; image: string; label: string; className?: string };
+type Props = { model: string; label: string; className?: string };
 
 class ModelErrorBoundary extends Component<
   { children: ReactNode; fallback: (message: string) => ReactNode; resetKey: string },
@@ -57,7 +57,7 @@ function ModelScene({ url, onReady }: { url: string; onReady: () => void }) {
       }
     });
 
-    const scale = 2.9 / largest;
+    const scale = 3.45 / largest;
     return {
       object,
       scale,
@@ -66,7 +66,7 @@ function ModelScene({ url, onReady }: { url: string; onReady: () => void }) {
   }, [scene]);
 
   useEffect(() => {
-    camera.position.set(0, 1.2, 5.8);
+    camera.position.set(0, 0.9, 5.4);
     camera.lookAt(0, 0, 0);
     invalidate();
     onReady();
@@ -75,20 +75,11 @@ function ModelScene({ url, onReady }: { url: string; onReady: () => void }) {
   return <group position={position} scale={scale}><primitive object={object} /></group>;
 }
 
-function StaticFallback({ image, label, message }: { image: string; label: string; message?: string }) {
-  return (
-    <div className="relative h-full w-full">
-      <img src={image} alt={label} loading="lazy" className="h-full w-full object-contain" />
-      {message && (
-        <span className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] text-walnut/60">
-          3D preview unavailable
-        </span>
-      )}
-    </div>
-  );
+function ModelUnavailable({ label }: { label: string }) {
+  return <div role="status" className="flex h-full w-full items-center justify-center text-center text-xs text-walnut/65">3D preview unavailable for {label}</div>;
 }
 
-export default function CollectionModel({ model, image, label, className = "" }: Props) {
+export default function CollectionModel({ model, label, className = "" }: Props) {
   const [supported, setSupported] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -102,7 +93,7 @@ export default function CollectionModel({ model, image, label, className = "" }:
     }
   }, [model]);
 
-  const fallback = (message?: string) => <StaticFallback image={image} label={label} message={message} />;
+  const fallback = () => <ModelUnavailable label={label} />;
 
   return (
     <div className={"relative h-full w-full " + className} aria-label={label + " rotatable 3D model"}>
@@ -111,7 +102,6 @@ export default function CollectionModel({ model, image, label, className = "" }:
           <div className="relative h-full w-full">
             {!ready && (
               <div className="pointer-events-none absolute inset-0">
-                {fallback()}
                 <span className="absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] uppercase tracking-[.12em] text-walnut/60">
                   Loading 3D model…
                 </span>
@@ -119,7 +109,7 @@ export default function CollectionModel({ model, image, label, className = "" }:
             )}
             <Canvas
               key={model}
-              camera={{ position: [0, 1.2, 5.8], fov: 39, near: 0.01, far: 200 }}
+              camera={{ position: [0, 0.9, 5.4], fov: 39, near: 0.01, far: 200 }}
               dpr={[1, 1.5]}
               gl={{ alpha: true, antialias: true, powerPreference: "default", toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.85 }}
               style={{ position: "relative", zIndex: 1, background: "transparent", touchAction: "none", cursor: "grab" }}
@@ -145,11 +135,6 @@ export default function CollectionModel({ model, image, label, className = "" }:
             </Canvas>
           </div>
         </ModelErrorBoundary>
-      )}
-      {ready && supported && (
-        <span className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-medium uppercase tracking-[.14em] text-walnut/65">
-          Drag to rotate 360°
-        </span>
       )}
     </div>
   );
