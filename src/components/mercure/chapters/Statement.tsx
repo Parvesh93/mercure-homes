@@ -51,8 +51,8 @@ export function Statement() {
           <p className="type-eyebrow">Mercure Homes</p>
         </div>
         <div className="col-span-12 lg:col-span-10">
-          <h2 className="mb-5 max-w-[820px] font-display text-[clamp(25px,3.1vw,47px)] leading-tight text-obsidian">Fifty years of precision, <em className="font-accent italic text-bronze">where Italian design meets Indian hands</em></h2>
-          <p data-sentence className="font-display text-[clamp(1.7rem,3.05vw,3.2rem)] leading-[1.22] tracking-[-0.01em] text-obsidian">
+          <h2 className="mb-5 max-w-[1200px] font-display text-[clamp(25px,3.1vw,47px)] font-normal leading-[1.22] tracking-[-0.01em] text-obsidian">Fifty years of precision, where Italian design meets Indian hands</h2>
+          <p data-sentence className="max-w-[1200px] font-display text-[clamp(25px,3.1vw,47px)] font-normal leading-[1.22] tracking-[-0.01em] text-obsidian">
             {WORDS.map((x, i) => (
               <span key={i}>
                 <span data-word>
@@ -61,11 +61,11 @@ export function Statement() {
               </span>
             ))}
           </p>
-          <div className="mt-8 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-10">
-            <p data-side className="max-w-[600px] text-[clamp(0.95rem,1.05vw,1.06rem)] leading-[1.8] text-obsidian/70">
+          <div className="mt-8 flex flex-col items-start gap-7 md:mt-12">
+            <p data-side className="w-full max-w-[1050px] text-[clamp(0.95rem,1.05vw,1.06rem)] leading-[1.8] text-obsidian/70">
               Mercure Homes is a luxury interior atelier in Bengaluru, India, specialising in custom furniture and decorative lighting. The same care carries through the whole home: exotic natural stone floors, modular kitchens and wardrobes, doors and windows, and soft furnishings, each personalised to its owner. The atelier is part of the SDP Group, whose companies have worked in stone and precision manufacturing since 1972.
             </p>
-            <div data-side className="flex items-end md:justify-end">
+            <div data-side className="flex items-start">
               <button onClick={() => scrollTo("/about")} className="group inline-flex items-center gap-3 type-small uppercase tracking-[0.16em] text-obsidian">
                 <span className="link-underline">Read our story</span>
                 <span className="text-ochre transition-transform duration-300 group-hover:translate-x-1">→</span>
