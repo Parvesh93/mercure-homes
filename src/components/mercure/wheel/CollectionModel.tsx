@@ -57,7 +57,7 @@ function ModelScene({ url, onReady }: { url: string; onReady: () => void }) {
       }
     });
 
-    const scale = 3.45 / largest;
+    const scale = 3.05 / largest;
     return {
       object,
       scale,
@@ -66,7 +66,7 @@ function ModelScene({ url, onReady }: { url: string; onReady: () => void }) {
   }, [scene]);
 
   useEffect(() => {
-    camera.position.set(0, 0.9, 5.4);
+    camera.position.set(0, 0.9, 5.9);
     camera.lookAt(0, 0, 0);
     invalidate();
     onReady();
@@ -109,7 +109,7 @@ export default function CollectionModel({ model, label, className = "" }: Props)
             )}
             <Canvas
               key={model}
-              camera={{ position: [0, 0.9, 5.4], fov: 39, near: 0.01, far: 200 }}
+              camera={{ position: [0, 0.9, 5.9], fov: 39, near: 0.01, far: 200 }}
               dpr={[1, 1.5]}
               gl={{ alpha: true, antialias: true, powerPreference: "default", toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.85 }}
               style={{ position: "relative", zIndex: 1, background: "transparent", touchAction: "none", cursor: "grab" }}
