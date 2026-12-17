@@ -140,11 +140,11 @@ export function CollectionsWheel() {
 
       <div className="relative mx-auto min-h-[100svh] max-w-[1920px] px-6 pb-16 pt-[90px] md:px-12 lg:px-[3.2vw] lg:pb-9 lg:pt-[105px]">
         {/* Top-left: same copy hierarchy as Lovable reference */}
-        <div className="relative z-20 max-w-[430px]">
+        <div className="relative z-20 max-w-[520px]">
           <p className="type-eyebrow">Collections</p>
-          <h2 className="mt-4 font-display text-[clamp(26px,2.5vw,38px)] leading-[1.08] tracking-[-.052em]">
+          <h2 className="mt-4 font-display text-[clamp(30px,3.28vw,55px)] font-normal leading-[1.08] tracking-[-.055em] text-obsidian">
             Five collections,<br />
-            <em className="font-accent font-normal text-bronze">designed and made in-house.</em>
+            designed and made in-house.
           </h2>
           <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-obsidian/70">Lighting, furniture, kitchens and complete homes, each made to order for the space it is going into.</p>
         </div>
@@ -220,10 +220,10 @@ export function CollectionsWheel() {
 
         {/* Active details anchored bottom left */}
         <div className="mh-wheel-details relative z-20 mt-8 max-w-[430px] lg:absolute lg:bottom-[7.5vh] lg:left-[3.2vw] lg:mt-0">
-          <p className="text-[12px] font-semibold uppercase tracking-[.17em] text-ochre">{current.kind}</p>
-          <h3 key={current.id} className="mh-wheel-name mt-2 font-display text-[clamp(30px,3.28vw,55px)] leading-none tracking-[-.055em]">
+          <h3 key={current.id} className="mh-wheel-name font-display text-[clamp(30px,3.28vw,55px)] leading-none tracking-[-.055em] text-obsidian">
             {current.name}
           </h3>
+          <p className="mt-3 text-[12px] font-semibold uppercase tracking-[.17em] text-ochre">{current.kind}</p>
           <p className="mt-5 max-w-[420px] text-[15px] leading-[1.9] text-obsidian/65">{current.teaser}</p>
           <button type="button" onClick={() => scrollTo(current.href)} className="group mt-5 inline-flex items-center gap-5 text-[12px] font-semibold uppercase tracking-[.17em]">
             Explore {current.name} <span className="text-ochre transition-transform duration-300 group-hover:translate-x-1">→</span>
