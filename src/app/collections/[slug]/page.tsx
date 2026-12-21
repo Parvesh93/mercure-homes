@@ -6,4 +6,4 @@ const pages:Record<string,{title:string;description:string;page:"modular"|"turnk
  "turnkey-interiors":{title:"Turnkey Interior Design in Bangalore | Mercure Homes",description:"One Mercure team designs, makes and installs your whole home, from first sketch to handover.",page:"turnkey"},
 };
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const entry=pages[slug];return entry?{title:entry.title,description:entry.description,alternates:{canonical:"https://mercurehomes.com/collections/"+slug}}:{};}
-export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const entry=pages[slug];if(!entry)notFound();return <NextExperience page={entry.page}/>;}
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const entry=pages[slug];if(!entry)return <NextExperience page="collections"/>;return <NextExperience page={entry.page}/>;}
