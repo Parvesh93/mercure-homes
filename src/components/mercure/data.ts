@@ -59,7 +59,7 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: "shriyaamvita",
+    slug: "shriyaamvita-kanakapura",
     accent: "A Kerala",
     caps: "Residence",
     name: "Shriyaamvita",
@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "hello-bali",
+    slug: "hello-bali-tamil-nadu",
     accent: "Balinese",
     caps: "Sanctuary",
     name: "Hello Bali",
