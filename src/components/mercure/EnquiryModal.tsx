@@ -23,8 +23,8 @@ export function EnquiryModal() {
     if (enquirySubject) {
       setForm(previous => ({
         ...previous,
-        projectType: enquirySubject === "Experience Centre visit" ? "Experience Centre visit" : previous.projectType,
-        message: enquirySubject === "Experience Centre visit" ? previous.message : "Enquiry regarding: " + enquirySubject,
+        projectType: projectTypes.includes(enquirySubject) ? enquirySubject : previous.projectType,
+        message: projectTypes.includes(enquirySubject) ? previous.message : "Enquiry regarding: " + enquirySubject,
       }));
     }
   }, [enquiryOpen, enquirySubject]);
