@@ -12,6 +12,6 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 export default async function Page({params}:{params:Promise<{slug:string}>}) {
  const {slug}=await params;
  if(legacy[slug])redirect("/projects/"+legacy[slug]);
- if(!CASE_STUDIES[slug])notFound();
+ if(!CASE_STUDIES[slug] && !["model-flat-marketing-offices","mercure-studio"].includes(slug))notFound();
  return <NextExperience page="project" slug={slug}/>;
 }
