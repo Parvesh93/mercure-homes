@@ -42,7 +42,7 @@ const services=[
 ];
 export function ModularPage() {
  const enquire=useEnquire(); const preset="Kitchen or wardrobes (Modular Solutions)";
- return <InnerLayout>
+ return <InnerLayout showEndBand={false}>
   <HeroBrief eyebrowText="Modular Solutions · Kitchens and wardrobes" title="Luxury modular kitchens and wardrobes in Bangalore, made to measure"
    lead="Kitchens and wardrobes planned around your space and what you own, built in-house and finished with natural stone from the SDP Group." image={photo} alt="Mercure Homes interior, reference photography pending final kitchen image">
     <div className="flex flex-wrap gap-3"><Action onClick={()=>enquire(preset)}>Schedule a consultation</Action><Link href="/experience-centre" className="border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[.15em]">Book a visit</Link></div>
@@ -71,7 +71,7 @@ export function ModularPage() {
 }
 export function TurnkeyPage() {
  const enquire=useEnquire(); const preset="Complete home (Turnkey)";
- return <InnerLayout>
+ return <InnerLayout showEndBand={false}>
   <HeroBrief eyebrowText="Turnkey · Complete interiors" title="Turnkey interior design in Bangalore, from first sketch to handover"
     lead="One Mercure team designs, makes and installs your whole home." image={photo} alt="Mercure Homes finished interior, reference photography pending final turnkey image">
    <div className="flex flex-wrap gap-3"><Action onClick={()=>enquire(preset)}>Schedule a consultation</Action><a href="#turnkey-projects" className="border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[.15em]">Explore projects</a></div>
