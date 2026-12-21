@@ -20,13 +20,11 @@ export function EnquiryModal() {
 
   useEffect(() => {
     if (!enquiryOpen) return;
-    if (enquirySubject) {
-      setForm(previous => ({
-        ...previous,
-        projectType: projectTypes.includes(enquirySubject) ? enquirySubject : previous.projectType,
-        message: projectTypes.includes(enquirySubject) ? previous.message : "Enquiry regarding: " + enquirySubject,
-      }));
-    }
+    setForm(previous => ({
+      ...previous,
+      projectType: projectTypes.includes(enquirySubject) ? enquirySubject : "",
+      message: enquirySubject && !projectTypes.includes(enquirySubject) ? "Enquiry regarding: " + enquirySubject : "",
+    }));
   }, [enquiryOpen, enquirySubject]);
 
   useEffect(() => {
