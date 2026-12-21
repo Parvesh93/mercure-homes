@@ -6,7 +6,7 @@ import Link from "next/link";
 export function CaseStudyBrief({slug}:{slug:string}) {
  const project=CASE_STUDIES[slug];
  const enquire=useEnquire();
- if(!project)return <InnerLayout><div className={frame+" py-40"}><h1 className={sectionTitle}>Project not found</h1><Link href="/projects">All projects →</Link></div></InnerLayout>;
+ if(!project)return <InnerLayout showEndBand={false}><div className={frame+" py-40"}><h1 className={sectionTitle}>Project not found</h1><Link href="/projects">All projects →</Link></div></InnerLayout>;
  const title=project.h1;
  const schema={
   "@context":"https://schema.org","@graph":[
@@ -18,7 +18,7 @@ export function CaseStudyBrief({slug}:{slug:string}) {
    ]}
   ]
  };
- return <InnerLayout>
+ return <InnerLayout showEndBand={false}>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}} />
   <HeroBrief eyebrowText={project.eyebrow} title={title} lead={project.outcome} image={project.image} alt={project.imageAlt}>
    <nav aria-label="Breadcrumb" className="text-xs text-ivory/70"><Link href="/">Home</Link> <span>›</span> <Link href="/projects">Projects</Link> <span>›</span> {project.name}</nav>
