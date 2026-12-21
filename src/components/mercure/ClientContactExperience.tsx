@@ -27,7 +27,7 @@ export function AddressBlock(){
  </div>;
 }
 export function ContactBrief(){
- return <InnerLayout>
+ return <InnerLayout showEndBand={false}>
   <HeroBrief compact eyebrowText="Contact" title="Contact Mercure Homes in Bangalore" lead="Crafting your story, one statement at a time. Let’s begin with yours." image="/lovable/assets/legacy-experience.jpg" alt="Mercure Homes Experience Centre entrance, reference image pending">
    <div className="flex flex-wrap gap-4 md:hidden">
     <a className="bg-ochre px-6 py-3 text-xs uppercase text-obsidian" href={CONTACT.phoneHref}>Call</a>
@@ -52,7 +52,7 @@ export function ContactBrief(){
 }
 export function ExperienceCentreBrief(){
  const enquire=useEnquire();const preset="Experience Centre visit";
- return <InnerLayout>
+ return <InnerLayout showEndBand={false}>
   <HeroBrief eyebrowText="Experience Centre · Bangalore" title="Visit our 18,000 sq ft Experience Centre in Bangalore"
    lead="Custom furniture, Miraé lighting, wardrobes and materials, set out as finished rooms you can walk through, sit in and touch."
    image="/lovable/assets/legacy-experience.jpg" alt="Wood-panelled lounge at the Mercure Homes Experience Centre, Bengaluru">
