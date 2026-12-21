@@ -32,7 +32,8 @@ export const PAGES = [
   { num: "04", label: "Process", href: "/process", material: dLinen },
   { num: "05", label: "Team", href: "/team", material: dTeak },
   { num: "06", label: "The SDP Group", href: "/sdp-group", material: dStone },
-  { num: "07", label: "Contact", href: "/contact", material: dMarble },
+  { num: "07", label: "Experience Centre", href: "/experience-centre", material: lExperience },
+  { num: "08", label: "Contact", href: "/contact", material: dMarble },
 ] as const;
 
 export const CONTACT = {
