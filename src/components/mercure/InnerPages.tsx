@@ -42,10 +42,10 @@ export function EndBand() {
     <button className="mt-9 border border-ochre px-8 py-4 text-xs uppercase tracking-[.2em] text-ivory transition-colors hover:bg-ochre hover:text-obsidian" onClick={() => setEnquiryOpen(true)}>Begin your project ↗</button>
   </section>;
 }
-export function InnerLayout({ children }: { children: ReactNode }) {
+export function InnerLayout({ children, showEndBand = true }: { children: ReactNode; showEndBand?: boolean }) {
   const { setIntroDone } = useSite();
   useEffect(()=>{setIntroDone(true); window.scrollTo({top:0,behavior:"auto"});},[setIntroDone]);
-  return <main className="bg-ivory text-obsidian">{children}<EndBand/><BrandFooter/></main>;
+  return <main className="bg-ivory text-obsidian">{children}{showEndBand && <EndBand/>}<BrandFooter/></main>;
 }
 
 const values = [
