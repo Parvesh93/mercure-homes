@@ -17,7 +17,7 @@ type ShowcaseProject = {
 
 const projects: ShowcaseProject[] = [
   {
-    slug: "hello-bali",
+    slug: "hello-bali-tamil-nadu",
     name: "Hello Bali",
     category: "Hospitality",
     location: "Tamil Nadu",
@@ -27,7 +27,7 @@ const projects: ShowcaseProject[] = [
     description: "A Bali-inspired sanctuary shaped around openness, warm materials, and a considered relationship with nature.",
   },
   {
-    slug: "shriyaamvita",
+    slug: "shriyaamvita-kanakapura",
     name: "Shriyaamvita",
     category: "Residential",
     location: "Kanakapura",
@@ -37,7 +37,7 @@ const projects: ShowcaseProject[] = [
     description: "A quiet dialogue between timeless sensibility and contemporary living, composed through material, proportion and light.",
   },
   {
-    slug: "grand-pavilion",
+    slug: "grand-pavilion-chandapura",
     name: "The Grand Pavilion",
     category: "Turnkey",
     location: "Chandapura",
@@ -46,6 +46,16 @@ const projects: ShowcaseProject[] = [
     // Awaiting final approved Grand Pavilion imagery.
     image: "/lovable/assets/legacy-experience.jpg",
     description: "Warm contemporary interiors, where every room is considered as its own chapter in a coherent architectural story.",
+  },
+  {
+    slug: "ivory-court-sadashivanagar",
+    name: "The Ivory Court",
+    category: "Corporate office",
+    location: "Sadashivanagar",
+    scope: "Furniture · Lighting",
+    size: "40,000 sq ft",
+    image: "/lovable/assets/legacy-experience.jpg",
+    description: "A 40,000 sq ft corporate office furnished and lit to the architect’s intent, delivered in 20 days.",
   },
   {
     slug: "model-flat-marketing-offices",
