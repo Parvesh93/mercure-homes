@@ -17,6 +17,7 @@ import { Begin } from "./chapters/Begin";
 import { ProfessionalPartnerships, ModularPage, TurnkeyPage } from "./ClientCollections";
 import { ContactBrief, ExperienceCentreBrief } from "./ClientContactExperience";
 import { CaseStudyBrief } from "./ClientCaseStudies";
+import { CASE_STUDIES } from "./clientBriefData";
 import { AboutPage, InnerLayout } from "./InnerPages";
 import CollectionsArchive from "./CollectionsArchive";
 import ProjectsShowcase from "./ProjectsShowcase";
@@ -37,7 +38,7 @@ export default function NextExperience({ page = "home", slug }: { page?: Page; s
       ) : page === "about" ? <AboutPage />
         : page === "collections" ? <CollectionsArchive />
         : page === "projects" ? <InnerLayout><ProjectsShowcase /></InnerLayout>
-        : page === "project" ? <CaseStudyBrief slug={slug ?? ""} />
+        : page === "project" ? (slug && CASE_STUDIES[slug] ? <CaseStudyBrief slug={slug} /> : <ProjectDetailPage slug={slug ?? ""} />)
         : page === "process" ? <ProcessPage />
         : page === "team" ? <TeamPage />
         : page === "sdp-group" ? <SDPGroupPage />
