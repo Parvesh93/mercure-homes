@@ -22,6 +22,7 @@ export function CollectionsWheel() {
   const desktop = useMedia("(min-width: 1024px)");
   const [active, setActive] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [viewerNear, setViewerNear] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const rotatingWheelRef = useRef<HTMLDivElement>(null);
@@ -47,6 +48,22 @@ export function CollectionsWheel() {
     update();
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
+  }, []);
+
+  // Do not download large GLB assets while the visitor is still at the top of the page.
+  // Render the WebGL viewer only when Collections is approaching the viewport.
+  useEffect(() => {
+    const element = sectionRef.current;
+    if (!element) return;
+    if (typeof IntersectionObserver === "undefined") { setViewerNear(true); return; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setViewerNear(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "450px 0px" });
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
   // Pin the full collections section while normal page scrolling turns the wheel.
@@ -189,25 +206,19 @@ export function CollectionsWheel() {
                 const y = 50 + 49 * Math.sin(theta);
                 return (
                   <div key={collection.id}>
-                    <span aria-hidden="true" className="absolute left-1/2 top-1/2 h-px origin-left bg-ochre/45" style={{
-                      width: "49%",
-                      transform: `rotate(${theta * 180 / Math.PI}deg)`
-                    }} />
                     <button
                       type="button"
                       aria-label={`Select ${collection.name}`}
                       aria-pressed={active === index}
                       onClick={() => select(index)}
-                      className="absolute z-10 flex h-[clamp(50px,8vw,96px)] w-[clamp(50px,8vw,96px)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ochre/20 bg-ivory/50 transition-[border-color,background] hover:border-ochre hover:bg-ivory/90"
+                      className="group absolute z-10 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-0 bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-ochre"
                       style={{ left: `${x}%`, top: `${y}%`, transform: `translate(-50%, -50%) rotate(${-rotation}deg)` }}
                     >
-                      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ochre/70" />
+                      <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-ochre transition-transform group-hover:scale-150" />
                     </button>
-                    <span aria-hidden="true" className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ochre" style={{left: `${x}%`,top: `${y}%`}} />
                   </div>
                 );
               })}
-              <span aria-hidden="true" className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ochre" />
             </div>
           </div>
         </div>
@@ -215,7 +226,7 @@ export function CollectionsWheel() {
         {/* Active collection visual: slightly beneath ring, as in reference */}
         <div aria-live="polite" className="mh-wheel-active absolute bottom-[11vh] left-1/2 z-10 hidden h-[clamp(230px,32vh,350px)] w-[clamp(280px,33vw,455px)] -translate-x-1/2 lg:block">
           <div className="pointer-events-none absolute inset-[10%] rounded-full bg-ochre/[.10] blur-3xl" />
-          {desktop && <CollectionModel key={current.id} model={current.model} label={current.name} className="relative drop-shadow-[0_20px_22px_rgba(70,43,22,.12)]" />}
+          {desktop && viewerNear && <CollectionModel key={current.id} model={current.model} label={current.name} className="relative drop-shadow-[0_20px_22px_rgba(70,43,22,.12)]" />}
         </div>
 
         {/* Active details anchored bottom left */}
@@ -239,16 +250,15 @@ export function CollectionsWheel() {
                   const th=(i/TOTAL)*Math.PI*2-Math.PI/2;
                   return (
                     <button key={c.id} type="button" onClick={()=>select(i)} aria-label={`Select ${c.name}`}
-                      className="absolute z-10 flex h-[15%] w-[15%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ochre/30 bg-ivory"
+                      className="group absolute z-10 flex h-[15%] w-[15%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-0 bg-transparent focus-visible:ring-2 focus-visible:ring-ochre"
                       style={{left:`${50+48*Math.cos(th)}%`,top:`${50+48*Math.sin(th)}%`,transform:`translate(-50%,-50%) rotate(${-rotation}deg)`}}>
-                      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ochre/70" />
+                      <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-ochre transition-transform group-hover:scale-150" />
                     </button>
                   );
                 })}
-                <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ochre" />
               </div>
             </div>
-            <div className="absolute bottom-[-9%] left-1/2 z-20 h-[68%] w-[74%] -translate-x-1/2">{!desktop && <CollectionModel key={current.id} model={current.model} label={current.name} />}</div>
+            <div className="absolute bottom-[-9%] left-1/2 z-20 h-[68%] w-[74%] -translate-x-1/2">{!desktop && viewerNear && <CollectionModel key={current.id} model={current.model} label={current.name} />}</div>
           </div>
           <div className="mt-12 flex items-center justify-center gap-6">
             <button onClick={()=>select(active-1)} type="button" aria-label="Previous collection" className="flex h-12 w-12 items-center justify-center rounded-full border border-ochre/60 text-lg">←</button>
