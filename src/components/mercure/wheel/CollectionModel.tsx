@@ -108,7 +108,6 @@ export default function CollectionModel({ model, label, className = "" }: Props)
               </div>
             )}
             <Canvas
-              key={model}
               camera={{ position: [0, 0.9, 5.9], fov: 39, near: 0.01, far: 200 }}
               dpr={[1, 1.5]}
               gl={{ alpha: true, antialias: true, powerPreference: "default", toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.85 }}
