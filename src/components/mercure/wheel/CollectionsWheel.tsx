@@ -226,7 +226,7 @@ export function CollectionsWheel() {
         {/* Active collection visual: slightly beneath ring, as in reference */}
         <div aria-live="polite" className="mh-wheel-active absolute bottom-[11vh] left-1/2 z-10 hidden h-[clamp(230px,32vh,350px)] w-[clamp(280px,33vw,455px)] -translate-x-1/2 lg:block">
           <div className="pointer-events-none absolute inset-[10%] rounded-full bg-ochre/[.10] blur-3xl" />
-          {desktop && viewerNear && <CollectionModel key={current.id} model={current.model} label={current.name} className="relative drop-shadow-[0_20px_22px_rgba(70,43,22,.12)]" />}
+          {desktop && viewerNear && <CollectionModel model={current.model} label={current.name} className="relative drop-shadow-[0_20px_22px_rgba(70,43,22,.12)]" />}
         </div>
 
         {/* Active details anchored bottom left */}
@@ -258,7 +258,7 @@ export function CollectionsWheel() {
                 })}
               </div>
             </div>
-            <div className="absolute bottom-[-9%] left-1/2 z-20 h-[68%] w-[74%] -translate-x-1/2">{!desktop && viewerNear && <CollectionModel key={current.id} model={current.model} label={current.name} />}</div>
+            <div className="absolute bottom-[-9%] left-1/2 z-20 h-[68%] w-[74%] -translate-x-1/2">{!desktop && viewerNear && <CollectionModel model={current.model} label={current.name} />}</div>
           </div>
           <div className="mt-12 flex items-center justify-center gap-6">
             <button onClick={()=>select(active-1)} type="button" aria-label="Previous collection" className="flex h-12 w-12 items-center justify-center rounded-full border border-ochre/60 text-lg">←</button>
