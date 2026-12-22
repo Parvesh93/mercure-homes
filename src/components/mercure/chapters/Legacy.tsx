@@ -86,22 +86,21 @@ export function Legacy() {
 
           {/* 03 — Aligned milestone story and image, stacked on smaller screens. */}
           <div className="mt-6 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-7">
-            <article aria-live="polite" aria-atomic="true" className="flex min-w-0 flex-col justify-center border border-ochre/20 bg-alabaster/55 px-6 py-8 sm:px-9 md:min-h-[clamp(250px,34vh,360px)]">
+            <article aria-live="polite" aria-atomic="true" className="flex min-w-0 min-h-[clamp(250px,34vh,360px)] flex-col justify-center px-1 py-6 sm:px-4 md:h-[clamp(250px,34vh,360px)]">
               <p className="type-eyebrow text-bronze">{milestone.year} · SDP Group heritage</p>
               <h3 className="mt-4 max-w-[520px] font-display text-[clamp(24px,2.35vw,35px)] leading-[1.18] tracking-[-0.035em]">{milestone.title}</h3>
               <p className="mt-5 max-w-[540px] text-[clamp(14px,1.05vw,16px)] leading-[1.8] text-obsidian/75">{milestone.description}</p>
               <a href="/sdp-group" className="mt-7 inline-flex w-fit border-b border-ochre pb-2 text-xs uppercase tracking-[.16em] text-bronze">Discover the SDP Group ↗</a>
             </article>
-            <figure className="min-w-0 border border-ochre/20 bg-alabaster">
+            <figure className="min-w-0 h-[clamp(250px,34vh,360px)] overflow-hidden">
               <div className="h-[clamp(250px,34vh,360px)] w-full overflow-hidden">
                 <img key={stat.image} src={stat.image} alt={stat.caption} loading="lazy" className="h-full w-full object-cover" />
               </div>
-              <figcaption className="px-4 py-2 text-xs tracking-[.04em] text-obsidian/60">{stat.caption}</figcaption>
             </figure>
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-6 border-y border-ochre/25 bg-alabaster/40 px-5 py-6 sm:grid-cols-4 sm:px-8">
+        <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 px-1 py-3 sm:grid-cols-4 sm:px-4">
           {STATS.map((item) => (
             <div key={item.label}>
               <p className="font-display text-[clamp(23px,2vw,32px)] leading-none">
