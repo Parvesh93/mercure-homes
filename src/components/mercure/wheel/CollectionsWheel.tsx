@@ -199,7 +199,14 @@ export function CollectionsWheel() {
               ref={rotatingWheelRef}
               className="absolute inset-0 will-change-transform"
             >
-              <div className="absolute inset-0 rounded-full border-[2px] border-ochre/70" />
+              {/* The orbit path and its markers share exactly the same SVG coordinates. */}
+              <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
+                <circle cx="50" cy="50" r="49" fill="none" stroke="rgba(202,165,68,0.7)" strokeWidth="0.32" />
+                {COLLECTIONS.map((_, index) => {
+                  const angle = (index / TOTAL) * Math.PI * 2 - Math.PI / 2;
+                  return <circle key={index} cx={50 + 49 * Math.cos(angle)} cy={50 + 49 * Math.sin(angle)} r="0.85" fill="#CAA544" />;
+                })}
+              </svg>
               {COLLECTIONS.map((collection, index) => {
                 const theta = (index / TOTAL) * Math.PI * 2 - Math.PI / 2;
                 const x = 50 + 49 * Math.cos(theta);
@@ -214,7 +221,7 @@ export function CollectionsWheel() {
                       className="group absolute z-10 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-0 bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-ochre"
                       style={{ left: `${x}%`, top: `${y}%`, transform: `translate(-50%, -50%) rotate(${-rotation}deg)` }}
                     >
-                      <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-ochre transition-transform group-hover:scale-150" />
+                      <span className="sr-only">{collection.name}</span>
                     </button>
                   </div>
                 );
@@ -246,13 +253,20 @@ export function CollectionsWheel() {
           <div className="relative mx-auto aspect-square w-full max-w-[490px]" style={{ perspective: "900px" }}>
             <div className="absolute inset-[7%] transition-transform duration-700" style={{ transform: modeTransform }}>
               <div className="absolute inset-0 transition-transform duration-700" style={{ transform: `rotate(${rotation}deg)` }}>
+                <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
+                  <circle cx="50" cy="50" r="49" fill="none" stroke="rgba(202,165,68,0.7)" strokeWidth="0.32" />
+                  {COLLECTIONS.map((_, index) => {
+                    const angle = (index / TOTAL) * Math.PI * 2 - Math.PI / 2;
+                    return <circle key={index} cx={50 + 49 * Math.cos(angle)} cy={50 + 49 * Math.sin(angle)} r="0.85" fill="#CAA544" />;
+                  })}
+                </svg>
                 {COLLECTIONS.map((c,i)=>{
                   const th=(i/TOTAL)*Math.PI*2-Math.PI/2;
                   return (
                     <button key={c.id} type="button" onClick={()=>select(i)} aria-label={`Select ${c.name}`}
                       className="group absolute z-10 flex h-[15%] w-[15%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-0 bg-transparent focus-visible:ring-2 focus-visible:ring-ochre"
-                      style={{left:`${50+48*Math.cos(th)}%`,top:`${50+48*Math.sin(th)}%`,transform:`translate(-50%,-50%) rotate(${-rotation}deg)`}}>
-                      <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-ochre transition-transform group-hover:scale-150" />
+                      style={{left:`${50+49*Math.cos(th)}%`,top:`${50+49*Math.sin(th)}%`,transform:`translate(-50%,-50%) rotate(${-rotation}deg)`}}>
+                      <span className="sr-only">{c.name}</span>
                     </button>
                   );
                 })}
