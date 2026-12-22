@@ -72,9 +72,14 @@ export function Statement() {
               </button>
             </div>
           </div>
-          <p className="mt-7 whitespace-nowrap text-center text-[clamp(10px,2.2vw,14px)] font-semibold uppercase tracking-[.04em] text-bronze sm:tracking-[.14em]">In-house <span className="mx-1 text-ochre sm:mx-3">·</span> Pan-India <span className="mx-1 text-ochre sm:mx-3">·</span> 6–8 weeks</p>
         </div>
       </div>
+      {/* Center the credentials against the full section, not only the 10-column text area. */}
+      <p className="mx-auto mb-8 flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 px-6 text-center text-[clamp(10px,1.1vw,14px)] font-semibold uppercase tracking-[.08em] text-bronze sm:gap-x-5 sm:tracking-[.14em]">
+        <span>In-house</span><span aria-hidden="true" className="text-ochre">·</span>
+        <span>Pan-India</span><span aria-hidden="true" className="text-ochre">·</span>
+        <span>6–8 weeks</span>
+      </p>
       {/* the gold line that curls into the wheel rim */}
       <div className="px-6 md:px-12 lg:px-20">
         <div data-line className="hairline-gold origin-left" />
