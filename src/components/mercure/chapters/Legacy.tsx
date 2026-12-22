@@ -55,27 +55,26 @@ export function Legacy() {
     return () => { window.clearTimeout(refresh); ctx.revert(); };
   }, []);
 
+  const milestone = milestones[active];
   const stat = STATS[active];
 
   return (
     <section id="legacy" ref={rootRef} data-chapter data-theme="light" className="marble relative z-40 bg-ivory text-obsidian">
-      <div className="mx-auto max-w-[1680px] px-6 pb-9 pt-16 md:px-12 lg:px-20 lg:pb-12 lg:pt-20">
-        <div className="max-w-[950px] border-l-2 border-ochre/70 pl-5 sm:pl-8">
+      <div className="mx-auto max-w-[1680px] px-6 pb-10 pt-12 md:px-12 lg:px-20 lg:pb-12 lg:pt-14">
+        {/* 01 — Full-width section title */}
+        <header className="border-l-2 border-ochre/70 pl-5 sm:pl-8">
           <p className="type-eyebrow">The SDP Group · Since 1972</p>
-          <h2 className="mt-4 font-display text-[clamp(27px,3.1vw,48px)] leading-[1.16] tracking-[-0.045em] text-obsidian">
+          <h2 className="mt-3 max-w-[1200px] font-display text-[clamp(26px,3vw,46px)] leading-[1.15] tracking-[-0.045em] text-obsidian">
             Backed by the SDP Group, <span className="text-bronze">in stone and manufacturing since 1972.</span>
           </h2>
-          <p className="mt-5 max-w-[750px] text-[clamp(13px,1vw,16px)] leading-[1.75] text-obsidian/75">
-            From an iron foundry in Ajmer to stone processing and precision machinery, the SDP Group brings more than fifty years of material expertise to Mercure Homes. That heritage shapes every interior we create.
-          </p>
-        </div>
+        </header>
 
-        <div className="mt-12 lg:mt-14" aria-label="SDP Group history">
-          <div className="w-full pb-1" role="group" aria-label="Scroll to explore the timeline">
+        <div className="mt-8 lg:mt-9" aria-label="SDP Group history">
+          <div className="w-full rounded-sm border-y border-ochre/25 bg-alabaster/45 px-3 py-4 sm:px-6" role="group" aria-label="Scroll to explore the timeline">
             <div className="relative grid grid-cols-4 pt-3">
               <div aria-hidden="true" className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[18px] h-[3px] rounded-full bg-bronze/20"><div ref={lineRef} className="h-full w-0 rounded-full bg-ochre shadow-[0_0_9px_rgba(202,165,68,0.45)]" /></div>
               {milestones.map((item, index) => (
-                <button type="button" key={item.year} onClick={() => { if (window.matchMedia("(max-width: 767px)").matches) setActive(index); }} aria-current={index === active ? "step" : undefined} aria-label={`View ${item.year} milestone`} className="group relative flex min-h-[72px] flex-col items-center px-1 text-center md:px-3"
+                <button type="button" key={item.year} onClick={() => { if (window.matchMedia("(max-width: 767px)").matches) setActive(index); }} aria-current={index === active ? "step" : undefined} aria-label={`View ${item.year} milestone`} className="group relative flex min-h-[70px] flex-col items-center px-1 text-center md:px-3"
                 >
                   <span aria-hidden="true" className={"relative z-10 block h-[13px] w-[13px] rounded-full border-2 border-ochre transition-[background-color,transform] duration-300 " + (index <= active ? "scale-125 bg-ochre shadow-[0_0_0_3px_rgba(202,165,68,0.14)]" : "bg-ivory")} />
                   <span className={"mt-4 font-accent text-[clamp(18px,2.4vw,38px)] leading-none transition-colors " + (index === active ? "text-bronze" : "text-obsidian/55")}>{item.year}</span>
@@ -85,20 +84,24 @@ export function Legacy() {
             </div>
           </div>
 
-          {/* The timeline carries the history; the image stands on its own without
-              repeating the milestone title and explanatory paragraph. */}
-          <figure className="mt-7 border-t border-ochre/35 pt-7">
-            <div className="h-[clamp(220px,36vh,410px)] w-full overflow-hidden bg-alabaster">
-              <img key={stat.image} src={stat.image} alt={stat.caption} loading="lazy" className="h-full w-full object-cover" />
-            </div>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-              <figcaption className="text-xs tracking-[.04em] text-obsidian/60">{stat.caption}</figcaption>
-              <a href="/sdp-group" className="inline-flex shrink-0 border-b border-ochre pb-2 text-xs uppercase tracking-[.16em] text-bronze">Discover the SDP Group ↗</a>
-            </div>
-          </figure>
+          {/* 03 — Aligned milestone story and image, stacked on smaller screens. */}
+          <div className="mt-6 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-7">
+            <article aria-live="polite" aria-atomic="true" className="flex min-w-0 flex-col justify-center border border-ochre/20 bg-alabaster/55 px-6 py-8 sm:px-9 md:min-h-[clamp(250px,34vh,360px)]">
+              <p className="type-eyebrow text-bronze">{milestone.year} · SDP Group heritage</p>
+              <h3 className="mt-4 max-w-[520px] font-display text-[clamp(24px,2.35vw,35px)] leading-[1.18] tracking-[-0.035em]">{milestone.title}</h3>
+              <p className="mt-5 max-w-[540px] text-[clamp(14px,1.05vw,16px)] leading-[1.8] text-obsidian/75">{milestone.description}</p>
+              <a href="/sdp-group" className="mt-7 inline-flex w-fit border-b border-ochre pb-2 text-xs uppercase tracking-[.16em] text-bronze">Discover the SDP Group ↗</a>
+            </article>
+            <figure className="min-w-0 border border-ochre/20 bg-alabaster">
+              <div className="h-[clamp(250px,34vh,360px)] w-full overflow-hidden">
+                <img key={stat.image} src={stat.image} alt={stat.caption} loading="lazy" className="h-full w-full object-cover" />
+              </div>
+              <figcaption className="px-4 py-2 text-xs tracking-[.04em] text-obsidian/60">{stat.caption}</figcaption>
+            </figure>
+          </div>
         </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-ochre/25 pt-6 sm:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-6 border-y border-ochre/25 bg-alabaster/40 px-5 py-6 sm:grid-cols-4 sm:px-8">
           {STATS.map((item) => (
             <div key={item.label}>
               <p className="font-display text-[clamp(23px,2vw,32px)] leading-none">
