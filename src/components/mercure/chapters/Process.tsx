@@ -55,7 +55,7 @@ export function Process() {
         <div className="relative mx-auto max-w-[1680px] px-6 pt-14 md:px-12 lg:pt-[clamp(60px,8vh,105px)] lg:px-20">
           <p className="type-eyebrow">06 — Our Process</p>
           <h2 className="mt-5 max-w-3xl font-display text-[clamp(1.7rem,3.4vw,3.2rem)] leading-[1.08] text-ivory">
-            Six steps from <span className="font-accent italic text-ochre">first conversation to handover.</span>
+            Six steps from <span className="font-display not-italic text-ochre">first conversation to handover.</span>
           </h2>
         </div>
 
@@ -79,7 +79,7 @@ export function Process() {
                 <div className={cn("transition-all duration-700", desktop ? "pt-14" : "", !desktop || i <= lit ? "opacity-100" : "opacity-35")}>
                   <p className="type-eyebrow text-[0.65rem]">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-3 font-display text-[clamp(1.75rem,2.7vw,2.8rem)] leading-[1.12] text-ivory">{s.name}</h3>
-                  <p className="mt-3 max-w-[310px] font-accent text-[clamp(16px,1.5vw,21px)] leading-[1.5] italic text-ivory/75">{s.line}</p>
+                  <p className="mt-3 max-w-[310px] font-display text-[clamp(16px,1.5vw,21px)] leading-[1.5] not-italic text-ivory/75">{s.line}</p>
                 </div>
               </div>
             ))}
