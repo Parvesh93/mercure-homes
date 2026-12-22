@@ -24,7 +24,7 @@ export function Projects() {
           <span className="block font-display text-[clamp(29px,4.29vw,76px)] leading-[1.1] tracking-[-0.055em]">
             Recent projects,
           </span>
-          <span className="mt-1 block font-accent text-[clamp(27px,4.21vw,74px)] italic leading-[1.13] tracking-[-0.04em] text-ochre">
+          <span className="mt-1 block font-display text-[clamp(27px,4.21vw,74px)] font-normal leading-[1.13] tracking-[-0.04em] text-ochre">
             designed and made by Mercure Homes.
           </span>
         </h2>
@@ -96,27 +96,21 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
         // Each next panel overlaps by 100vh: it first appears when this
         // timeline reaches the final part of its sticky chapter.
         // "bottom 200%" finishes the gallery before that takeover begins.
-        const rightMargin = () => Math.min(window.innerWidth * 0.08, 125);
-        const startX = () => window.innerWidth * 0.7;
-        const endX = () =>
-          Math.min(0, window.innerWidth - strip.scrollWidth - rightMargin());
-
-        gsap.fromTo(
-          strip,
-          { x: startX },
-          {
-            x: endX,
-            ease: "none",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: root,
-              start: "top top",
-              end: "bottom 200%",
-              scrub: 0.45,
-              invalidateOnRefresh: true,
-            },
+        // Keep the first material aligned to the page gutter from the first
+        // frame. Animate only leftwards as the user scrolls; the old 70vw
+        // fromTo starting offset caused a visible snap on entry/refresh.
+        gsap.set(strip, { x: 0 });
+        gsap.to(strip, {
+          x: () => -Math.max(0, strip.scrollWidth - window.innerWidth),
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: "bottom 200%",
+            scrub: 0.65,
+            invalidateOnRefresh: true,
           },
-        );
+        });
       }, root);
 
       return () => ctx.revert();
@@ -156,7 +150,7 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
               <p className="type-eyebrow">
                 {String(index + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")} · {p.location}
               </p>
-              <p className="mt-4 font-accent text-[clamp(1.25rem,2vw,2rem)] italic leading-tight text-ochre">
+              <p className="mt-4 font-display text-[clamp(1.25rem,2vw,2rem)] font-normal leading-tight text-ochre">
                 {p.accent}
               </p>
               <h3 className="mt-2 font-display text-[clamp(2.25rem,4.15vw,4.4rem)] uppercase leading-[1.02] tracking-[0.01em] text-white drop-shadow-[0_2px_15px_rgba(0,0,0,.65)]">
@@ -202,7 +196,7 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
         <div className="pointer-events-none absolute inset-x-0 bottom-[3vh] z-20 hidden h-[clamp(130px,23vh,230px)] overflow-hidden lg:block">
           <div
             ref={stripRef}
-            className="flex h-full w-max items-start gap-[clamp(16px,1.8vw,30px)] will-change-transform"
+            className="flex h-full w-max items-start gap-[clamp(16px,1.8vw,30px)] pl-[clamp(24px,4.5vw,80px)] pr-[clamp(24px,4.5vw,80px)] will-change-transform"
           >
             {p.details.map((detail) => (
               <figure key={detail.caption} className="w-[clamp(275px,26vw,440px)] shrink-0">
