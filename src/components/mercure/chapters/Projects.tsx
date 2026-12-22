@@ -131,7 +131,7 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
       className={`relative isolate h-auto bg-obsidian lg:h-[330vh] ${index > 0 ? "lg:-mt-[100vh]" : ""}`}
       style={{ zIndex: index + 1 }}
     >
-      <div className="relative min-h-[0] overflow-hidden lg:sticky lg:top-0 lg:h-screen">
+      <div className="relative min-h-[0] overflow-hidden lg:sticky lg:top-0 lg:h-[100svh]">
         <div ref={frameRef} className="absolute inset-0 overflow-hidden">
           <img
             ref={imageRef}
@@ -144,37 +144,37 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
           />
           <div
             ref={shadeRef}
-            className="absolute inset-0 bg-gradient-to-b from-obsidian/65 via-obsidian/30 to-obsidian/80"
+            className="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/70 to-obsidian/50"
           />
         </div>
 
         {/* Content is confined to the upper part on desktop, leaving a
             dedicated bottom runway for the horizontal image gallery. */}
-        <div className="relative z-10 flex min-h-[550px] flex-col px-6 pb-9 pt-20 md:px-12 lg:h-full lg:min-h-0 lg:pb-0 lg:pt-[16vh] lg:px-20">
-          <div ref={copyRef} className="grid gap-7 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
+        <div className="relative z-10 mx-auto flex min-h-[550px] max-w-[1680px] flex-col px-6 pb-9 pt-20 md:px-12 lg:h-full lg:min-h-0 lg:pb-0 lg:pt-[clamp(105px,13vh,165px)] lg:px-20">
+          <div ref={copyRef} className="grid gap-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:gap-[clamp(24px,4vw,72px)]">
+            <div className="min-w-0 max-w-[770px]">
               <p className="type-eyebrow">
                 {String(index + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")} · {p.location}
               </p>
-              <p className="mt-4 font-accent text-[clamp(1.6rem,2.6vw,2.4rem)] italic leading-none text-ochre">
+              <p className="mt-4 font-accent text-[clamp(1.25rem,2vw,2rem)] italic leading-tight text-ochre">
                 {p.accent}
               </p>
-              <h3 className="mt-1 font-display text-[clamp(2.1rem,5.4vw,5.5rem)] uppercase leading-[0.96] tracking-[0.02em] text-ivory">
+              <h3 className="mt-2 font-display text-[clamp(2.25rem,4.15vw,4.4rem)] uppercase leading-[1.02] tracking-[0.01em] text-white drop-shadow-[0_2px_15px_rgba(0,0,0,.65)]">
                 {p.caps}
               </h3>
-              <p className="mt-3 font-display text-lg tracking-[0.12em] text-ivory/85">{p.name}</p>
+              <p className="mt-4 font-display text-[clamp(17px,1.5vw,23px)] tracking-[0.08em] text-white">{p.name}</p>
               <a href={"/projects/" + p.slug} className="relative z-30 mt-5 inline-flex w-fit items-center gap-3 border-b border-ochre/70 pb-2 text-xs uppercase tracking-[.16em] text-ivory hover:text-ochre">View project <span>↗</span></a>
             </div>
 
-            <div className="flex flex-col gap-5 lg:col-span-5 lg:col-start-8">
-              <p className="type-body max-w-[600px] text-ivory/85">{p.copy}</p>
-              <div className="flex flex-wrap items-center gap-8 border-t border-ochre/40 pt-5">
+            <div className="min-w-0 self-start border-l border-ochre/50 bg-obsidian/75 px-5 py-6 backdrop-blur-sm lg:mt-7 lg:px-7 lg:py-7">
+              <p className="max-w-[470px] text-[clamp(13px,1vw,16px)] leading-[1.75] text-white">{p.copy}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-7 border-t border-ochre/40 pt-4">
                 <div>
-                  <p className="font-display text-[clamp(1.5rem,2.3vw,2.2rem)] text-ivory">{p.sqft}</p>
+                  <p className="font-display text-[clamp(1.3rem,1.8vw,1.9rem)] text-ivory">{p.sqft}</p>
                   <p className="type-eyebrow mt-1 text-[0.6rem]">Sq ft</p>
                 </div>
                 <div>
-                  <p className="font-display text-[clamp(1.5rem,2.3vw,2.2rem)] text-ivory">In-house</p>
+                  <p className="font-display text-[clamp(1.3rem,1.8vw,1.9rem)] text-ivory">In-house</p>
                   <p className="type-eyebrow mt-1 text-[0.6rem]">Every piece</p>
                 </div>
               </div>
@@ -199,14 +199,14 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
 
         {/* Desktop gallery: separate image track sliding right-to-left,
             unobstructed by text and clipped to the project viewport. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-[5vh] z-20 hidden h-[min(30vh,280px)] overflow-hidden lg:block">
+        <div className="pointer-events-none absolute inset-x-0 bottom-[3vh] z-20 hidden h-[clamp(130px,23vh,230px)] overflow-hidden lg:block">
           <div
             ref={stripRef}
             className="flex h-full w-max items-start gap-[clamp(16px,1.8vw,30px)] will-change-transform"
           >
             {p.details.map((detail) => (
               <figure key={detail.caption} className="w-[clamp(275px,26vw,440px)] shrink-0">
-                <div className="h-[min(25vh,235px)] overflow-hidden border border-ivory/25 bg-obsidian/30">
+                <div className="h-[clamp(108px,19vh,190px)] overflow-hidden border border-ivory/25 bg-obsidian/30">
                   <img
                     src={detail.src}
                     alt={detail.caption}
