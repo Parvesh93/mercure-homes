@@ -55,7 +55,6 @@ export function Legacy() {
     return () => { window.clearTimeout(refresh); ctx.revert(); };
   }, []);
 
-  const milestone = milestones[active];
   const stat = STATS[active];
 
   return (
@@ -86,23 +85,20 @@ export function Legacy() {
             </div>
           </div>
 
-          <div className="mt-6 grid items-center gap-8 border-t border-ochre/35 pt-7 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
-            <div aria-live="polite" className="lg:pr-5">
-              <p className="type-eyebrow text-bronze">{String(active + 1).padStart(2, "0")} / {String(milestones.length).padStart(2, "0")} — {milestone.year}</p>
-              <h3 className="mt-3 font-display text-[clamp(23px,2.25vw,34px)] leading-[1.2] tracking-[-0.035em]">{milestone.title}</h3>
-              <p className="type-body mt-3 max-w-xl text-obsidian/70">{milestone.description}</p>
-              <a href="/sdp-group" className="mt-6 inline-flex w-fit border-b border-ochre pb-2 text-xs uppercase tracking-[.16em] text-bronze">Discover the SDP Group ↗</a>
+          {/* The timeline carries the history; the image stands on its own without
+              repeating the milestone title and explanatory paragraph. */}
+          <figure className="mt-7 border-t border-ochre/35 pt-7">
+            <div className="h-[clamp(220px,36vh,410px)] w-full overflow-hidden bg-alabaster">
+              <img key={stat.image} src={stat.image} alt={stat.caption} loading="lazy" className="h-full w-full object-cover" />
             </div>
-            <figure className="min-w-0">
-              <div className="h-[250px] w-full overflow-hidden bg-alabaster sm:h-[300px] lg:h-[320px]">
-                <img key={stat.image} src={stat.image} alt={stat.caption} loading="lazy" className="h-full w-full object-cover" />
-              </div>
-              <figcaption className="mt-2 text-xs tracking-[.04em] text-obsidian/55">{stat.caption}</figcaption>
-            </figure>
-          </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+              <figcaption className="text-xs tracking-[.04em] text-obsidian/60">{stat.caption}</figcaption>
+              <a href="/sdp-group" className="inline-flex shrink-0 border-b border-ochre pb-2 text-xs uppercase tracking-[.16em] text-bronze">Discover the SDP Group ↗</a>
+            </div>
+          </figure>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-4 border-t border-ochre/25 pt-3 sm:grid-cols-4">
+        <div className="mt-7 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-ochre/25 pt-6 sm:grid-cols-4">
           {STATS.map((item) => (
             <div key={item.label}>
               <p className="font-display text-[clamp(23px,2vw,32px)] leading-none">
