@@ -8,31 +8,22 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   { title: "Italian marble at home: choosing, finishing and caring for it", summary: "", author: "", publishedAt: "", href: "", published: false },
 ];
 const published = JOURNAL_ARTICLES.filter(a => a.published && !!a.summary.trim() && !!a.author.trim() && !!a.publishedAt && a.href.startsWith("/journal/"));
-const ready = published.length >= 3;
-/** Journal chapter is visible as a transparent editorial preview until articles are published. */
+
+/** The homepage stays concise: hide unpublished articles, show one editorial preview once three are live. */
 export function Journal() {
-  const cards = ready ? published.slice(0, 3) : JOURNAL_ARTICLES;
+  if (published.length < 3) return null;
+  const feature = published[0];
   return (
-    <section id="journal" data-chapter data-theme="light" className="relative z-[61] bg-ivory text-obsidian">
-      <div className="mx-auto max-w-[1600px] px-6 py-20 md:px-12 lg:px-20 lg:py-28">
-        <p className="type-eyebrow text-walnut">Journal</p>
-        <h2 className="mt-5 font-display text-[clamp(2rem,4.5vw,4.5rem)] leading-tight">Notes on materials, cost and craft</h2>
-        {!ready && <p className="mt-6 text-sm text-obsidian/65">An editorial journal in preparation. The first three articles are coming soon.</p>}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {cards.map((article, i) => (
-            <article key={article.title} className="flex h-full flex-col border-t border-ochre/60 py-7">
-              <p className="type-eyebrow mb-6 text-walnut/75">{String(i + 1).padStart(2, "0")} · {ready ? "Article" : "Coming soon"}</p>
-              <h3 className="font-accent text-[clamp(1.35rem,2vw,2rem)] leading-snug">
-                {ready ? <Link href={article.href} className="hover:text-walnut">{article.title}</Link> : article.title}
-              </h3>
-              {ready ? <>
-                <p className="mt-5 flex-1 text-sm leading-relaxed text-obsidian/70">{article.summary}</p>
-                <p className="mt-8 type-small text-obsidian/60">{article.author} · <time dateTime={article.publishedAt}>{article.publishedAt}</time></p>
-              </> : <p className="mt-6 text-sm text-obsidian/55">Article in preparation</p>}
-            </article>
-          ))}
+    <section id="journal" data-chapter data-theme="light" className="relative z-[61] border-y border-ochre/25 bg-ivory text-obsidian">
+      <div className="mx-auto flex max-w-[1600px] flex-col gap-7 px-6 py-12 md:px-12 md:py-14 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-20">
+        <div className="max-w-[740px]">
+          <p className="type-eyebrow text-walnut">Journal</p>
+          <h2 className="mt-3 font-display text-[clamp(26px,2.6vw,39px)] leading-[1.2]">Notes on materials, cost and craft</h2>
+          <p className="mt-3 text-sm leading-relaxed text-obsidian/70">Latest: <Link href={feature.href} className="underline decoration-ochre underline-offset-4">{feature.title}</Link></p>
         </div>
-        {ready && <Link href="/journal" className="mt-12 inline-flex items-center gap-4 border-b border-ochre pb-2 type-small uppercase tracking-[0.16em] hover:text-walnut">Read the Journal <span aria-hidden="true">→</span></Link>}
+        <Link href="/journal" className="inline-flex shrink-0 items-center gap-4 self-start border-b border-ochre pb-2 text-xs uppercase tracking-[0.16em] hover:text-walnut">
+          Read the Journal <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );
