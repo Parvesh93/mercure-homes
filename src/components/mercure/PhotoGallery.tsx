@@ -14,7 +14,7 @@ export function PhotoGallery({images,alt,compact=false}:{images:readonly string[
   };window.addEventListener("keydown",key);return()=>{document.body.style.overflow=old;window.removeEventListener("keydown",key)};
  },[selected,images.length]);
  return <>
-  <div className={compact?"grid grid-cols-2 gap-1.5 sm:grid-cols-3":"grid grid-cols-2 gap-2 sm:grid-cols-3"}>
+  <div className={compact?"grid grid-cols-2 gap-1 sm:grid-cols-3":"grid grid-cols-2 gap-1 sm:grid-cols-3"}>
    {images.map((image,i)=><button type="button" key={image+i} onClick={()=>setSelected(i)}
       className="group relative block overflow-hidden focus-visible:outline-2 focus-visible:outline-ochre" aria-label={alt+" — open photo "+(i+1)}>
       <img src={image} alt={alt+" · photo "+(i+1)} loading="lazy" className={"w-full object-cover transition-transform duration-500 group-hover:scale-[1.025] "+(compact?"aspect-[4/3]":"aspect-[4/3]")} />
