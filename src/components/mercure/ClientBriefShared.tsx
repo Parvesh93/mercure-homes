@@ -2,6 +2,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useSite } from "./motion";
 import { CONTACT } from "./data";
+import { SITE_IMAGES } from "./siteImages";
 
 export const frame = "mx-auto w-full max-w-[1680px] px-6 md:px-12 lg:px-20";
 export const sectionTitle = "font-display text-[clamp(30px,4vw,58px)] leading-[1.1] tracking-[-.045em]";
@@ -57,22 +58,57 @@ export function InlineEnquiry({defaultType="",title="Tell us about your home",in
   const body=encodeURIComponent(["Name: "+name,"Phone: "+phone,"Email: "+email,"Project type: "+kind,"How did you hear about us?: "+(source||"Not specified"),"Message: "+(message||"Not provided")].join("\n"));
   window.location.href="mailto:"+CONTACT.email+"?subject="+subject+"&body="+body;
  };
- const input="mt-2 block min-h-12 w-full rounded-none border border-walnut/30 bg-white/80 px-4 py-3 text-base text-obsidian shadow-sm outline-none transition-colors focus:border-ochre focus:ring-1 focus:ring-ochre";
- return <section id={id} className="bg-ivory py-20 md:py-28"><div className={frame+" grid gap-10 lg:grid-cols-[.45fr_.55fr]"}>
-   <div><p className={eyebrow}>Enquiry</p><h2 className={sectionTitle+" mt-5"}>{title}</h2><p className={prose+" mt-7 max-w-lg"}>{intro}</p></div>
-   <form onSubmit={submit} className="grid min-w-0 gap-x-5 gap-y-6 sm:grid-cols-2">
-    <label className="block min-w-0 text-sm font-medium text-obsidian">Full name *<input required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} className={input}/></label>
-    <label className="block min-w-0 text-sm font-medium text-obsidian">Phone *<input required type="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} className={input}/></label>
-    <label className="block min-w-0 text-sm font-medium text-obsidian sm:col-span-2">Email *<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} className={input}/></label>
-    <label className="block min-w-0 text-sm font-medium text-obsidian">Project type *<select required value={kind} onChange={e=>setKind(e.target.value)} className={input}><option value="">Choose a project type</option>{PROJECT_TYPES.map(x=><option key={x}>{x}</option>)}</select></label>
-    <label className="block min-w-0 text-sm font-medium text-obsidian">How did you hear about us?<select value={source} onChange={e=>setSource(e.target.value)} className={input}><option value="">Select (optional)</option>{["Instagram","Google search","Architect or designer","Friend or family","Experience Centre","Other"].map(x=><option key={x}>{x}</option>)}</select></label>
-    <label className="block min-w-0 text-sm font-medium text-obsidian sm:col-span-2">Message<textarea value={message} onChange={e=>setMessage(e.target.value)} rows={5} className={input+" resize-y"}/></label>
-    {error&&<p role="alert" className="text-sm text-red-700 sm:col-span-2">{error}</p>}
-    <div className="sm:col-span-2"><button type="submit" className="bg-obsidian px-8 py-4 text-xs uppercase tracking-[.15em] text-ivory hover:bg-walnut">Send enquiry ↗</button>
-    <p className="mt-3 text-xs leading-relaxed text-walnut/70">This opens your email application. Your enquiry is sent when you send that email.</p>
-    <p className="mt-2 text-xs leading-relaxed text-walnut/70">By sending this form, you agree that Mercure Homes may contact you about your enquiry.</p></div>
-   </form>
- </div></section>;
+
+ const field = "mt-3 block w-full min-w-0 rounded-none border-0 border-b border-walnut/25 bg-transparent px-0 pb-3 pt-1 text-[15px] text-obsidian shadow-none outline-none transition-colors placeholder:text-walnut/35 focus:border-ochre focus:ring-0";
+ const fieldLabel = "block min-w-0 text-[11px] font-medium uppercase tracking-[0.13em] text-walnut/70";
+ return (
+  <section id={id} data-chapter data-theme="light" aria-label="Project enquiry" className="relative scroll-mt-24 bg-[#F8F5ED] py-12 text-obsidian md:py-20">
+   <div className={frame}>
+    <div className="grid overflow-hidden border border-walnut/15 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+     <div className="relative flex min-h-[330px] flex-col justify-between overflow-hidden bg-walnut px-7 py-9 text-ivory sm:px-10 sm:py-12 lg:min-h-[650px] lg:px-12 lg:py-14">
+      <div className="pointer-events-none absolute -bottom-16 -right-20 h-[320px] w-[320px] rounded-full border border-ochre/15" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-8 -right-8 h-[245px] w-[245px] rounded-full border border-ochre/10" aria-hidden="true" />
+      <div className="relative z-10">
+       <p className="text-[11px] uppercase tracking-[0.26em] text-ochre">A personal conversation</p>
+       <h2 className="mt-8 max-w-[550px] font-display text-[clamp(35px,4.1vw,64px)] leading-[1.07] tracking-[-0.045em] text-ivory">{title}</h2>
+       <span className="mt-8 block h-px w-16 bg-ochre" aria-hidden="true" />
+       <p className="mt-7 max-w-[390px] text-[15px] leading-[1.9] text-ivory/80">{intro}</p>
+      </div>
+      <div className="relative z-10 mt-12 flex items-end justify-between gap-5">
+       <div>
+        <p className="text-[10px] uppercase tracking-[0.2em] text-ochre">Mercure Homes</p>
+        <p className="mt-3 max-w-[220px] text-[13px] leading-relaxed text-ivory/70">Considered design. Made personal.</p>
+       </div>
+       <img src={SITE_IMAGES.experiencePhotos[0]} alt="Mercure Homes Experience Centre interior" loading="lazy" className="h-[110px] w-[125px] shrink-0 object-cover opacity-85 sm:h-[145px] sm:w-[170px]" />
+      </div>
+     </div>
+     <div className="bg-[#FFFCF6] px-7 py-9 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
+      <div className="mb-9 flex items-center justify-between gap-4 border-b border-walnut/15 pb-6">
+       <div><p className="text-[10px] uppercase tracking-[0.2em] text-bronze">Your enquiry</p><h3 className="mt-2 font-display text-2xl tracking-[-0.03em] sm:text-[28px]">Tell us about your space.</h3></div>
+       <span className="font-accent text-[36px] italic text-ochre" aria-hidden="true">01</span>
+      </div>
+      <form onSubmit={submit} className="grid min-w-0 gap-x-7 gap-y-8 sm:grid-cols-2">
+       <label className={fieldLabel}>Full name <span className="text-bronze">*</span><input required autoComplete="name" placeholder="Your name" value={name} onChange={e=>setName(e.target.value)} className={field}/></label>
+       <label className={fieldLabel}>Phone <span className="text-bronze">*</span><input required type="tel" autoComplete="tel" placeholder="+91" value={phone} onChange={e=>setPhone(e.target.value)} className={field}/></label>
+       <label className={fieldLabel+" sm:col-span-2"}>Email address <span className="text-bronze">*</span><input required type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={e=>setEmail(e.target.value)} className={field}/></label>
+       <label className={fieldLabel}>Project type <span className="text-bronze">*</span><select required value={kind} onChange={e=>setKind(e.target.value)} className={field+" cursor-pointer"}><option value="">Select project type</option>{PROJECT_TYPES.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
+       <label className={fieldLabel}>How did you find us?<select value={source} onChange={e=>setSource(e.target.value)} className={field+" cursor-pointer"}><option value="">Select (optional)</option>{["Instagram","Google search","Architect or designer","Friend or family","Experience Centre","Other"].map(x=><option key={x}>{x}</option>)}</select></label>
+       <label className={fieldLabel+" sm:col-span-2"}>Your vision <span className="normal-case tracking-normal text-walnut/45">(optional)</span><textarea value={message} onChange={e=>setMessage(e.target.value)} rows={3} placeholder="Tell us a little about the project, rooms or ideas you have in mind…" className={field+" resize-y leading-relaxed"}/></label>
+       {error&&<p role="alert" className="text-sm text-red-700 sm:col-span-2">{error}</p>}
+       <div className="sm:col-span-2">
+        <button type="submit" className="group flex w-full items-center justify-between gap-8 bg-walnut px-6 py-5 text-left text-[11px] font-semibold uppercase tracking-[0.19em] text-ivory transition-colors hover:bg-obsidian sm:w-auto sm:min-w-[260px]">
+         Continue your enquiry <span className="text-xl font-normal text-ochre transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span>
+        </button>
+        <p className="mt-5 max-w-[460px] text-[12px] leading-[1.7] text-walnut/60">Your email app opens with your details prepared. Please send the email to complete your enquiry.</p>
+        <p className="mt-2 max-w-[460px] text-[11px] leading-[1.7] text-walnut/50">By continuing, you agree that Mercure Homes may contact you about your enquiry.</p>
+       </div>
+      </form>
+     </div>
+    </div>
+   </div>
+  </section>
+ );
+
 }
 export function Closing({title,lead,subject,visit=false}:{title:string;lead:string;subject:string;visit?:boolean}) {
  const enquire=useEnquire();
