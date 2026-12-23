@@ -92,7 +92,7 @@ export default function CollectionsArchive() {
           eyebrow="Collections"
           title="The collection."
           lead="Considered furniture, modular spaces, lighting and textiles. Designed to become entirely your own."
-          image={SITE_IMAGES.collections.lighting}
+          image="/images/collections/Mirae-%20Lights/collection-hero.jpeg"
         />
 
         {/* Products and services are distinct, but share one minimal archive navigation. */}
