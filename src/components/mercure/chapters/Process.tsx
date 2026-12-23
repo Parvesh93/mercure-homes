@@ -18,7 +18,10 @@ export function Process() {
       if (!el || !tr) return;
       const vh = window.innerHeight;
       const r = el.getBoundingClientRect();
-      const span = r.height - vh * 2;
+      // The pinned duration is section height minus one viewport. Using two
+      // viewports here made the horizontal track finish halfway through the
+      // scroll and left a long empty brown region before the next section.
+      const span = r.height - vh;
       const p = clamp(-r.top / Math.max(1, span));
       if (desktop) {
         const max = tr.scrollWidth - window.innerWidth;
@@ -48,7 +51,7 @@ export function Process() {
       ref={root}
       data-chapter
       data-theme="dark"
-      className={cn("relative z-50 bg-walnut text-ivory", desktop && "h-[300vh]")}
+      className={cn("relative z-50 bg-walnut text-ivory", desktop && "h-[210svh]")}
     >
       <div className={cn("overflow-hidden", desktop && "sticky top-0 h-[100svh]")}>
         <div className="grain pointer-events-none absolute inset-0 overflow-hidden" />
