@@ -40,11 +40,18 @@ export const SITE_IMAGES = {
     url(pavilionBase+"file_0000000089607208beb17c0d7402c06a.png"),
     url(pavilionBase+"file_0000000090307208b4d698e0faeca16c.png"),
   ],
+  // December refresh: only Miraé lighting files are present in the new
+  // collections folder. Other category covers use real completed-project
+  // photography until matching category-specific files are uploaded.
+  miraeLights: [
+    "71.jpg", "72.jpg", "80.jpg", "84.jpg", "85.jpg", "86.jpg",
+    "88.jpg", "89.jpg", "93.jpg", "95.jpg", "96.jpg", "98.jpg",
+  ].map(name => url("collections/Mirae- Lights/" + name)),
   collections: {
-    furniture: url("collections/furniture.jpg"),
-    lighting: url("collections/lighting.jpg"),
-    modular: url("collections/modular.jpg"),
-    softFurnishings: url("collections/soft-furnishings.jpg"),
+    furniture: url(shriBase + "file_0000000035c87207bd06d5b9f0f59926.png"),
+    lighting: url("collections/Mirae- Lights/85.jpg"),
+    modular: url(pavilionBase + "file_0000000089607208beb17c0d7402c06a.png"),
+    softFurnishings: url(baliBase + "file_0000000024287207ae7ac83fb5818b1d.png"),
   },
   materials: {
     stone: url("materials/stone.jpg"),
