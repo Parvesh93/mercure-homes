@@ -28,7 +28,7 @@ export const CHAPTERS = [
 /** Full inner-page navigation in the approved sitemap order. */
 export const PAGES = [
   { num: "01", label: "About", href: "/about", material: SITE_IMAGES.legacy.foundry },
-  { num: "02", label: "Collections", href: "/collections", material: SITE_IMAGES.collections.furniture },
+  { num: "02", label: "Collections", href: "/collections", material: SITE_IMAGES.collections.lighting },
   { num: "03", label: "Projects", href: "/projects", material: SITE_IMAGES.shriyaamvita[0] },
   { num: "04", label: "Process", href: "/process", material: SITE_IMAGES.experiencePhotos[2] },
   { num: "05", label: "Team", href: "/team", material: SITE_IMAGES.teamHero },
