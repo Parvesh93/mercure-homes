@@ -51,7 +51,7 @@ export function Process() {
       ref={root}
       data-chapter
       data-theme="dark"
-      className={cn("relative z-50 bg-walnut text-ivory", desktop && "h-[210svh]")}
+      className={cn("relative z-50 bg-walnut text-ivory", desktop && "h-[175svh]")}
     >
       <div className={cn("overflow-hidden", desktop && "sticky top-0 h-[100svh]")}>
         <div className="grain pointer-events-none absolute inset-0 overflow-hidden" />
