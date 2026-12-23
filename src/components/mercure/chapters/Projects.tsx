@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { PROJECTS, type Project } from "../data";
 import { registerGsap } from "../motion";
@@ -43,6 +44,19 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
   const shadeRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
+  const [viewPhoto, setViewPhoto] = useState<number | null>(null);
+  useEffect(() => {
+    if (viewPhoto === null) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setViewPhoto(null);
+      if (e.key === "ArrowRight") setViewPhoto(i => i === null ? null : (i + 1) % p.details.length);
+      if (e.key === "ArrowLeft") setViewPhoto(i => i === null ? null : (i - 1 + p.details.length) % p.details.length);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", onKey); };
+  }, [viewPhoto, p.details.length]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -178,12 +192,11 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
           {/* Mobile: swipeable gallery, always visible and in normal flow. */}
           <div className="relative z-20 mt-7 w-full lg:hidden">
             <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:-mx-12 md:px-12">
-              {p.details.map((detail) => (
+              {p.details.map((detail, imageIndex) => (
                 <figure key={detail.caption} className="w-[72vw] max-w-[340px] shrink-0 snap-center">
-                  <div className="aspect-[4/3] overflow-hidden border border-white/15 bg-obsidian/40">
-                    <img src={detail.src} alt={detail.caption} loading="lazy" className="h-full w-full object-cover" />
-                  </div>
-                  <figcaption className="mt-3 text-xs tracking-[0.04em] text-ivory/80">{detail.caption}</figcaption>
+                  <button type="button" onClick={() => setViewPhoto(imageIndex)} aria-label={"Open "+p.name+" photograph "+(imageIndex+1)} className="block aspect-[4/3] w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-ochre">
+                    <img src={detail.src} alt={p.name+" project image "+(imageIndex+1)} loading="lazy" className="h-full w-full object-cover" />
+                  </button>
                 </figure>
               ))}
             </div>
@@ -193,29 +206,31 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
 
         {/* Desktop gallery: separate image track sliding right-to-left,
             unobstructed by text and clipped to the project viewport. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-[3vh] z-20 hidden h-[clamp(130px,23vh,230px)] overflow-hidden lg:block">
+        <div className="absolute inset-x-0 bottom-[3vh] z-20 hidden h-[clamp(130px,23vh,230px)] overflow-hidden lg:block">
           <div
             ref={stripRef}
             className="flex h-full w-max items-start gap-[clamp(16px,1.8vw,30px)] pl-[clamp(24px,4.5vw,80px)] pr-[clamp(24px,4.5vw,80px)] will-change-transform"
           >
-            {p.details.map((detail) => (
+            {p.details.map((detail, imageIndex) => (
               <figure key={detail.caption} className="w-[clamp(275px,26vw,440px)] shrink-0">
-                <div className="h-[clamp(108px,19vh,190px)] overflow-hidden border border-ivory/25 bg-obsidian/30">
-                  <img
-                    src={detail.src}
-                    alt={detail.caption}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <figcaption className="mt-3 text-xs tracking-[0.08em] text-ivory/90">
-                  {detail.caption}
-                </figcaption>
+                <button type="button" onClick={() => setViewPhoto(imageIndex)} aria-label={"Open "+p.name+" photograph "+(imageIndex+1)} className="block h-[clamp(108px,19vh,190px)] w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-ochre">
+                  <img src={detail.src} alt={p.name+" project image "+(imageIndex+1)} loading="lazy" className="h-full w-full object-cover" />
+                </button>
               </figure>
             ))}
           </div>
         </div>
       </div>
+      {viewPhoto !== null && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/95 p-4" role="presentation"
+           onMouseDown={e => { if (e.target === e.currentTarget) setViewPhoto(null); }}>
+          <div role="dialog" aria-modal="true" aria-label={p.name+" gallery"} className="relative flex h-full w-full items-center justify-center">
+            <button autoFocus onClick={() => setViewPhoto(null)} aria-label="Close gallery" className="absolute right-2 top-2 z-10 bg-black/70 px-4 py-3 text-xl text-white">×</button>
+            <button onClick={() => setViewPhoto((viewPhoto-1+p.details.length)%p.details.length)} aria-label="Previous image" className="absolute left-2 z-10 bg-black/70 px-4 py-3 text-white">←</button>
+            <img src={p.details[viewPhoto].src} alt={p.name+" project photo "+(viewPhoto+1)} className="max-h-[90svh] max-w-full object-contain" />
+            <button onClick={() => setViewPhoto((viewPhoto+1)%p.details.length)} aria-label="Next image" className="absolute right-2 z-10 bg-black/70 px-4 py-3 text-white">→</button>
+          </div>
+        </div>, document.body)}
     </div>
   );
 }
