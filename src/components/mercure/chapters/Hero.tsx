@@ -184,10 +184,10 @@ export function Hero() {
             role="dialog"
             aria-modal="true"
             aria-label="Mercure Homes Experience Centre walkthrough video"
-            className="relative w-full max-w-6xl"
+            className="relative w-full max-w-[min(92vw,1400px)]"
           >
-            <div className="mb-4 flex items-center justify-between gap-4">
-              <p className="type-eyebrow text-ochre">The Experience Centre · Walkthrough</p>
+            <div className="absolute -top-12 right-0 z-20 flex items-center justify-end gap-4">
+              
               <button
                 ref={closeRef}
                 type="button"
@@ -200,7 +200,7 @@ export function Hero() {
             </div>
             <video
               ref={walkthroughVideoRef}
-              className="aspect-video max-h-[78svh] w-full bg-black object-contain"
+              className="max-h-[85svh] w-full bg-transparent object-contain"
               controls
               playsInline
               preload="metadata"
