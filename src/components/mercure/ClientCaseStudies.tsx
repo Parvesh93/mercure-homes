@@ -36,6 +36,30 @@ export function CaseStudyBrief({slug}:{slug:string}) {
     {project.gallery?.length ? <img src={project.gallery[Math.min(1,project.gallery.length-1)]} alt={project.name+" interior"} className="aspect-[5/4] w-full object-cover" loading="lazy"/> : null}
    </div>
   </section>
+  {slug === "grand-pavilion-chandapura" && (
+   <section data-chapter data-theme="dark" aria-labelledby="grand-pavilion-film-title" className="bg-obsidian py-16 text-ivory md:py-24">
+    <div className={frame}>
+     <div className="mb-8 flex flex-col gap-5 border-b border-ochre/30 pb-7 md:mb-10 md:flex-row md:items-end md:justify-between">
+      <div>
+       <p className="text-[11px] uppercase tracking-[0.22em] text-ochre">The Grand Pavilion · Film</p>
+       <h2 id="grand-pavilion-film-title" className="mt-4 font-display text-[clamp(32px,4.5vw,64px)] leading-[1.1] tracking-[-0.04em]">A closer look inside.</h2>
+      </div>
+      <p className="max-w-[290px] text-sm leading-relaxed text-ivory/65">Explore the interiors, materials and details of The Grand Pavilion in motion.</p>
+     </div>
+     <video
+      controls
+      playsInline
+      preload="none"
+      poster={project.image}
+      aria-label="The Grand Pavilion interior walkthrough film"
+      className="aspect-video w-full bg-black object-contain"
+     >
+      <source src="/images/projects/The%20Grand%20Pavillion/gp-video.mp4" type="video/mp4" />
+      Your browser does not support video playback.
+     </video>
+    </div>
+   </section>
+  )}
   <Section title="Challenges and solutions" className="bg-alabaster">
    <div className={"grid gap-x-14 gap-y-10 "+(project.challenges.length>1?"md:grid-cols-2":"max-w-[900px]")}>
     {project.challenges.map(c=><article key={c.title} className="border-t border-ochre/50 pt-7"><h3 className="font-display text-2xl">{c.title}</h3><p className={prose+" mt-5"}>{c.copy}</p></article>)}
