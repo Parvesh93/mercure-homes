@@ -17,7 +17,6 @@ export function Hero() {
   const shade = useRef<HTMLDivElement>(null);
   const blue = useRef<HTMLDivElement>(null);
   const [walkthroughOpen, setWalkthroughOpen] = useState(false);
-  const [heroVideoReady, setHeroVideoReady] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const walkthroughVideoRef = useRef<HTMLVideoElement>(null);
 
@@ -91,49 +90,19 @@ export function Hero() {
     <section id="top" ref={wrap} data-chapter data-theme="dark" className="relative min-h-[100svh] bg-obsidian">
       <div className="relative h-[100svh] overflow-hidden">
         <div ref={film} className="absolute inset-0 will-change-transform">
-          {/* Video only: keep a solid dark background until the frame at 4s is ready.
-              No poster or image fallback is rendered. */}
+          {/* Physically trimmed web-ready clip begins at 00:04 of the original.
+              No seek, poster image, or hold before playback. */}
           <video
             autoPlay
             muted
+            loop
             playsInline
             preload="auto"
             aria-hidden="true"
             tabIndex={-1}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${heroVideoReady ? "opacity-100" : "opacity-0"}`}
-            onLoadedMetadata={(event) => {
-              const video = event.currentTarget;
-              // Start playback immediately after requesting the seek.
-              // Waiting solely for seeked prevented playback on some browsers.
-              video.currentTime = video.duration > 4 ? 4 : 0;
-              void video.play().catch(() => {});
-            }}
-            onCanPlay={(event) => {
-              const video = event.currentTarget;
-              if (video.paused && video.currentTime >= 3.95) {
-                void video.play().catch(() => {});
-              }
-            }}
-            onSeeked={(event) => {
-              const video = event.currentTarget;
-              if (video.currentTime >= 3.95 && video.paused) {
-                void video.play().catch(() => {});
-              }
-            }}
-            onPlaying={(event) => {
-              if (event.currentTarget.currentTime >= 3.95) setHeroVideoReady(true);
-            }}
-            onTimeUpdate={(event) => {
-              if (event.currentTarget.currentTime >= 3.95) setHeroVideoReady(true);
-            }}
-            onEnded={(event) => {
-              const video = event.currentTarget;
-              setHeroVideoReady(false);
-              video.currentTime = video.duration > 4 ? 4 : 0;
-              void video.play().catch(() => {});
-            }}
+            className="absolute inset-0 h-full w-full object-cover"
           >
-            <source src={SITE_IMAGES.walkthrough} type="video/mp4" />
+            <source src="/videos/home/hero-loop.mp4" type="video/mp4" />
           </video>
         </div>
         <div className="absolute inset-0 bg-obsidian/40" />
