@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useSite } from "./motion";
 import { InnerLayout, PageHero, products, type Item } from "./InnerPages";
 import ProductMediaSlider from "./ProductMediaSlider";
+import { PhotoGallery } from "./PhotoGallery";
 
 type Catalogue = "products" | "services";
 const categoryOptions = [
@@ -200,6 +201,13 @@ export default function CollectionsArchive() {
                     );
                   })}
                 </div>
+                {category === "lighting" && (
+                  <section className="mt-16 border-t border-ochre/30 pt-10" aria-label="Miraé lighting photography">
+                    <p className="type-eyebrow text-bronze">Miraé · Lighting collection</p>
+                    <h2 className="mb-7 mt-3 font-display text-[clamp(25px,3vw,42px)]">Explore the lighting gallery</h2>
+                    <PhotoGallery images={SITE_IMAGES.miraeLights} alt="Miraé decorative lighting" compact />
+                  </section>
+                )}
               </div>
             </motion.section>
           ) : (
