@@ -31,7 +31,7 @@ export function ChapterRail() {
     <nav
       aria-label="Chapters"
       className={cn(
-        "fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 transition-opacity duration-700 md:block",
+        "pointer-events-none fixed right-2 top-1/2 z-40 hidden xl:right-4 -translate-y-1/2 transition-opacity duration-700 md:block",
         visible ? "opacity-100" : "pointer-events-none opacity-0",
       )}
     >
@@ -45,14 +45,14 @@ export function ChapterRail() {
           <button
             key={c.id}
             onClick={() => scrollTo(`#${c.id}`)}
-            className="group relative flex items-center gap-3"
+            className="group pointer-events-auto relative flex items-center gap-3"
             aria-current={i === active}
             aria-label={`${c.num} ${c.name}`}
           >
             <span
               className={cn(
                 "type-eyebrow whitespace-nowrap text-[0.6rem] transition-all duration-500",
-                i === active ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-70",
+                i === active ? "translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-90" : "translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-70",
               )}
             >
               {c.num} {c.name}
