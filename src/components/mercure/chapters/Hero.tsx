@@ -100,11 +100,11 @@ export function Hero() {
             preload="metadata"
             onLoadedMetadata={(event) => {
               const video = event.currentTarget;
-              if (video.duration > 2) video.currentTime = 2;
+              if (video.duration > 4) video.currentTime = 4;
             }}
             onEnded={(event) => {
               const video = event.currentTarget;
-              video.currentTime = video.duration > 2 ? 2 : 0;
+              video.currentTime = video.duration > 4 ? 4 : 0;
               void video.play().catch(() => {});
             }}
             poster={hero}
