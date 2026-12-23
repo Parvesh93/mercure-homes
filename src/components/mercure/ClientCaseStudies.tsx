@@ -3,6 +3,7 @@ import { CASE_STUDIES } from "./clientBriefData";
 import { useEnquire, HeroBrief, Section, InlineEnquiry, frame, eyebrow, prose, sectionTitle } from "./ClientBriefShared";
 import { InnerLayout } from "./InnerPages";
 import Link from "next/link";
+import { PhotoGallery } from "./PhotoGallery";
 export function CaseStudyBrief({slug}:{slug:string}) {
  const project=CASE_STUDIES[slug];
  const enquire=useEnquire();
@@ -29,7 +30,7 @@ export function CaseStudyBrief({slug}:{slug:string}) {
   <Section title="The brief" kicker="01 — Project story" className="bg-ivory">
    <div className="grid gap-10 lg:grid-cols-[.6fr_.4fr]">
     <div className={prose+" max-w-[820px] space-y-7"}>{project.brief.map(p=><p key={p}>{p}</p>)}</div>
-    <div className="flex min-h-[220px] items-center justify-center border border-ochre/25 bg-alabaster p-8 text-center text-sm text-walnut/55">Moodboard photography pending from client</div>
+    {project.gallery?.length ? <img src={project.gallery[Math.min(1,project.gallery.length-1)]} alt={project.name+" interior"} className="aspect-[4/3] w-full object-cover" loading="lazy"/> : null}
    </div>
   </Section>
   <Section title="Challenges and solutions" className="bg-alabaster">
@@ -41,19 +42,11 @@ export function CaseStudyBrief({slug}:{slug:string}) {
    <dl className="max-w-[950px] divide-y divide-walnut/15">{project.details.map(([label,value])=><div key={label} className="grid gap-3 py-5 sm:grid-cols-[190px_1fr]"><dt className="text-sm font-semibold text-bronze">{label}</dt><dd className={prose}>{value}</dd></div>)}</dl>
   </Section>
   <Section title="Gallery" className="bg-alabaster">
-   {project.gallery?.length ? (
-    <div className="grid gap-5 sm:grid-cols-2">
-      {project.gallery.map((image, index) => (
-       <figure key={image} className={index % 5 === 0 ? "sm:col-span-2" : ""}>
-         <img src={image} alt={project.name + " · Project photograph " + (index + 1)} loading="lazy" className={"w-full object-cover " + (index % 5 === 0 ? "aspect-[16/9]" : "aspect-[4/3]")} />
-       </figure>
-      ))}
-    </div>
-   ) : <p className={prose+" max-w-3xl"}>Project gallery photography pending from client.</p>}
+   {project.gallery?.length ? <PhotoGallery images={project.gallery} alt={project.name+" interiors"} /> : <p className={prose}>Approved project photographs pending.</p>}
   </Section>
   {project.quote&&<Section title="Client story" className="bg-ivory">
-   <blockquote className="max-w-5xl font-accent text-[clamp(25px,3.5vw,52px)] italic leading-[1.28]">“{project.quote}”</blockquote>
-   <p className="mt-7 text-sm text-walnut/65">— {project.attribution}</p>
+   <blockquote className="mx-auto max-w-[760px] font-display text-[clamp(22px,2.6vw,38px)] not-italic leading-[1.45]">“{project.quote}”</blockquote>
+   <p className="mx-auto mt-7 max-w-[760px] text-sm text-walnut/65">— {project.attribution}</p>
   </Section>}
   <InlineEnquiry defaultType={project.formType} title={project.closeTitle} intro={project.closeLine} />
   <div className={frame+" flex flex-wrap gap-8 py-8 text-xs uppercase tracking-[.14em]"}>
