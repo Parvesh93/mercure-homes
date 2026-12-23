@@ -1,12 +1,11 @@
 "use client";
 import { CASE_STUDIES } from "./clientBriefData";
-import { useEnquire, HeroBrief, Section, InlineEnquiry, frame, eyebrow, prose, sectionTitle } from "./ClientBriefShared";
+import { HeroBrief, Section, InlineEnquiry, frame, eyebrow, prose, sectionTitle } from "./ClientBriefShared";
 import { InnerLayout } from "./InnerPages";
 import Link from "next/link";
 import { PhotoGallery } from "./PhotoGallery";
 export function CaseStudyBrief({slug}:{slug:string}) {
  const project=CASE_STUDIES[slug];
- const enquire=useEnquire();
  if(!project)return <InnerLayout showEndBand={false}><div className={frame+" py-40"}><h1 className={sectionTitle}>Project not found</h1><Link href="/projects">All projects →</Link></div></InnerLayout>;
  const title=project.h1;
  const schema={
@@ -26,7 +25,6 @@ export function CaseStudyBrief({slug}:{slug:string}) {
    <p className="mt-5 text-xs uppercase tracking-[.13em] text-ivory/85">{project.facts}</p>
    <p aria-hidden="true" className="mt-5 font-accent text-2xl italic text-ochre md:text-3xl">{project.displayLine}</p>
   </HeroBrief>
-  <button type="button" onClick={()=>enquire(project.formType)} className="fixed right-0 top-[46%] z-[65] border border-ochre bg-obsidian px-4 py-4 text-[11px] font-semibold uppercase tracking-[.15em] text-ivory shadow-lg hover:bg-walnut" aria-label={"Enquire about "+project.name}>Enquire</button>
   <Section title="The brief" kicker="01 — Project story" className="bg-ivory">
    <div className="grid gap-10 lg:grid-cols-[.6fr_.4fr]">
     <div className={prose+" max-w-[820px] space-y-7"}>{project.brief.map(p=><p key={p}>{p}</p>)}</div>
