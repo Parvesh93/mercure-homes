@@ -7,6 +7,11 @@ import * as THREE from "three";
 
 type Props = { model: string; label: string; className?: string };
 
+/** Warming the GLTF loader uses its shared cache without opening a WebGL canvas. */
+export function preloadCollectionModel(url: string) {
+  useGLTF.preload(url);
+}
+
 class ModelErrorBoundary extends Component<
   { children: ReactNode; fallback: (message: string) => ReactNode; resetKey: string },
   { error: Error | null }
@@ -80,7 +85,7 @@ function ModelUnavailable({ label }: { label: string }) {
 }
 
 export default function CollectionModel({ model, label, className = "" }: Props) {
-  const [supported, setSupported] = useState(false);
+  const [supported, setSupported] = useState<boolean | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -97,7 +102,9 @@ export default function CollectionModel({ model, label, className = "" }: Props)
 
   return (
     <div className={"relative h-full w-full " + className} aria-label={label + " rotatable 3D model"}>
-      {!supported ? fallback() : (
+      {supported === null ? (
+        <div role="status" className="flex h-full w-full items-center justify-center text-xs text-walnut/65">Preparing 3D viewer…</div>
+      ) : supported === false ? fallback() : (
         <ModelErrorBoundary resetKey={model} fallback={fallback}>
           <div className="relative h-full w-full">
             {!ready && (
@@ -109,7 +116,7 @@ export default function CollectionModel({ model, label, className = "" }: Props)
             )}
             <Canvas
               camera={{ position: [0, 0.9, 5.9], fov: 39, near: 0.01, far: 200 }}
-              dpr={[1, 1.5]}
+              dpr={[1, 1.25]}
               gl={{ alpha: true, antialias: true, powerPreference: "default", toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.85 }}
               style={{ position: "relative", zIndex: 1, background: "transparent", touchAction: "none", cursor: "grab" }}
             >
