@@ -91,20 +91,21 @@ export function Hero() {
     <section id="top" ref={wrap} data-chapter data-theme="dark" className="relative min-h-[100svh] bg-obsidian">
       <div className="relative h-[100svh] overflow-hidden">
         <div ref={film} className="absolute inset-0 will-change-transform">
-          <img
-            src={hero}
-            alt="Sunlit Bengaluru living room with marble floor, walnut panelling and a sculptural lounge chair"
-            className="absolute inset-0 h-full w-full animate-[slow-pan_28s_ease-in-out_infinite] object-cover"
-            width={1920}
-            height={1080}
-          />
-          {/* moving leaf shadow pass */}
-          <img
-            src={hero}
-            alt=""
-            aria-hidden
-            className="absolute inset-0 h-full w-full animate-[leaf-drift_14s_ease-in-out_infinite] object-cover opacity-25 mix-blend-multiply blur-[6px]"
-          />
+          {/* Silent, looping background; the separate walkthrough lightbox retains sound and controls.
+              The approved hero image remains as a poster while the video buffers or cannot autoplay. */}
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={hero}
+            aria-hidden="true"
+            tabIndex={-1}
+            className="absolute inset-0 h-full w-full object-cover"
+          >
+            <source src={SITE_IMAGES.walkthrough} type="video/mp4" />
+          </video>
         </div>
         <div className="absolute inset-0 bg-obsidian/40" />
         <div className="absolute inset-0" style={{ background: "var(--vignette)" }} />
