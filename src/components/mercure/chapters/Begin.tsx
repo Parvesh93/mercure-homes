@@ -1,6 +1,7 @@
+import { SITE_IMAGES } from "../siteImages";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-const closing = "/lovable/assets/project-shriyaamvita.jpg";
+const closing = SITE_IMAGES.experiencePhotos[1];
 import { CONTACT } from "../data";
 import { BrandFooter } from "./BrandFooter";
 import { RevealLines } from "../Reveal";
@@ -24,10 +25,10 @@ export function Begin() {
 
   return (
     <section id="begin" ref={root} data-chapter data-theme="dark" className="relative z-[70] bg-obsidian text-ivory">
-      <div className="relative flex min-h-screen items-center overflow-hidden">
+      <div className="relative flex min-h-[72svh] items-center overflow-hidden">
         <img data-bg src={closing} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40 will-change-transform" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian/50 to-obsidian" />
-        <div className="relative mx-auto w-full px-6 py-32 text-center md:px-12">
+        <div className="relative mx-auto w-full px-6 py-20 text-center md:px-12 md:py-24">
           <p className="type-eyebrow">Begin your project</p>
           <h2 className="mx-auto mt-8 max-w-5xl">
             <RevealLines lines={["Begin your project"]} lineClassName="type-display text-ivory" />
