@@ -2,7 +2,6 @@ import { SITE_IMAGES } from "../siteImages";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
-const hero = SITE_IMAGES.homeHero;
 import { RevealLines } from "../Reveal";
 import { EASE, useSite } from "../motion";
 
@@ -92,15 +91,10 @@ export function Hero() {
     <section id="top" ref={wrap} data-chapter data-theme="dark" className="relative min-h-[100svh] bg-obsidian">
       <div className="relative h-[100svh] overflow-hidden">
         <div ref={film} className="absolute inset-0 will-change-transform">
-          {/* Keep the fallback picture visible until the 4-second seek has completed.
-              Autoplay before seeking was briefly exposing the logo at the beginning. */}
-          <img
-            src={hero}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+          {/* Video only: keep a solid dark background until the frame at 4s is ready.
+              No poster or image fallback is rendered. */}
           <video
+            autoPlay
             muted
             playsInline
             preload="auto"
