@@ -73,11 +73,11 @@ export function ProjectDetailPage({slug}:{slug:string}){
 
 const journey=[
  ["Discover","An introduction to Mercure.","Through trusted recommendations, design collaborations, our showroom and digital presence, discover our world of craftsmanship, materials and considered design.",heroPhoto],
- ["Understand","A conversation before a concept.","We begin by understanding your space, your way of living and what you envision for it. Where needed, we visit the site to understand the architecture, materials and context firsthand.",marble],
- ["Curate","A direction shaped around you.","We bring together materials, textures, finishes and ideas to create a considered design direction — balancing your aesthetic, lifestyle and investment.",linen],
- ["Define","Clarity in every detail.","Once the direction is established, we refine the design, align on the investment and bring together the drawings, materials and specifications that will guide the making.",walnut],
+ ["Understand","A conversation before a concept.","We begin by understanding your space, your way of living and what you envision for it. Where needed, we visit the site to understand the architecture, materials and context firsthand.",SITE_IMAGES.experiencePhotos[0]],
+ ["Curate","A direction shaped around you.","We bring together materials, textures, finishes and ideas to create a considered design direction — balancing your aesthetic, lifestyle and investment.",SITE_IMAGES.shriyaamvita[2]],
+ ["Define","Clarity in every detail.","Once the direction is established, we refine the design, align on the investment and bring together the drawings, materials and specifications that will guide the making.",SITE_IMAGES.helloBali[2]],
  ["Make","Crafted with intention.","From approved drawings and materials to production, every piece moves through a considered process of making, with regular updates along the way.",machine],
- ["Deliver","Made for its final setting.","From site coordination to delivery, we ensure every detail is ready for its place. And when the project is complete, our relationship continues beyond the final handover.",heroPhoto],
+ ["Deliver","Made for its final setting.","From site coordination to delivery, we ensure every detail is ready for its place. And when the project is complete, our relationship continues beyond the final handover.",SITE_IMAGES.grandPavilion[1]],
 ] as const;
 const faq=[
  ["What is the minimum project size Mercure Homes takes on?","We work across single categories (a kitchen, a set of carpets) through to full turnkey homes — scope is discussed and confirmed at the design consultation stage."],
@@ -89,9 +89,9 @@ const faq=[
 export function ProcessPage(){
  const {setEnquiryOpen}=useSite();
  return <InnerLayout>
-  <PageHero eyebrow="Our process" title="From the first conversation to the final detail." lead="Every Mercure project is shaped through a considered process — personal, collaborative and precise." image={marble}/>
-  <section className={frame+" py-24 md:py-32"}><div className="relative border-l border-ochre/50 pl-6 md:pl-14">{journey.map(([name,subtitle,text,image],i)=><motion.article {...rise} key={name} className="relative grid gap-8 border-b border-walnut/15 py-14 lg:grid-cols-[.55fr_.45fr] lg:gap-16"><span className="absolute -left-[30px] top-16 h-2 w-2 rounded-full bg-ochre md:-left-[60px]"/><div><p className={eyebrow}>{String(i+1).padStart(2,"0")} / 06</p><h2 className={display+" mt-5"}>{name}</h2><h3 className="mt-5 font-accent text-3xl italic text-bronze">{subtitle}</h3><p className={copy+" mt-6 max-w-xl"}>{text}</p></div><img src={image} alt={name+" process stage visual"} loading="lazy" className="aspect-[4/3] w-full object-cover"/></motion.article>)}</div></section>
-  <section className="bg-alabaster py-24"><div className={frame+" grid gap-12 lg:grid-cols-[.4fr_.6fr]"}><div><p className={eyebrow}>FAQ</p><h2 className={display+" mt-5"}>Questions, <em className="font-accent italic text-bronze">answered.</em></h2></div><div>{faq.map(([q,a],i)=><details className="group border-b border-walnut/25 py-7" key={q} open={i===0}><summary className="flex cursor-pointer items-center justify-between gap-7 font-display text-[clamp(17px,2vw,23px)]"><span>{q}</span><span className="text-ochre">+</span></summary><p className={copy+" mt-5 max-w-2xl"}>{a}</p></details>)}<p className="mt-9 font-accent text-2xl">Still have a question?</p><button onClick={()=>setEnquiryOpen(true)} className="mt-5 border-b border-ochre pb-2 text-sm uppercase tracking-[.15em]">Write to us ↗</button></div></div></section>
+  <PageHero eyebrow="Our process" title="From the first conversation to the final detail." lead="Every Mercure project is shaped through a considered process — personal, collaborative and precise." image={SITE_IMAGES.experiencePhotos[4]}/>
+  <section className={frame+" py-24 md:py-32"}><div className="relative border-l border-ochre/50 pl-6 md:pl-14">{journey.map(([name,subtitle,text,image],i)=><motion.article {...rise} key={name} className="relative grid gap-8 border-b border-walnut/15 py-14 lg:grid-cols-[.55fr_.45fr] lg:gap-16"><span className="absolute -left-[30px] top-16 h-2 w-2 rounded-full bg-ochre md:-left-[60px]"/><div><p className={eyebrow}>{String(i+1).padStart(2,"0")} / 06</p><h2 className={display+" mt-5"}>{name}</h2><h3 className="mt-5 font-display text-2xl not-italic text-bronze">{subtitle}</h3><p className={copy+" mt-6 max-w-xl"}>{text}</p></div><img src={image} alt={name+" process stage visual"} loading="lazy" className="aspect-[4/3] w-full object-cover"/></motion.article>)}</div></section>
+  <section className="bg-alabaster py-24"><div className={frame+" grid gap-12 lg:grid-cols-[.4fr_.6fr]"}><div><p className={eyebrow}>FAQ</p><h2 className={display+" mt-5"}>Questions, <span className="font-display not-italic text-obsidian">answered.</span></h2></div><div>{faq.map(([q,a],i)=><details className="group border-b border-walnut/25 py-7" key={q} open={i===0}><summary className="flex cursor-pointer items-center justify-between gap-7 font-display text-[clamp(17px,2vw,23px)]"><span>{q}</span><span className="text-ochre">+</span></summary><p className={copy+" mt-5 max-w-2xl"}>{a}</p></details>)}<p className="mt-9 font-accent text-2xl">Still have a question?</p><button onClick={()=>setEnquiryOpen(true)} className="mt-5 border-b border-ochre pb-2 text-sm uppercase tracking-[.15em]">Write to us ↗</button></div></div></section>
  </InnerLayout>;
 }
 
@@ -114,7 +114,7 @@ const milestones=[
 ] as const;
 export function SDPGroupPage(){
   return <InnerLayout>
-    <PageHero eyebrow="The SDP Group" title="A legacy of precision, a future of beauty." lead="From a 1972 iron foundry to Mercure Homes in 2023 — a journey through stone, machines and interior design." image={heroPhoto}/>
+    <PageHero eyebrow="The SDP Group" title="A legacy of precision, a future of beauty." lead="From a 1972 iron foundry to Mercure Homes in 2023 — a journey through stone, machines and interior design." image={SITE_IMAGES.legacy.stones}/>
 
     <SDPJourney milestones={milestones} />
 
@@ -142,11 +142,11 @@ export function SDPGroupPage(){
       <div className={frame+" grid items-center gap-12 lg:grid-cols-2 lg:gap-20"}>
         <div>
           <p className={eyebrow}>The material bridge</p>
-          <h2 className={display+" mt-6"}>Stone becomes <em className="font-accent italic text-bronze">home.</em></h2>
+          <h2 className={display+" mt-6"}>Stone becomes <span className="font-display not-italic text-obsidian">home.</span></h2>
           <p className={copy+" mt-7 max-w-xl"}>The same Italian and international marbles we import through SDP Stones, we use in your home.</p>
           <a href="/collections" className="mt-9 inline-block border-b border-ochre pb-3 text-xs uppercase tracking-[.17em]">Explore collections ↗</a>
         </div>
-        <img src={marble} alt="Natural marble" loading="lazy" className="aspect-[4/3] w-full object-cover"/>
+        <img src={SITE_IMAGES.legacy.stones} alt="SDP natural stone" loading="lazy" className="aspect-[4/3] w-full object-cover"/>
       </div>
     </section>
   </InnerLayout>;
