@@ -50,6 +50,22 @@ export function CollectionsWheel() {
     return () => media.removeEventListener("change", update);
   }, []);
 
+  // Start downloading only the first model once the initial page has loaded.
+  // This lets the heavy Miraé asset warm the drei cache before visitors reach
+  // Collections, without downloading all five GLBs or competing with the hero.
+  useEffect(() => {
+    let cancelled = false;
+    const warmModel = () => {
+      void import("./CollectionModel")
+        .then(({ preloadCollectionModel }) => {
+          if (!cancelled) preloadCollectionModel(COLLECTIONS[0].model);
+        })
+        .catch(() => { /* The viewer still has its own error boundary. */ });
+    };
+    const timeout = window.setTimeout(warmModel, 1200);
+    return () => { cancelled = true; window.clearTimeout(timeout); };
+  }, []);
+
   // Do not download large GLB assets while the visitor is still at the top of the page.
   // Render the WebGL viewer only when Collections is approaching the viewport.
   useEffect(() => {
@@ -61,7 +77,7 @@ export function CollectionsWheel() {
         setViewerNear(true);
         observer.disconnect();
       }
-    }, { rootMargin: "450px 0px" });
+    }, { rootMargin: "1000px 0px" });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
