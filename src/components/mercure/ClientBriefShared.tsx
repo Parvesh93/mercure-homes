@@ -29,7 +29,7 @@ export function HeroBrief({eyebrowText,title,lead,image,alt,children,compact=fal
   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/50 to-obsidian/40" />
   <div className={frame+" relative z-10 pb-14 pt-36 md:pb-20"}>
    <p className={eyebrow}>{eyebrowText}</p>
-   <h1 className="mt-6 max-w-[1080px] font-display text-[clamp(40px,5.5vw,84px)] leading-[1.05] tracking-[-.05em]">{title}</h1>
+   <h1 className="mt-6 max-w-[1250px] font-display text-[clamp(38px,4.8vw,74px)] leading-[1.05] tracking-[-.05em]">{title}</h1>
    <p className="mt-7 max-w-[790px] text-[15px] leading-[1.8] text-ivory/85 md:text-lg">{lead}</p>
    {children&&<div className="mt-8">{children}</div>}
   </div>
