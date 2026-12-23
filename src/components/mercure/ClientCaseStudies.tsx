@@ -41,7 +41,15 @@ export function CaseStudyBrief({slug}:{slug:string}) {
    <dl className="max-w-[950px] divide-y divide-walnut/15">{project.details.map(([label,value])=><div key={label} className="grid gap-3 py-5 sm:grid-cols-[190px_1fr]"><dt className="text-sm font-semibold text-bronze">{label}</dt><dd className={prose}>{value}</dd></div>)}</dl>
   </Section>
   <Section title="Gallery" className="bg-alabaster">
-   <p className={prose+" max-w-3xl"}>The project gallery will be added when the approved room photographs and captions are supplied.</p>
+   {project.gallery?.length ? (
+    <div className="grid gap-5 sm:grid-cols-2">
+      {project.gallery.map((image, index) => (
+       <figure key={image} className={index % 5 === 0 ? "sm:col-span-2" : ""}>
+         <img src={image} alt={project.name + " · Project photograph " + (index + 1)} loading="lazy" className={"w-full object-cover " + (index % 5 === 0 ? "aspect-[16/9]" : "aspect-[4/3]")} />
+       </figure>
+      ))}
+    </div>
+   ) : <p className={prose+" max-w-3xl"}>Project gallery photography pending from client.</p>}
   </Section>
   {project.quote&&<Section title="Client story" className="bg-ivory">
    <blockquote className="max-w-5xl font-accent text-[clamp(25px,3.5vw,52px)] italic leading-[1.28]">“{project.quote}”</blockquote>
