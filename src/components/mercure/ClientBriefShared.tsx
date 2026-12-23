@@ -37,7 +37,7 @@ export function HeroBrief({eyebrowText,title,lead,image,alt,children,compact=fal
 }
 export function FAQ({items,title}:{items:[string,string][];title:string}) {
  return <Section title={title} className="bg-alabaster" kicker="Questions and answers">
-  <div className="max-w-[1000px] divide-y divide-walnut/25">
+  <div className="w-full divide-y divide-walnut/25">
    {items.map(([q,a])=><details key={q} className="group py-6">
     <summary className="flex cursor-pointer items-center justify-between gap-7 font-display text-[clamp(17px,2vw,24px)]">{q}<span className="shrink-0 text-ochre">+</span></summary>
     <p className={prose+" mt-5 max-w-3xl"}>{a}</p>
@@ -57,16 +57,16 @@ export function InlineEnquiry({defaultType="",title="Tell us about your home",in
   const body=encodeURIComponent(["Name: "+name,"Phone: "+phone,"Email: "+email,"Project type: "+kind,"How did you hear about us?: "+(source||"Not specified"),"Message: "+(message||"Not provided")].join("\n"));
   window.location.href="mailto:"+CONTACT.email+"?subject="+subject+"&body="+body;
  };
- const input="mt-2 w-full border border-walnut/25 bg-transparent px-4 py-3 text-base outline-none focus:border-ochre";
+ const input="mt-2 block min-h-12 w-full rounded-none border border-walnut/30 bg-white/80 px-4 py-3 text-base text-obsidian shadow-sm outline-none transition-colors focus:border-ochre focus:ring-1 focus:ring-ochre";
  return <section id={id} className="bg-ivory py-20 md:py-28"><div className={frame+" grid gap-10 lg:grid-cols-[.45fr_.55fr]"}>
    <div><p className={eyebrow}>Enquiry</p><h2 className={sectionTitle+" mt-5"}>{title}</h2><p className={prose+" mt-7 max-w-lg"}>{intro}</p></div>
-   <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
-    <label className="text-sm">Full name *<input required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} className={input}/></label>
-    <label className="text-sm">Phone *<input required type="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} className={input}/></label>
-    <label className="text-sm sm:col-span-2">Email *<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} className={input}/></label>
-    <label className="text-sm">Project type *<select required value={kind} onChange={e=>setKind(e.target.value)} className={input}><option value="">Choose a project type</option>{PROJECT_TYPES.map(x=><option key={x}>{x}</option>)}</select></label>
-    <label className="text-sm">How did you hear about us?<select value={source} onChange={e=>setSource(e.target.value)} className={input}><option value="">Select (optional)</option>{["Instagram","Google search","Architect or designer","Friend or family","Experience Centre","Other"].map(x=><option key={x}>{x}</option>)}</select></label>
-    <label className="text-sm sm:col-span-2">Message<textarea value={message} onChange={e=>setMessage(e.target.value)} rows={5} className={input+" resize-y"}/></label>
+   <form onSubmit={submit} className="grid min-w-0 gap-x-5 gap-y-6 sm:grid-cols-2">
+    <label className="block min-w-0 text-sm font-medium text-obsidian">Full name *<input required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} className={input}/></label>
+    <label className="block min-w-0 text-sm font-medium text-obsidian">Phone *<input required type="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} className={input}/></label>
+    <label className="block min-w-0 text-sm font-medium text-obsidian sm:col-span-2">Email *<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} className={input}/></label>
+    <label className="block min-w-0 text-sm font-medium text-obsidian">Project type *<select required value={kind} onChange={e=>setKind(e.target.value)} className={input}><option value="">Choose a project type</option>{PROJECT_TYPES.map(x=><option key={x}>{x}</option>)}</select></label>
+    <label className="block min-w-0 text-sm font-medium text-obsidian">How did you hear about us?<select value={source} onChange={e=>setSource(e.target.value)} className={input}><option value="">Select (optional)</option>{["Instagram","Google search","Architect or designer","Friend or family","Experience Centre","Other"].map(x=><option key={x}>{x}</option>)}</select></label>
+    <label className="block min-w-0 text-sm font-medium text-obsidian sm:col-span-2">Message<textarea value={message} onChange={e=>setMessage(e.target.value)} rows={5} className={input+" resize-y"}/></label>
     {error&&<p role="alert" className="text-sm text-red-700 sm:col-span-2">{error}</p>}
     <div className="sm:col-span-2"><button type="submit" className="bg-obsidian px-8 py-4 text-xs uppercase tracking-[.15em] text-ivory hover:bg-walnut">Send enquiry ↗</button>
     <p className="mt-3 text-xs leading-relaxed text-walnut/70">This opens your email application. Your enquiry is sent when you send that email.</p>
