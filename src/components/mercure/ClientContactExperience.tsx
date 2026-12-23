@@ -1,4 +1,5 @@
 "use client";
+import { SITE_IMAGES } from "./siteImages";
 import Link from "next/link";
 import { InnerLayout } from "./InnerPages";
 import { HeroBrief, Section, InlineEnquiry, Action, FAQ, frame, eyebrow, prose, sectionTitle, useEnquire, DIRECTIONS } from "./ClientBriefShared";
@@ -28,7 +29,7 @@ export function AddressBlock(){
 }
 export function ContactBrief(){
  return <InnerLayout showEndBand={false}>
-  <HeroBrief compact eyebrowText="Contact" title="Contact Mercure Homes in Bangalore" lead="Crafting your story, one statement at a time. Let’s begin with yours." image="/lovable/assets/legacy-experience.jpg" alt="Mercure Homes Experience Centre entrance, reference image pending">
+  <HeroBrief compact eyebrowText="Contact" title="Contact Mercure Homes in Bangalore" lead="Crafting your story, one statement at a time. Let’s begin with yours." image={SITE_IMAGES.contactHero} alt="Mercure Homes contact page hero">
    <div className="flex flex-wrap gap-4 md:hidden">
     <a className="bg-ochre px-6 py-3 text-xs uppercase text-obsidian" href={CONTACT.phoneHref}>Call</a>
     <a className="border border-ivory/60 px-6 py-3 text-xs uppercase text-ivory" href="https://wa.me/918431001900?text=Hello%20Mercure%20Homes%2C%20I%27d%20like%20to%20talk%20about%20my%20home.">WhatsApp</a>
@@ -55,14 +56,24 @@ export function ExperienceCentreBrief(){
  return <InnerLayout showEndBand={false}>
   <HeroBrief eyebrowText="Experience Centre · Bangalore" title="Visit our 18,000 sq ft Experience Centre in Bangalore"
    lead="Custom furniture, Miraé lighting, wardrobes and materials, set out as finished rooms you can walk through, sit in and touch."
-   image="/lovable/assets/legacy-experience.jpg" alt="Wood-panelled lounge at the Mercure Homes Experience Centre, Bengaluru">
+   image={SITE_IMAGES.experienceHero} alt="Mercure Homes Experience Centre in Bengaluru">
    <div className="flex flex-wrap gap-4"><Action onClick={()=>enquire(preset)}>Book a visit</Action><a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[.15em]">Get directions</a></div>
    <p className="mt-7 text-xs uppercase tracking-[.15em] text-ivory/80">18,000 sq ft · BTM 4th Stage · Open Monday to Saturday, 10 am–7 pm</p>
   </HeroBrief>
   <Section title="Walk through it before you visit" className="bg-ivory">
    <p className={prose+" mb-8"}>A four-minute film of the Experience Centre, from the entrance through its rooms and back.</p>
-   <video className="aspect-video max-h-[80vh] w-full bg-obsidian object-contain" src="/videos/about/experience-centre.mp4" controls playsInline preload="metadata" poster="/lovable/assets/legacy-experience.jpg" aria-label="Mercure Homes Experience Centre walkthrough" />
+   <video className="aspect-video max-h-[80vh] w-full bg-obsidian object-contain" src={SITE_IMAGES.walkthrough} controls playsInline preload="metadata" poster={SITE_IMAGES.experienceHero} aria-label="Mercure Homes Experience Centre walkthrough" />
    <details className="mt-7 border-t border-ochre/40 pt-5"><summary className="cursor-pointer font-display text-lg">Read the film description</summary><p className={prose+" mt-4 max-w-4xl"}>The film opens at the Mercure entrance, then moves through wardrobes and wood panelling, the meeting room and material library, living rooms set against a marble wall, an arched gallery of wall lights, dining tables and a bar, bedrooms, and an outdoor collection set among plants.</p></details>
+  </Section>
+  <Section title="Inside the Experience Centre" className="bg-alabaster">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {SITE_IMAGES.experiencePhotos.map((image, i) => (
+        <figure key={image} className={i === 0 ? "sm:col-span-2" : ""}>
+          <img src={image} alt={"Mercure Homes Experience Centre · Photograph " + (i + 1)} loading="lazy"
+            className={"w-full object-cover " + (i === 0 ? "aspect-[16/9]" : "aspect-[4/3]")} />
+        </figure>
+      ))}
+    </div>
   </Section>
   <Section title="Walk in, or book a time" className="bg-alabaster"><p className={prose+" mb-8 max-w-3xl"}>Walk in any time during opening hours, or book a time so a designer is free to take you round.</p><Action onClick={()=>enquire(preset)}>Book a visit</Action></Section>
   <Section title="Hours and directions" className="bg-ivory"><AddressBlock/></Section>
