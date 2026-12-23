@@ -21,7 +21,6 @@ export function CaseStudyBrief({slug}:{slug:string}) {
  return <InnerLayout showEndBand={false}>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}} />
   <HeroBrief eyebrowText={project.eyebrow} title={title} lead={project.outcome} image={project.image} alt={project.imageAlt}>
-   <nav aria-label="Breadcrumb" className="text-xs text-ivory/70"><Link href="/">Home</Link> <span>›</span> <Link href="/projects">Projects</Link> <span>›</span> {project.name}</nav>
    <p className="mt-5 text-xs uppercase tracking-[.13em] text-ivory/85">{project.facts}</p>
    <p aria-hidden="true" className="mt-5 font-accent text-2xl italic text-ochre md:text-3xl">{project.displayLine}</p>
   </HeroBrief>
