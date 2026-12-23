@@ -107,10 +107,10 @@ export function TeamPage(){
 const milestones=[
  ["1972","Shankar Iron Foundry","Ajmer, Rajasthan","The SDP Group's journey began with a foundry — and a 15-metric-ton single-piece cast iron casting that set an early benchmark for engineering scale and precision.",foundry],
  ["1993","Shree Dee Pee Marbles and Granites","Kishangarh, Rajasthan","Entry into stone processing, backed by ownership of White Rajasthani Marble mines and proprietary Diamond Segment Tooling engineered in-house.",quarry],
- ["2001","SDP Granites","Bengaluru, Karnataka","Expansion into Red Multi-Colour Granite, producing what became recognised as South India's finest finished granite.",stone],
+ ["2001","SDP Granites","Bengaluru, Karnataka","Expansion into Red Multi-Colour Granite, producing what became recognised as South India's finest finished granite.",SITE_IMAGES.legacy.quarry],
  ["2002","SDP Machines","Ajmer, Rajasthan","World-class stone-processing machinery, engineered to reduce India's reliance on expensive imports.",machine],
- ["2018","SDP Stones","Shoolgiri, Tamil Nadu","Exotic natural stone curated from 38 countries, including an exclusive partnership securing Benetton Beige marble from a premier Turkish quarry.",marble],
- ["2023","Mercure Homes","Bengaluru, Karnataka","The culmination of the legacy — where the timeless beauty of natural stone meets the precision of the Group's machines, in bespoke interiors for the home.",heroPhoto],
+ ["2018","SDP Stones","Shoolgiri, Tamil Nadu","Exotic natural stone curated from 38 countries, including an exclusive partnership securing Benetton Beige marble from a premier Turkish quarry.",SITE_IMAGES.legacy.stones],
+ ["2023","Mercure Homes","Bengaluru, Karnataka","The culmination of the legacy — where the timeless beauty of natural stone meets the precision of the Group's machines, in bespoke interiors for the home.",SITE_IMAGES.legacy.centre],
 ] as const;
 export function SDPGroupPage(){
   return <InnerLayout>
