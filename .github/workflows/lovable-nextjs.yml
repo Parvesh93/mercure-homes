@@ -35,6 +35,8 @@ jobs:
           INPUT="public/images/home/Experience Center Walk-through Video/Virtual Walkthough edited version.mp4"
           OUTPUT="public/videos/home/hero-trimmed.mp4"
           if [ ! -s "$OUTPUT" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
             mkdir -p public/videos/home
             ffmpeg -hide_banner -loglevel error -y -ss 4 -i "$INPUT" -map 0:v:0 -an -vf "scale=1600:-2:force_original_aspect_ratio=decrease,fps=25" -c:v libx264 -preset fast -crf 28 -pix_fmt yuv420p -movflags +faststart "$OUTPUT"
             test -s "$OUTPUT"
