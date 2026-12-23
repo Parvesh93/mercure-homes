@@ -9,12 +9,12 @@ export const SITE_IMAGES = {
   teamHero: url("team/team-hero-2.jpg"),
   experienceHero: url("experience-center/Hero.jpeg"),
   experiencePhotos: [
-    url("experience-center/_MO_4530.jpg"),
-    url("experience-center/_MO_4623.jpg"),
-    url("experience-center/_MO_4779.jpg"),
-    url("experience-center/_MO_4784-HDR.jpg"),
-    url("experience-center/_MO_5008-HDR.jpg"),
-    url("experience-center/_MO_5040.jpg"),
+    url("experience-center/WhatsApp Image 2025-12-30 at 1.07.41 PM.jpeg"),
+    url("experience-center/WhatsApp Image 2025-12-30 at 1.07.41 PM (2).jpeg"),
+    url("experience-center/WhatsApp Image 2025-12-30 at 1.07.42 PM.jpeg"),
+    url("experience-center/WhatsApp Image 2025-12-30 at 1.07.45 PM.jpeg"),
+    url("experience-center/WhatsApp Image 2025-12-30 at 1.07.46 PM.jpeg"),
+    url("experience-center/WhatsApp Image 2025-12-30 at 1.07.47 PM.jpeg"),
   ],
   shriyaamvita: [
     "file_0000000035c87207bd06d5b9f0f59926.png",
