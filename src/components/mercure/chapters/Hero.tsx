@@ -21,23 +21,9 @@ export function Hero() {
   const closeRef = useRef<HTMLButtonElement>(null);
   const walkthroughVideoRef = useRef<HTMLVideoElement>(null);
 
-  // scroll: film scales 1→1.08, copy drifts at 0.6×, frame darkens as Statement covers it
-  useEffect(() => {
-    const onScroll = () => {
-      const vh = window.innerHeight;
-      const mobile = window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches;
-      const p = mobile ? 0 : Math.min(1, Math.max(0, window.scrollY / vh));
-      if (film.current) film.current.style.transform = `scale(${1 + p * 0.08})`;
-      if (copy.current) {
-        copy.current.style.transform = `translate3d(0, ${mobile ? 0 : -window.scrollY * 0.6}px, 0)`;
-        copy.current.style.opacity = String(1 - p * 1.3);
-      }
-      if (shade.current) shade.current.style.opacity = String(p * 0.7);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  // Keep the entrance stable while scrolling: the previous 200vh sticky
+  // hero and negative-overlap Statement could reveal an empty/dark viewport.
+  // Avoid opacity and position writes on each Lenis scroll tick.
 
   // A click opens the walkthrough with sound; escape/close pauses it and restores focus.
   useEffect(() => {
@@ -102,8 +88,8 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="top" ref={wrap} data-chapter data-theme="dark" className="relative h-[100svh] bg-obsidian lg:h-[200vh]">
-      <div className="relative top-0 h-[100svh] overflow-hidden lg:sticky lg:h-screen">
+    <section id="top" ref={wrap} data-chapter data-theme="dark" className="relative min-h-[100svh] bg-obsidian">
+      <div className="relative h-[100svh] overflow-hidden">
         <div ref={film} className="absolute inset-0 will-change-transform">
           <img
             src={hero}
