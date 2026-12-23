@@ -55,7 +55,6 @@ export function Legacy() {
     return () => { window.clearTimeout(refresh); ctx.revert(); };
   }, []);
 
-  const milestone = milestones[active];
   const stat = STATS[active];
 
   return (
@@ -86,23 +85,27 @@ export function Legacy() {
 
           {/* 03 — Aligned milestone story and image, stacked on smaller screens. */}
           <div className="mt-6 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-7">
-            <article aria-live="polite" aria-atomic="true" className="flex min-w-0 min-h-[clamp(250px,34vh,360px)] flex-col justify-center px-1 py-6 sm:px-4 md:h-[clamp(250px,34vh,360px)]">
-              <p className="type-eyebrow text-bronze">{milestone.year} · SDP Group heritage</p>
-              <h3 className="mt-4 max-w-[520px] font-display text-[clamp(24px,2.35vw,35px)] leading-[1.18] tracking-[-0.035em]">{milestone.title}</h3>
-              <p className="mt-5 max-w-[540px] text-[clamp(14px,1.05vw,16px)] leading-[1.8] text-obsidian/75">{milestone.description}</p>
-              <a href="/sdp-group" className="mt-7 inline-flex w-fit border-b border-ochre pb-2 text-xs uppercase tracking-[.16em] text-bronze">Discover the SDP Group ↗</a>
+            <article className="flex min-w-0 min-h-[clamp(290px,43vh,470px)] flex-col justify-center px-1 py-6 sm:px-4">
+              <p className="max-w-[610px] text-[clamp(14px,1.1vw,17px)] leading-[1.85] text-obsidian/80">
+                Mercure Homes is the interiors house of the SDP Group, built on more than fifty years in stone and steel.
+                The story began in 1972, with an iron foundry in Ajmer. Today SDP Machines is South Asia&apos;s leading
+                manufacturer of stone-processing machinery. SDP Stones sources exotic marble and quartz from across the world,
+                selected slab by slab. Mercure inherits both, the stone and the precision to shape it, and brings them
+                to every interior it creates.
+              </p>
+              <a href="/sdp-group" className="mt-8 inline-flex w-fit border-b border-ochre pb-2 text-xs uppercase tracking-[.16em] text-bronze">Discover the SDP Group ↗</a>
             </article>
-            <figure className="min-w-0 h-[clamp(250px,34vh,360px)] overflow-hidden">
-              <div className="h-[clamp(250px,34vh,360px)] w-full overflow-hidden">
+            <figure className="min-w-0 h-[clamp(290px,43vh,470px)] overflow-hidden">
+              <div className="h-[clamp(290px,43vh,470px)] w-full overflow-hidden">
                 <img key={stat.image} src={stat.image} alt={stat.caption} loading="lazy" className="h-full w-full object-cover" />
               </div>
             </figure>
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 px-1 py-3 sm:grid-cols-4 sm:px-4">
+        <div className="mt-9 grid grid-cols-2 gap-4 border-t border-ochre/35 py-7 sm:grid-cols-4">
           {STATS.map((item) => (
-            <div key={item.label}>
+            <div key={item.label} className="border-l-2 border-ochre/45 pl-4 sm:pl-6">
               <p className="font-display text-[clamp(23px,2vw,32px)] leading-none">
                 <span ref={(node) => { numberRefs.current[STATS.indexOf(item)] = node; }}>0</span><span className="text-ochre">{item.suffix}</span>
                 {item.unit && <span className="ml-1 text-[.42em] text-obsidian/60">{item.unit}</span>}
