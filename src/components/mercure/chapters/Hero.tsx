@@ -96,9 +96,17 @@ export function Hero() {
           <video
             autoPlay
             muted
-            loop
             playsInline
             preload="metadata"
+            onLoadedMetadata={(event) => {
+              const video = event.currentTarget;
+              if (video.duration > 2) video.currentTime = 2;
+            }}
+            onEnded={(event) => {
+              const video = event.currentTarget;
+              video.currentTime = video.duration > 2 ? 2 : 0;
+              void video.play().catch(() => {});
+            }}
             poster={hero}
             aria-hidden="true"
             tabIndex={-1}
