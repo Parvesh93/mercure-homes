@@ -1,5 +1,5 @@
-import { SITE_IMAGES } from "./siteImages";
 "use client";
+import { SITE_IMAGES } from "./siteImages";
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
