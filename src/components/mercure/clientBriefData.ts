@@ -1,7 +1,8 @@
+import { SITE_IMAGES } from "./siteImages";
 export type CaseStudy = {
   slug: string; name: string; location: string; metaTitle: string; metaDescription: string;
   eyebrow: string; h1: string; displayLine: string; outcome: string; facts: string;
-  image?: string; imageAlt?: string; brief: [string,string];
+  image?: string; imageAlt?: string; gallery?: readonly string[]; brief: [string,string];
   challenges: {title:string; copy:string}[]; details: [string,string][];
   formType: string; closeTitle: string; closeLine: string; quote?: string; attribution?: string;
   secondary?: {label:string;href:string};
@@ -14,7 +15,7 @@ export const CASE_STUDIES: Record<string,CaseStudy> = {
     eyebrow:"Case study · Turnkey",h1:"Hello Bali, Tamil Nadu",displayLine:"Balinese / SANCTUARY",
     outcome:"Turnkey interiors for a 20,000 sq ft villa project, designed so that coming home feels like arriving in Ubud.",
     facts:"90 mins from Electronic City · 20,000 sq ft · Turnkey · 2024",
-    image:"/lovable/assets/project-hello-bali.jpg",imageAlt:"Hello Bali villa, Tamil Nadu, interiors by Mercure Homes",
+    image:SITE_IMAGES.helloBali[0],imageAlt:"Hello Bali villa, Tamil Nadu, interiors by Mercure Homes",gallery:SITE_IMAGES.helloBali,
     brief:[
       "For people who live at the pace of the city, silence has become the ultimate luxury. The brief for Hello Bali was a home that answers it: you shouldn’t need a flight to find paradise. You should come home to it. Mercure Homes delivered turnkey interiors for both villa types, from the floors to the final styling.",
       "Tropical Modernism with a Balinese soul, made for slow living. Indoors and outdoors run together in open-plan rooms, so the garden is part of every day, not just a view. The palette follows the tropics. Textured travertine and honed limestone stay cool underfoot. Warm timber softens them, and custom metal accents, made in-house, give the rooms their strength."
@@ -37,7 +38,7 @@ export const CASE_STUDIES: Record<string,CaseStudy> = {
     eyebrow:"Case study · Modular · Sculpt · Miraé",h1:"Shriyaamvita, Kanakapura",displayLine:"Kerala-inspired / RESIDENCE",
     outcome:"A 50,000 sq ft residence where Kerala’s timeless sensibility meets contemporary Bangalore.",
     facts:"Kanakapura, near Bengaluru · 50,000 sq ft · Modular · Sculpt · Miraé · 2026",
-    image:"/lovable/assets/project-shriyaamvita.jpg",imageAlt:"Shriyaamvita residence in Kanakapura, interiors by Mercure Homes",
+    image:SITE_IMAGES.shriyaamvita[0],imageAlt:"Shriyaamvita residence in Kanakapura, interiors by Mercure Homes",gallery:SITE_IMAGES.shriyaamvita,
     brief:[
       "Shriyaamvita is a 50,000 sq ft Kerala-inspired residence in Kanakapura, Bengaluru. The brief was a home shaped by warmth, restraint and an affinity with nature, where Kerala’s traditional architecture, with carved wooden pillars, conical roofs and a central inner courtyard, could sit easily beside contemporary interiors. Mercure Homes answered it with three disciplines under one roof: modular systems, Sculpt furniture and Miraé lighting.",
       "Earthy hues and softened pastels echo the greenery outside, while linen blends, tactile materials and expressive prints bring depth and intimacy. Traditional references show through proportion, material and mood rather than imitation, so the home feels collected rather than constructed."
@@ -51,6 +52,7 @@ export const CASE_STUDIES: Record<string,CaseStudy> = {
     metaTitle:"The Grand Pavilion, Chandapura | Mercure Homes",
     metaDescription:"See how Mercure Homes, interior designers in Bangalore, delivered The Grand Pavilion, a 40,000 sq ft turnkey interior project in Chandapura, end to end.",
     eyebrow:"Case study · Turnkey",h1:"The Grand Pavilion, Chandapura",displayLine:"Effortless / ELEGANCE",
+    image:SITE_IMAGES.grandPavilion[0],imageAlt:"The Grand Pavilion interior, Chandapura",gallery:SITE_IMAGES.grandPavilion,
     outcome:"A 40,000 sq ft project designed to celebrate openness, sophistication and effortless elegance, delivered end to end.",
     facts:"Chandapura, Bengaluru · 40,000 sq ft · Turnkey · 2025",
     brief:[
