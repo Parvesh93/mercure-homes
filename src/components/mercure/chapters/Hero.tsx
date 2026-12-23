@@ -109,21 +109,34 @@ export function Hero() {
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${heroVideoReady ? "opacity-100" : "opacity-0"}`}
             onLoadedMetadata={(event) => {
               const video = event.currentTarget;
-              const startAt = Number.isFinite(video.duration) && video.duration > 4 ? 4 : 0;
-              video.currentTime = startAt;
+              // Start playback immediately after requesting the seek.
+              // Waiting solely for seeked prevented playback on some browsers.
+              video.currentTime = video.duration > 4 ? 4 : 0;
+              void video.play().catch(() => {});
+            }}
+            onCanPlay={(event) => {
+              const video = event.currentTarget;
+              if (video.paused && video.currentTime >= 3.95) {
+                void video.play().catch(() => {});
+              }
             }}
             onSeeked={(event) => {
               const video = event.currentTarget;
-              // Only reveal a decoded frame from our intended start point.
-              if (video.currentTime >= 3.95 || (Number.isFinite(video.duration) && video.duration <= 4)) {
-                setHeroVideoReady(true);
+              if (video.currentTime >= 3.95 && video.paused) {
                 void video.play().catch(() => {});
               }
+            }}
+            onPlaying={(event) => {
+              if (event.currentTarget.currentTime >= 3.95) setHeroVideoReady(true);
+            }}
+            onTimeUpdate={(event) => {
+              if (event.currentTarget.currentTime >= 3.95) setHeroVideoReady(true);
             }}
             onEnded={(event) => {
               const video = event.currentTarget;
               setHeroVideoReady(false);
-              video.currentTime = Number.isFinite(video.duration) && video.duration > 4 ? 4 : 0;
+              video.currentTime = video.duration > 4 ? 4 : 0;
+              void video.play().catch(() => {});
             }}
           >
             <source src={SITE_IMAGES.walkthrough} type="video/mp4" />
