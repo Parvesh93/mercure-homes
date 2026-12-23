@@ -1,7 +1,8 @@
+import { SITE_IMAGES } from "../siteImages";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
-const hero = "/lovable/assets/hero-film.jpg";
+const hero = SITE_IMAGES.homeHero;
 import { RevealLines } from "../Reveal";
 import { EASE, useSite } from "../motion";
 
@@ -217,7 +218,7 @@ export function Hero() {
               controls
               playsInline
               preload="metadata"
-              src="/videos/about/experience-centre.mp4"
+              src={SITE_IMAGES.walkthrough}
               aria-label="Mercure Homes Experience Centre walkthrough"
             >
               Your browser does not support HTML5 video.
