@@ -81,16 +81,16 @@ export function AboutPage() {
     <section ref={storyRef} className="overflow-hidden bg-alabaster py-24 lg:py-0">
       <div ref={trackRef} className="flex w-full flex-col gap-14 px-6 md:px-12 lg:h-screen lg:w-max lg:flex-row lg:items-center lg:gap-28 lg:px-[8vw]">
         <div className="w-full lg:w-[55vw]"><p className={goldLabel}>The atelier</p><h2 className={editorial+" mt-8"}>Every decision <em className="font-accent text-bronze">deliberate.</em></h2><p className={paragraph+" mt-8 max-w-xl"}>Mercure Homes is a luxury interior atelier based in Bengaluru, India, where Italian contemporary design meets Indian craftsmanship. We believe a home is never simply furnished; it is composed. Every decision is deliberate, nothing is ornamental for its own sake, and every piece that leaves our atelier carries the story of the family it was made for.</p></div>
-        <img className="h-[360px] w-full object-cover lg:h-[72vh] lg:w-[35vw]" src={marble} alt="Natural marble material detail"/>
+        <img className="h-[360px] w-full object-cover lg:h-[72vh] lg:w-[35vw]" src={SITE_IMAGES.legacy.quarry} alt="SDP natural stone quarry"/>
         <div className="w-full lg:w-[51vw]"><p className={goldLabel}>1972 — The beginning</p><h2 className="mt-7 font-accent text-[clamp(50px,8.58vw,82px)] leading-none text-bronze">1972</h2><p className={paragraph+" mt-8 max-w-xl"}>We are the newest chapter of the SDP Group, a fifty-year-old family of companies built on stone, precision engineering and material mastery. What began as a foundry in Ajmer became a marble house in Kishangarh, then a machine manufacturer competing with global giants, then a stone importer curating from thirty-eight countries. Mercure Homes is where all of that expertise finally arrives at the home itself.</p></div>
-        <div className="flex w-full flex-col gap-6 lg:w-[43vw]"><img className="h-56 w-full object-cover" src={foundry} alt="SDP foundry"/><img className="h-56 w-full object-cover" src={walnut} alt="Walnut craftsmanship detail"/></div>
+        <div className="flex w-full flex-col gap-6 lg:w-[43vw]"><img className="h-56 w-full object-cover" src={foundry} alt="SDP foundry"/><img className="h-56 w-full object-cover" src={SITE_IMAGES.legacy.machines} alt="SDP precision machinery"/></div>
       </div>
     </section>
     <section className={frame+" py-24 md:py-32"}><div className="grid gap-12 lg:grid-cols-12">
       <div className="lg:col-span-5"><Reveal><p className={goldLabel}>The Experience Centre</p><h2 className={editorial+" mt-6"}>18,000 <span className="font-accent italic text-bronze">sq ft.</span></h2><p className={paragraph+" mt-7"}>Our 18,000 sq ft Experience Centre in Bengaluru is where the Mercure world is meant to be walked through, not just described. Kitchens, wardrobes, furniture, lighting and carpets are staged as lived-in spaces rather than showroom displays — every material within arm’s reach, every finish visible in daylight.</p><button className={anchor+" mt-8"} onClick={()=>setEnquiryOpen(true)}>Schedule a visit ↗</button></Reveal></div>
-      <div className="lg:col-span-7"><div className="relative aspect-video overflow-hidden bg-alabaster"><img src={heroPhoto} className="h-full w-full object-cover" alt="Experience Centre preview"/><span className="absolute bottom-5 left-6 bg-obsidian/70 px-4 py-2 text-xs text-ivory">Walkthrough footage pending</span></div></div>
+      <div className="lg:col-span-7"><div className="relative aspect-video overflow-hidden bg-alabaster"><img src={SITE_IMAGES.experiencePhotos[3]} className="h-full w-full object-cover" alt="Experience Centre interior"/></div></div>
     </div></section>
-    <section className="bg-alabaster py-24"><div className={frame}><p className={goldLabel}>Visit by appointment</p><div className="mt-8 grid gap-8 lg:grid-cols-2"><div><h2 className="font-accent text-3xl text-obsidian">Find our atelier.</h2><p className={paragraph+" mt-5"}>{CONTACT.address}</p><a className={anchor+" mt-7"} href="https://www.google.com/maps/search/?api=1&query=Mercure+Homes+Bengaluru" target="_blank" rel="noreferrer">Open Google Maps ↗</a></div><div className="flex min-h-[260px] items-center justify-center border border-ochre/30 bg-ivory text-center text-sm text-walnut/60">Map location to be confirmed by the studio</div></div></div></section>
+    <section className="bg-alabaster py-24"><div className={frame}><p className={goldLabel}>Visit by appointment</p><div className="mt-8 grid gap-8 lg:grid-cols-2"><div><h2 className="font-accent text-3xl text-obsidian">Find our atelier.</h2><p className={paragraph+" mt-5"}>{CONTACT.address}</p><a className={anchor+" mt-7"} href="https://share.google/vGOtdEqAQjiubA23Y" target="_blank" rel="noreferrer">Open Google Maps ↗</a></div><div className="min-h-[260px] overflow-hidden bg-ivory"><iframe title="Mercure Homes Experience Centre location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-full min-h-[260px] w-full" src="https://maps.google.com/maps?q=Axis%20Inspiron%20BTM%204th%20Stage%20Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed" /></div></div></div></section>
     <section className={frame+" py-24 md:py-32"}><p className={goldLabel}>Part of the SDP Group</p><div className="mt-9 grid gap-5 md:grid-cols-3">
       {[["SDP Machines","Based in Ajmer, Rajasthan, South Asia’s leading stone-processing machine manufacturer, exported globally.",machine],["SDP Stones","Importers and processors of exotic natural stone, sourced from thirty-eight countries — Diamond Sponsors of the IIID.",quarry],["Mercure Homes","The group’s interior atelier, where every material and machine the SDP Group has mastered finally becomes a home.",heroPhoto]].map(([name,copy,image])=><a href="/sdp-group" key={name} className="group block bg-alabaster"><img src={image} alt="" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"/><div className="p-6"><h3 className="font-display text-2xl">{name}</h3><p className={paragraph+" mt-4 !text-sm"}>{copy}</p><span className="mt-6 block text-xs text-bronze">Discover the group ↗</span></div></a>)}
     </div></section>
@@ -100,28 +100,28 @@ export function AboutPage() {
 
 export type Item = { name:string; category:string; kind:string; description:string; image:string };
 export const products:Item[] = [
-  ["Marmo Island Kitchen","modular","Kitchen","An island kitchen built around a single slab of stone, engineered for the way a home actually gathers around food.",marble],
-  ["Vetro Handleless Kitchen","modular","Kitchen","Clean, handle-free cabinetry in soft-close precision — designed to disappear into the architecture around it.",walnut],
-  ["Custodia Walk-In Wardrobe","modular","Wardrobe","A walk-in wardrobe planned around what you actually own, not a standard module stretched to fit.",walnut],
-  ["Linea Sliding Wardrobe","modular","Wardrobe","Slim-profile sliding wardrobes for rooms where every centimetre of floor space matters.",walnut],
-  ["Alba Mirae Chandelier","lighting","Alba Mirae","A sculptural chandelier designed as the room’s first sentence — the piece a space is planned around.",brass],
-  ["Alba Mirae Pendant","lighting","Alba Mirae","A single-drop pendant for entryways and dining tables, cast in warm, textured metal.",brass],
-  ["Mirae Wall Sconce","lighting","Mirae","A quiet wall light for corridors and bedside walls, built for daily ambient use.",brass],
-  ["Mirae Table Lamp","lighting","Mirae","A considered bedside and console lamp, finished to complement Mercure’s furniture metals.",COLLECTIONS[0].object],
-  ["Terrain Lounge Chair","terrain","Outdoor","A weather-rated lounge chair in teak and woven rope, built for balconies and poolside decks.",COLLECTIONS[2].object],
-  ["Terrain Daybed","terrain","Outdoor","An outdoor daybed sized for long afternoons, finished to withstand Indian coastal climates.",teak],
-  ["Terrain Dining Set","terrain","Outdoor","A full outdoor dining set for terraces and courtyards, made to the proportions of your space.",teak],
-  ["Sculpt Sofa","sculpt","Indoor","A sofa built to the proportion of your living room, upholstered in fabrics and leathers chosen with you.",linen],
-  ["Sculpt Armchair","sculpt","Indoor","A single accent chair, sculpted for reading corners and quiet rooms.",COLLECTIONS[1].object],
-  ["Sculpt Coffee Table","sculpt","Indoor","A coffee table in stone or wood, sized to sit at the centre of a considered living space.",marble],
-  ["Sculpt Console","sculpt","Indoor","An entryway or media console, finished to complement the metals and stones used elsewhere in the home.",walnut],
-  ["Bespoke Bed","sculpt","Loose Furniture","A custom bed frame and headboard, upholstered or in solid wood, sized to your room.",linen],
-  ["Custom Dining Table","sculpt","Loose Furniture","A dining table in stone or wood, seated to the number your family actually gathers.",marble],
-  ["Occasional Console","sculpt","Loose Furniture","A standalone console for entryways, landings or media walls.",walnut],
-  ["Accent Bench","sculpt","Loose Furniture","A single upholstered bench, made to sit at the foot of a bed or along a hallway.",linen],
-  ["Hand-Knotted Silk Rug","soft-furnishings","Carpet","A fine hand-knotted silk rug, woven to your room’s exact dimensions and palette.",linen],
-  ["Hand-Tufted Wool Rug","soft-furnishings","Carpet","A hand-tufted wool rug in custom pattern and scale, built for daily, family-home use.",linen],
-  ["Custom Dhurrie","soft-furnishings","Carpet","A flat-weave dhurrie for casual and outdoor-adjacent spaces, made to measure.",linen],
+  ["Marmo Island Kitchen","modular","Kitchen","An island kitchen built around a single slab of stone, engineered for the way a home actually gathers around food.",SITE_IMAGES.collections.modular],
+  ["Vetro Handleless Kitchen","modular","Kitchen","Clean, handle-free cabinetry in soft-close precision — designed to disappear into the architecture around it.",SITE_IMAGES.collections.modular],
+  ["Custodia Walk-In Wardrobe","modular","Wardrobe","A walk-in wardrobe planned around what you actually own, not a standard module stretched to fit.",SITE_IMAGES.collections.modular],
+  ["Linea Sliding Wardrobe","modular","Wardrobe","Slim-profile sliding wardrobes for rooms where every centimetre of floor space matters.",SITE_IMAGES.collections.modular],
+  ["Alba Mirae Chandelier","lighting","Alba Mirae","A sculptural chandelier designed as the room’s first sentence — the piece a space is planned around.",SITE_IMAGES.collections.lighting],
+  ["Alba Mirae Pendant","lighting","Alba Mirae","A single-drop pendant for entryways and dining tables, cast in warm, textured metal.",SITE_IMAGES.collections.lighting],
+  ["Mirae Wall Sconce","lighting","Mirae","A quiet wall light for corridors and bedside walls, built for daily ambient use.",SITE_IMAGES.collections.lighting],
+  ["Mirae Table Lamp","lighting","Mirae","A considered bedside and console lamp, finished to complement Mercure’s furniture metals.",SITE_IMAGES.collections.lighting],
+  ["Terrain Lounge Chair","terrain","Outdoor","A weather-rated lounge chair in teak and woven rope, built for balconies and poolside decks.",SITE_IMAGES.collections.furniture],
+  ["Terrain Daybed","terrain","Outdoor","An outdoor daybed sized for long afternoons, finished to withstand Indian coastal climates.",SITE_IMAGES.collections.furniture],
+  ["Terrain Dining Set","terrain","Outdoor","A full outdoor dining set for terraces and courtyards, made to the proportions of your space.",SITE_IMAGES.collections.furniture],
+  ["Sculpt Sofa","sculpt","Indoor","A sofa built to the proportion of your living room, upholstered in fabrics and leathers chosen with you.",SITE_IMAGES.collections.softFurnishings],
+  ["Sculpt Armchair","sculpt","Indoor","A single accent chair, sculpted for reading corners and quiet rooms.",SITE_IMAGES.collections.furniture],
+  ["Sculpt Coffee Table","sculpt","Indoor","A coffee table in stone or wood, sized to sit at the centre of a considered living space.",SITE_IMAGES.collections.furniture],
+  ["Sculpt Console","sculpt","Indoor","An entryway or media console, finished to complement the metals and stones used elsewhere in the home.",SITE_IMAGES.collections.modular],
+  ["Bespoke Bed","sculpt","Loose Furniture","A custom bed frame and headboard, upholstered or in solid wood, sized to your room.",SITE_IMAGES.collections.softFurnishings],
+  ["Custom Dining Table","sculpt","Loose Furniture","A dining table in stone or wood, seated to the number your family actually gathers.",SITE_IMAGES.collections.furniture],
+  ["Occasional Console","sculpt","Loose Furniture","A standalone console for entryways, landings or media walls.",SITE_IMAGES.collections.modular],
+  ["Accent Bench","sculpt","Loose Furniture","A single upholstered bench, made to sit at the foot of a bed or along a hallway.",SITE_IMAGES.collections.softFurnishings],
+  ["Hand-Knotted Silk Rug","soft-furnishings","Carpet","A fine hand-knotted silk rug, woven to your room’s exact dimensions and palette.",SITE_IMAGES.collections.softFurnishings],
+  ["Hand-Tufted Wool Rug","soft-furnishings","Carpet","A hand-tufted wool rug in custom pattern and scale, built for daily, family-home use.",SITE_IMAGES.collections.softFurnishings],
+  ["Custom Dhurrie","soft-furnishings","Carpet","A flat-weave dhurrie for casual and outdoor-adjacent spaces, made to measure.",SITE_IMAGES.collections.softFurnishings],
 ].map(([name,category,kind,description,image])=>({name,category,kind,description,image}));
 const filters=[["all","All"],["modular","Modular"],["lighting","Miraé"],["sculpt","Sculpt"],["terrain","Terrain"],["soft-furnishings","Soft Furnishings"],["turnkey","Turnkey"]];
 export function CollectionsPage(){
