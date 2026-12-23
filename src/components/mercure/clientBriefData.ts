@@ -69,6 +69,7 @@ export const CASE_STUDIES: Record<string,CaseStudy> = {
     metaDescription:"See how Mercure Homes designed the furniture and lighting for The Ivory Court, a 40,000 sq ft luxury office in Sadashivanagar, Bangalore, in just 20 days.",
     eyebrow:"Case study · Furniture · Lighting",h1:"The Ivory Court, Sadashivanagar, Bangalore",displayLine:"Quiet / GRANDEUR",
     outcome:"Loose furniture and decorative lighting for a 40,000 sq ft corporate office, designed in 20 days to the architect’s intent.",
+    image:SITE_IMAGES.ivoryCourt[0],imageAlt:"The Ivory Court luxury corporate office interiors in Sadashivanagar, Bengaluru",gallery:SITE_IMAGES.ivoryCourt,
     facts:"Sadashivanagar, Bengaluru · 40,000 sq ft · Furniture · Lighting · 2026",
     brief:[
       "The Ivory Court is a 40,000 sq ft corporate office in Sadashivanagar, Bengaluru, running from an arrival lobby to a rooftop terrace. The architect’s intent was quiet grandeur: ivory marble floors traced with bronze inlay, book-matched stone walls, warm timber panelling and champagne-bronze screens. Mercure Homes designed and delivered the loose furniture and decorative lighting to that intent.",
