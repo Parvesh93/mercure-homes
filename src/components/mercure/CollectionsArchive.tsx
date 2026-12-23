@@ -92,26 +92,8 @@ export default function CollectionsArchive() {
           eyebrow="Collections"
           title="The collection."
           lead="Considered furniture, modular spaces, lighting and textiles. Designed to become entirely your own."
-          image={SITE_IMAGES.collections.furniture}
+          image={SITE_IMAGES.collections.lighting}
         />
-
-        <section aria-label="Explore collection categories" className="mx-auto grid max-w-[1680px] grid-cols-2 gap-3 px-6 py-8 md:gap-5 md:px-12 lg:grid-cols-4 lg:px-20">
-          {[
-            { name: "Indoor furniture", image: SITE_IMAGES.collections.furniture, category: "sculpt" },
-            { name: "Decorative lighting", image: SITE_IMAGES.collections.lighting, category: "lighting" },
-            { name: "Modular solutions", image: SITE_IMAGES.collections.modular, category: "modular" },
-            { name: "Soft furnishings", image: SITE_IMAGES.collections.softFurnishings, category: "soft-furnishings" },
-          ].map((item) => (
-            <button key={item.category} type="button"
-              onClick={() => { chooseCatalogue("products"); chooseCategory(item.category); }}
-              className="group relative block overflow-hidden text-left">
-              <img src={item.image} loading="lazy" alt={item.name + " collection by Mercure Homes"} className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian/85 to-transparent px-4 pb-4 pt-12">
-                <span className="font-display text-[clamp(16px,1.7vw,25px)] text-ivory">{item.name} →</span>
-              </div>
-            </button>
-          ))}
-        </section>
 
         {/* Products and services are distinct, but share one minimal archive navigation. */}
         <div className="sticky top-16 z-40 border-b border-[#462B16]/15 bg-[#FFF9F1]/95 px-6 backdrop-blur-xl md:px-12 lg:px-20">
@@ -235,7 +217,7 @@ export default function CollectionsArchive() {
                 <div className="mt-7 grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
                   <div>
                     <h2 className="font-display text-[clamp(46px,5.46vw,82px)] leading-[1.06] tracking-[-.06em]">
-                      One continuous <span className="font-accent italic text-[#855B2B]">process.</span>
+                      One continuous <span className="font-display not-italic text-[#1A1A1A]">process.</span>
                     </h2>
                     <p className="mt-8 max-w-xl text-[16px] leading-[1.85] text-[#462B16]/70">
                       From the first conversation to the final styled detail, Mercure Homes brings design, execution and installation together in one considered journey.
@@ -250,7 +232,7 @@ export default function CollectionsArchive() {
                   </div>
                   <div className="grid grid-cols-2 gap-4 sm:gap-6">
                     <img src={SITE_IMAGES.shriyaamvita[0]} alt="Mercure Homes turnkey living space" className="aspect-[3/4] h-full w-full object-cover" />
-                    <img src={SITE_IMAGES.materials.stone} alt="Natural stone material detail" className="mt-12 aspect-[3/4] w-full object-cover" />
+                    <img src={SITE_IMAGES.grandPavilion[0]} alt="Grand Pavilion completed interior" className="mt-12 aspect-[3/4] w-full object-cover" />
                   </div>
                 </div>
                 <div className="mt-24 grid gap-5 border-t border-[#462B16]/20 pt-10 md:grid-cols-3">
