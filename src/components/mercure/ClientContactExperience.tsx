@@ -4,6 +4,7 @@ import Link from "next/link";
 import { InnerLayout } from "./InnerPages";
 import { HeroBrief, Section, InlineEnquiry, Action, FAQ, frame, eyebrow, prose, sectionTitle, useEnquire, DIRECTIONS } from "./ClientBriefShared";
 import { CONTACT } from "./data";
+import { PhotoGallery } from "./PhotoGallery";
 const experienceFaq:[string,string][]=[
  ["Do I need an appointment to visit the Mercure Homes Experience Centre?","No, not from Monday to Saturday. The Mercure Homes Experience Centre in Bengaluru is open Monday to Saturday, 10 am–7 pm, and you can walk in. Booking a time means a designer is free to take you round. On Sundays, visits are by prior appointment only: book through the website, on WhatsApp or by calling +91 84310 01900."],
  ["Where is the Mercure Homes Experience Centre?","The Mercure Homes Experience Centre is on the 1st and 3rd floors of Axis Inspiron, BTM 4th Stage, Bengaluru, Karnataka 560076. It is near IIM Bangalore, with basement parking. Use Get directions on this page to open it in Google Maps, or call +91 84310 01900 if you need help finding it."],
@@ -63,17 +64,9 @@ export function ExperienceCentreBrief(){
   <Section title="Walk through it before you visit" className="bg-ivory">
    <p className={prose+" mb-8"}>A four-minute film of the Experience Centre, from the entrance through its rooms and back.</p>
    <video className="aspect-video max-h-[80vh] w-full bg-obsidian object-contain" src={SITE_IMAGES.walkthrough} controls playsInline preload="metadata" poster={SITE_IMAGES.experienceHero} aria-label="Mercure Homes Experience Centre walkthrough" />
-   <details className="mt-7 border-t border-ochre/40 pt-5"><summary className="cursor-pointer font-display text-lg">Read the film description</summary><p className={prose+" mt-4 max-w-4xl"}>The film opens at the Mercure entrance, then moves through wardrobes and wood panelling, the meeting room and material library, living rooms set against a marble wall, an arched gallery of wall lights, dining tables and a bar, bedrooms, and an outdoor collection set among plants.</p></details>
   </Section>
   <Section title="Inside the Experience Centre" className="bg-alabaster">
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {SITE_IMAGES.experiencePhotos.map((image, i) => (
-        <figure key={image} className={i === 0 ? "sm:col-span-2" : ""}>
-          <img src={image} alt={"Mercure Homes Experience Centre · Photograph " + (i + 1)} loading="lazy"
-            className={"w-full object-cover " + (i === 0 ? "aspect-[16/9]" : "aspect-[4/3]")} />
-        </figure>
-      ))}
-    </div>
+    <PhotoGallery images={SITE_IMAGES.experiencePhotos} alt="Mercure Homes Experience Centre" />
   </Section>
   <Section title="Walk in, or book a time" className="bg-alabaster"><p className={prose+" mb-8 max-w-3xl"}>Walk in any time during opening hours, or book a time so a designer is free to take you round.</p><Action onClick={()=>enquire(preset)}>Book a visit</Action></Section>
   <Section title="Hours and directions" className="bg-ivory"><AddressBlock/></Section>
