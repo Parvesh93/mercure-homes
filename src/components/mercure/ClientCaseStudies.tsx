@@ -24,10 +24,10 @@ export function CaseStudyBrief({slug}:{slug:string}) {
    <p className="mt-5 text-xs uppercase tracking-[.13em] text-ivory/85">{project.facts}</p>
    <p aria-hidden="true" className="mt-5 font-accent text-2xl italic text-ochre md:text-3xl">{project.displayLine}</p>
   </HeroBrief>
-  <Section title="The brief" kicker="01 — Project story" className="bg-ivory">
-   <div className="grid gap-10 lg:grid-cols-[.6fr_.4fr]">
+  <Section title="The brief" kicker="Project story" className="bg-ivory">
+   <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:gap-16">
     <div className={prose+" max-w-[820px] space-y-7"}>{project.brief.map(p=><p key={p}>{p}</p>)}</div>
-    {project.gallery?.length ? <img src={project.gallery[Math.min(1,project.gallery.length-1)]} alt={project.name+" interior"} className="aspect-[4/3] w-full object-cover" loading="lazy"/> : null}
+    {project.gallery?.length ? <img src={project.gallery[Math.min(1,project.gallery.length-1)]} alt={project.name+" interior"} className="aspect-[5/4] w-full object-cover" loading="lazy"/> : null}
    </div>
   </Section>
   <Section title="Challenges and solutions" className="bg-alabaster">
