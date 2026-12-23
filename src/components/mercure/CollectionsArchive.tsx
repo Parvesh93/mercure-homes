@@ -1,4 +1,5 @@
 "use client";
+import { SITE_IMAGES } from "./siteImages";
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -17,9 +18,9 @@ const categoryOptions = [
 ] as const;
 
 const swatches = [
-  { name: "Natural stone", image: "/lovable/assets/detail-marble.jpg" },
-  { name: "Walnut", image: "/lovable/assets/detail-walnut.jpg" },
-  { name: "Textiles", image: "/lovable/assets/detail-linen.jpg" },
+  { name: "Natural stone", image: SITE_IMAGES.materials.stone },
+  { name: "Walnut", image: SITE_IMAGES.materials.wood },
+  { name: "Textiles", image: SITE_IMAGES.materials.textile },
 ];
 
 function parseCategory() {
@@ -91,7 +92,7 @@ export default function CollectionsArchive() {
           eyebrow="Collections"
           title="The collection."
           lead="Considered furniture, modular spaces, lighting and textiles. Designed to become entirely your own."
-          image="/lovable/assets/legacy-experience.jpg"
+          image={SITE_IMAGES.collections.furniture}
         />
 
         {/* Products and services are distinct, but share one minimal archive navigation. */}
@@ -230,8 +231,8 @@ export default function CollectionsArchive() {
                     </button>
                   </div>
                   <div className="grid grid-cols-2 gap-4 sm:gap-6">
-                    <img src="/lovable/assets/project-shriyaamvita.jpg" alt="Mercure Homes turnkey living space" className="aspect-[3/4] h-full w-full object-cover" />
-                    <img src="/lovable/assets/detail-marble.jpg" alt="Natural stone material detail" className="mt-12 aspect-[3/4] w-full object-cover" />
+                    <img src={SITE_IMAGES.shriyaamvita[0]} alt="Mercure Homes turnkey living space" className="aspect-[3/4] h-full w-full object-cover" />
+                    <img src={SITE_IMAGES.materials.stone} alt="Natural stone material detail" className="mt-12 aspect-[3/4] w-full object-cover" />
                   </div>
                 </div>
                 <div className="mt-24 grid gap-5 border-t border-[#462B16]/20 pt-10 md:grid-cols-3">
