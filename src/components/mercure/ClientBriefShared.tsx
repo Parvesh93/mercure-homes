@@ -50,13 +50,27 @@ export function FAQ({items,title}:{items:[string,string][];title:string}) {
 export function InlineEnquiry({defaultType="",title="Tell us about your home",intro="Tell us a little about your home.",id="enquiry"}:{defaultType?:string;title?:string;intro?:string;id?:string}) {
  const [name,setName]=useState(""); const [phone,setPhone]=useState(""); const [email,setEmail]=useState("");
  const [kind,setKind]=useState(defaultType); const [source,setSource]=useState("");const [message,setMessage]=useState(""); const [error,setError]=useState("");
- const submit=(e:FormEvent<HTMLFormElement>)=>{
+ const [sending,setSending]=useState(false); const [sent,setSent]=useState(false); const [website,setWebsite]=useState("");
+ const submit=async(e:FormEvent<HTMLFormElement>)=>{
   e.preventDefault();
-  if(!name.trim()||!/^[0-9]{10}$/.test(phone.replace(/\D/g,"").slice(-10))||!/^\S+@\S+\.\S+$/.test(email)||!kind){setError("Please complete your name, 10-digit phone number, email and project type.");return;}
-  setError("");
-  const subject=encodeURIComponent("Mercure Homes project enquiry — "+kind);
-  const body=encodeURIComponent(["Name: "+name,"Phone: "+phone,"Email: "+email,"Project type: "+kind,"How did you hear about us?: "+(source||"Not specified"),"Message: "+(message||"Not provided")].join("\n"));
-  window.location.href="mailto:"+CONTACT.email+"?subject="+subject+"&body="+body;
+  if(sending)return;
+  if(!name.trim()||phone.replace(/\D/g,"").length<10||!/^\S+@\S+\.\S+$/.test(email)||!kind){
+    setError("Please complete your name, phone number, email and project type.");return;
+  }
+  setError("");setSending(true);
+  try{
+    const response=await fetch("/api/enquiry",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name,phone,email,projectType:kind,source,message,website}),
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||!result.ok)throw new Error(typeof result.error==="string"?result.error:"Unable to submit. Please try again.");
+    setSent(true);
+    setName("");setPhone("");setEmail("");setSource("");setMessage("");
+  }catch(err){
+    setError(err instanceof Error?err.message:"Unable to submit. Please try again.");
+  }finally{setSending(false);}
  };
 
  const field = "mt-3 block w-full min-w-0 rounded-none border-0 border-b border-walnut/25 bg-transparent px-0 pb-3 pt-1 text-[15px] text-obsidian shadow-none outline-none transition-colors placeholder:text-walnut/35 focus:border-ochre focus:ring-0";
@@ -87,7 +101,8 @@ export function InlineEnquiry({defaultType="",title="Tell us about your home",in
        <div><p className="text-[10px] uppercase tracking-[0.2em] text-bronze">Your enquiry</p><h3 className="mt-2 font-display text-2xl tracking-[-0.03em] sm:text-[28px]">Tell us about your space.</h3></div>
        <span className="font-accent text-[36px] italic text-ochre" aria-hidden="true">01</span>
       </div>
-      <form onSubmit={submit} className="grid min-w-0 gap-x-7 gap-y-8 sm:grid-cols-2">
+      {sent ? <div role="status" className="border-l-2 border-ochre bg-ivory/50 px-7 py-8"><h4 className="font-display text-[clamp(25px,3vw,36px)]">Thank you for your enquiry.</h4><p className="mt-4 text-sm leading-relaxed text-walnut/75">Your details have been submitted to Mercure Homes. Our team will get in touch.</p><button type="button" onClick={()=>setSent(false)} className="mt-7 border-b border-ochre pb-2 text-xs uppercase tracking-[.12em]">Send another enquiry ↗</button></div> : <form onSubmit={submit} className="grid min-w-0 gap-x-7 gap-y-8 sm:grid-cols-2">
+       <div className="absolute -left-[10000px]" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)}/></label></div>
        <label className={fieldLabel}>Full name <span className="text-bronze">*</span><input required autoComplete="name" placeholder="Your name" value={name} onChange={e=>setName(e.target.value)} className={field}/></label>
        <label className={fieldLabel}>Phone <span className="text-bronze">*</span><input required type="tel" autoComplete="tel" placeholder="+91" value={phone} onChange={e=>setPhone(e.target.value)} className={field}/></label>
        <label className={fieldLabel+" sm:col-span-2"}>Email address <span className="text-bronze">*</span><input required type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={e=>setEmail(e.target.value)} className={field}/></label>
@@ -96,13 +111,12 @@ export function InlineEnquiry({defaultType="",title="Tell us about your home",in
        <label className={fieldLabel+" sm:col-span-2"}>Your vision <span className="normal-case tracking-normal text-walnut/45">(optional)</span><textarea value={message} onChange={e=>setMessage(e.target.value)} rows={3} placeholder="Tell us a little about the project, rooms or ideas you have in mind…" className={field+" resize-y leading-relaxed"}/></label>
        {error&&<p role="alert" className="text-sm text-red-700 sm:col-span-2">{error}</p>}
        <div className="sm:col-span-2">
-        <button type="submit" className="group flex w-full items-center justify-between gap-8 bg-walnut px-6 py-5 text-left text-[11px] font-semibold uppercase tracking-[0.19em] text-ivory transition-colors hover:bg-obsidian sm:w-auto sm:min-w-[260px]">
-         Continue your enquiry <span className="text-xl font-normal text-ochre transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span>
+        <button type="submit" disabled={sending} className="group flex w-full items-center justify-between gap-8 disabled:cursor-wait disabled:opacity-70 bg-walnut px-6 py-5 text-left text-[11px] font-semibold uppercase tracking-[0.19em] text-ivory transition-colors hover:bg-obsidian sm:w-auto sm:min-w-[260px]">
+         {sending ? "Submitting…" : "Submit Enquiry"} <span className="text-xl font-normal text-ochre transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span>
         </button>
-        <p className="mt-5 max-w-[460px] text-[12px] leading-[1.7] text-walnut/60">Your email app opens with your details prepared. Please send the email to complete your enquiry.</p>
-        <p className="mt-2 max-w-[460px] text-[11px] leading-[1.7] text-walnut/50">By continuing, you agree that Mercure Homes may contact you about your enquiry.</p>
+        <p className="mt-2 max-w-[460px] text-[11px] leading-[1.7] text-walnut/50">By submitting, you agree that Mercure Homes may contact you about your enquiry.</p>
        </div>
-      </form>
+      </form>}
      </div>
     </div>
    </div>
