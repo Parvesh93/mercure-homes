@@ -1,3 +1,4 @@
+import { SITE_IMAGES } from "./siteImages";
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -23,7 +24,7 @@ const projects: ShowcaseProject[] = [
     location: "Tamil Nadu",
     scope: "Turnkey",
     size: "20,000 sq ft",
-    image: "/lovable/assets/project-hello-bali.jpg",
+    image: SITE_IMAGES.helloBali[0],
     description: "A Bali-inspired sanctuary shaped around openness, warm materials, and a considered relationship with nature.",
   },
   {
@@ -33,7 +34,7 @@ const projects: ShowcaseProject[] = [
     location: "Kanakapura",
     scope: "Modular · Furniture · Lighting",
     size: "50,000 sq ft",
-    image: "/lovable/assets/project-shriyaamvita.jpg",
+    image: SITE_IMAGES.shriyaamvita[0],
     description: "A quiet dialogue between timeless sensibility and contemporary living, composed through material, proportion and light.",
   },
   {
@@ -44,7 +45,7 @@ const projects: ShowcaseProject[] = [
     scope: "Turnkey",
     size: "40,000 sq ft",
     // Awaiting final approved Grand Pavilion imagery.
-    image: "/lovable/assets/legacy-experience.jpg",
+    image: SITE_IMAGES.grandPavilion[0],
     description: "Warm contemporary interiors, where every room is considered as its own chapter in a coherent architectural story.",
   },
   {
