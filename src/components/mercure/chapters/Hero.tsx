@@ -18,6 +18,7 @@ export function Hero() {
   const shade = useRef<HTMLDivElement>(null);
   const blue = useRef<HTMLDivElement>(null);
   const [walkthroughOpen, setWalkthroughOpen] = useState(false);
+  const [heroVideoReady, setHeroVideoReady] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const walkthroughVideoRef = useRef<HTMLVideoElement>(null);
 
@@ -91,26 +92,39 @@ export function Hero() {
     <section id="top" ref={wrap} data-chapter data-theme="dark" className="relative min-h-[100svh] bg-obsidian">
       <div className="relative h-[100svh] overflow-hidden">
         <div ref={film} className="absolute inset-0 will-change-transform">
-          {/* Silent, looping background; the separate walkthrough lightbox retains sound and controls.
-              The approved hero image remains as a poster while the video buffers or cannot autoplay. */}
+          {/* Keep the fallback picture visible until the 4-second seek has completed.
+              Autoplay before seeking was briefly exposing the logo at the beginning. */}
+          <img
+            src={hero}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
           <video
-            autoPlay
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
+            aria-hidden="true"
+            tabIndex={-1}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${heroVideoReady ? "opacity-100" : "opacity-0"}`}
             onLoadedMetadata={(event) => {
               const video = event.currentTarget;
-              if (video.duration > 4) video.currentTime = 4;
+              const startAt = Number.isFinite(video.duration) && video.duration > 4 ? 4 : 0;
+              video.currentTime = startAt;
+            }}
+            onSeeked={(event) => {
+              const video = event.currentTarget;
+              // Only reveal a decoded frame from our intended start point.
+              if (video.currentTime >= 3.95 || (Number.isFinite(video.duration) && video.duration <= 4)) {
+                setHeroVideoReady(true);
+                void video.play().catch(() => {});
+              }
             }}
             onEnded={(event) => {
               const video = event.currentTarget;
-              video.currentTime = video.duration > 4 ? 4 : 0;
-              void video.play().catch(() => {});
+              setHeroVideoReady(false);
+              video.currentTime = Number.isFinite(video.duration) && video.duration > 4 ? 4 : 0;
             }}
-            poster={hero}
-            aria-hidden="true"
-            tabIndex={-1}
-            className="absolute inset-0 h-full w-full object-cover"
           >
             <source src={SITE_IMAGES.walkthrough} type="video/mp4" />
           </video>
