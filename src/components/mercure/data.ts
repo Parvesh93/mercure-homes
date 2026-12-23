@@ -1,19 +1,20 @@
+import { SITE_IMAGES } from "./siteImages";
 /**
  * Homepage content. Copy from the Design Flow / Content Draft where available.
  * Items marked PLACEHOLDER are clearly replaceable.
  */
-const shriyaamvita = "/lovable/assets/project-shriyaamvita.jpg";
-const helloBali = "/lovable/assets/project-hello-bali.jpg";
-const dMarble = "/lovable/assets/detail-marble.jpg";
-const dWalnut = "/lovable/assets/detail-walnut.jpg";
-const dBrass = "/lovable/assets/detail-brass.jpg";
-const dLinen = "/lovable/assets/detail-linen.jpg";
-const dTeak = "/lovable/assets/detail-teak.jpg";
-const dStone = "/lovable/assets/detail-stone.jpg";
-const lFoundry = "/lovable/assets/legacy-foundry.jpg";
-const lQuarry = "/lovable/assets/legacy-quarry.jpg";
-const lMachine = "/lovable/assets/legacy-machine.jpg";
-const lExperience = "/lovable/assets/legacy-experience.jpg";
+const shriyaamvita = SITE_IMAGES.shriyaamvita[0];
+const helloBali = SITE_IMAGES.helloBali[0];
+const dMarble = SITE_IMAGES.materials.stone;
+const dWalnut = SITE_IMAGES.materials.wood;
+const dBrass = SITE_IMAGES.materials.metal;
+const dLinen = SITE_IMAGES.materials.textile;
+const dTeak = SITE_IMAGES.materials.wood;
+const dStone = SITE_IMAGES.materials.stone;
+const lFoundry = SITE_IMAGES.legacy.foundry;
+const lQuarry = SITE_IMAGES.legacy.stones;
+const lMachine = SITE_IMAGES.legacy.machines;
+const lExperience = SITE_IMAGES.legacy.centre;
 export const CHAPTERS = [
   { id: "top", num: "01", name: "Entrance" },
   { id: "statement", num: "02", name: "Statement" },
@@ -70,10 +71,7 @@ export const PROJECTS: Project[] = [
       "A Kerala-inspired residence in Kanakapura, furnished with Mercure\'s Modular Solutions, Sculpt furniture and Miraé lighting. Earthy hues, softened pastels and linen blends echo the greenery outside, and traditional references show through proportion and material rather than imitation.",
     image: shriyaamvita,
     details: [
-      { src: dMarble, caption: "Calacatta, book-matched" },
-      { src: dWalnut, caption: "Walnut, hand-dovetailed" },
-      { src: dBrass, caption: "Brushed brass inlay" },
-      { src: dLinen, caption: "Imported linen, piped" },
+      ...SITE_IMAGES.shriyaamvita.slice(1, 5).map((src, i) => ({ src, caption: `Shriyaamvita · Project photograph ${i + 2}` })),
     ],
   },
   {
@@ -87,10 +85,7 @@ export const PROJECTS: Project[] = [
       "A 20,000 sq ft villa project in Tamil Nadu, designed in Tropical Modernism so that coming home feels like arriving in Ubud. Open-plan rooms dissolve into the gardens, finished in textured travertine, honed limestone, warm timber and metal accents made in-house.",
     image: helloBali,
     details: [
-      { src: dTeak, caption: "Teak & woven rope" },
-      { src: dStone, caption: "Honed coastal stone" },
-      { src: dLinen, caption: "Outdoor-grade linen" },
-      { src: dWalnut, caption: "Oiled hardwood joinery" },
+      ...SITE_IMAGES.helloBali.slice(1, 5).map((src, i) => ({ src, caption: `Hello Bali · Project photograph ${i + 2}` })),
     ],
   },
 ];
