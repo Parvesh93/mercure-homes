@@ -2,7 +2,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useSite } from "./motion";
 import { CONTACT } from "./data";
-import { SITE_IMAGES } from "./siteImages";
 
 export const frame = "mx-auto w-full max-w-[1680px] px-6 md:px-12 lg:px-20";
 export const sectionTitle = "font-display text-[clamp(30px,4vw,58px)] leading-[1.1] tracking-[-.045em]";
@@ -93,7 +92,7 @@ export function InlineEnquiry({defaultType="",title="Tell us about your home",in
         <p className="text-[10px] uppercase tracking-[0.2em] text-ochre">Mercure Homes</p>
         <p className="mt-3 max-w-[220px] text-[13px] leading-relaxed text-ivory/70">Considered design. Made personal.</p>
        </div>
-       <img src={SITE_IMAGES.experiencePhotos[0]} alt="Mercure Homes Experience Centre interior" loading="lazy" className="h-[110px] w-[125px] shrink-0 object-cover opacity-85 sm:h-[145px] sm:w-[170px]" />
+
       </div>
      </div>
      <div className="bg-[#FFFCF6] px-7 py-9 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
