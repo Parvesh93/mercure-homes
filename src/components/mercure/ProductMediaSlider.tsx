@@ -9,51 +9,14 @@ export type ProductMedia =
   | { type: "image"; src: string; alt?: string }
   | { type: "video"; src: string; poster?: string; alt?: string };
 
-// Replace or extend individual entries with approved product photography and film.
-// Example: "Marmo Island Kitchen": [
-//   { type: "image", src: "/images/products/marmo/front.jpg" },
-//   { type: "image", src: "/images/products/marmo/detail.jpg" },
-//   { type: "video", src: "/videos/products/marmo.mp4", poster: "/images/products/marmo/front.jpg" },
-// ],
-// Sample footage is served locally from this repository and is for layout
-// demonstration only; replace it with approved product-specific video.
-export const productGalleries: Record<string, ProductMedia[]> = {
-  "Sculpt Sofa": [
-    { type: "image", src: "/lovable/assets/detail-linen.jpg", alt: "Upholstery fabric detail" },
-    { type: "image", src: "/lovable/assets/detail-walnut.jpg", alt: "Walnut finish study" },
-    {
-      type: "video",
-      src: "/videos/about/experience-centre.mp4",
-      poster: "/lovable/assets/project-shriyaamvita.jpg",
-      alt: "Sample interior video — not the actual Sculpt Sofa product",
-    },
-  ],
-};
-
-const materialImages: Record<string, string> = {
-  modular: "/lovable/assets/detail-marble.jpg",
-  lighting: "/lovable/assets/detail-brass.jpg",
-  sculpt: "/lovable/assets/detail-walnut.jpg",
-  terrain: "/lovable/assets/detail-teak.jpg",
-  "soft-furnishings": "/lovable/assets/detail-linen.jpg",
-};
+// No product-specific photography is present in the connected repository yet.
+// Never substitute texture studies or unrelated walkthrough footage for products.
+// Once approved product files exist, add them by exact product name here.
+export const productGalleries: Record<string, ProductMedia[]> = {};
 
 export function mediaForProduct(item: Item): ProductMedia[] {
   const configured = productGalleries[item.name];
-  if (configured?.length) return configured;
-  const material = materialImages[item.category];
-  return [
-    { type: "image", src: item.image, alt: item.name },
-    ...(material && material !== item.image
-      ? [{ type: "image" as const, src: material, alt: `${item.category} material detail` }]
-      : []),
-    {
-      type: "video",
-      src: "/videos/about/experience-centre.mp4",
-      poster: item.image,
-      alt: "Sample interior experience video — not footage of this product",
-    },
-  ];
+  return configured?.length ? configured : [{type:"image",src:item.image,alt:item.category+" collection reference"}];
 }
 
 type Props = {
