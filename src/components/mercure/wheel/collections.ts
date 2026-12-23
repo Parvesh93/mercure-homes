@@ -1,4 +1,5 @@
-const objMirae = "/lovable/assets/obj-mirae.webp";
+import { SITE_IMAGES } from "../siteImages";
+const objMirae = SITE_IMAGES.collections.lighting;
 const objSculpt = "/lovable/assets/obj-sculpt.webp";
 const objTerrain = "/lovable/assets/obj-terrain.webp";
 const objModular = "/lovable/assets/obj-modular.webp";
