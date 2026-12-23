@@ -27,14 +27,14 @@ export const CHAPTERS = [
 
 /** Full inner-page navigation in the approved sitemap order. */
 export const PAGES = [
-  { num: "01", label: "About", href: "/about", material: dMarble },
-  { num: "02", label: "Collections", href: "/collections", material: dWalnut },
-  { num: "03", label: "Projects", href: "/projects", material: dBrass },
-  { num: "04", label: "Process", href: "/process", material: dLinen },
-  { num: "05", label: "Team", href: "/team", material: dTeak },
-  { num: "06", label: "The SDP Group", href: "/sdp-group", material: dStone },
-  { num: "07", label: "Experience Centre", href: "/experience-centre", material: lExperience },
-  { num: "08", label: "Contact", href: "/contact", material: dMarble },
+  { num: "01", label: "About", href: "/about", material: SITE_IMAGES.legacy.foundry },
+  { num: "02", label: "Collections", href: "/collections", material: SITE_IMAGES.collections.furniture },
+  { num: "03", label: "Projects", href: "/projects", material: SITE_IMAGES.shriyaamvita[0] },
+  { num: "04", label: "Process", href: "/process", material: SITE_IMAGES.experiencePhotos[2] },
+  { num: "05", label: "Team", href: "/team", material: SITE_IMAGES.teamHero },
+  { num: "06", label: "The SDP Group", href: "/sdp-group", material: SITE_IMAGES.legacy.machines },
+  { num: "07", label: "Experience Centre", href: "/experience-centre", material: SITE_IMAGES.experiencePhotos[0] },
+  { num: "08", label: "Contact", href: "/contact", material: SITE_IMAGES.contactHero },
 ] as const;
 
 export const CONTACT = {
