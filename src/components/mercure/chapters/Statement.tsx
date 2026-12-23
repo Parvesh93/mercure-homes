@@ -29,11 +29,9 @@ export function Statement() {
         { scaleX: 0 },
         { scaleX: 1, ease: "none", scrollTrigger: { trigger: "[data-line]", start: "top 95%", end: "top 40%", scrub: 0.8 } },
       );
-      gsap.fromTo(
-        "[data-side]",
-        { y: 60, opacity: 0 },
-        { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 60%", end: "top 10%", scrub: 0.8 } },
-      );
+      // Text stays readable throughout the section transition.
+      // Scrubbed opacity previously made it disappear when scrolling quickly.
+
     }, el);
     return () => ctx.revert();
   }, []);
@@ -44,7 +42,7 @@ export function Statement() {
       ref={root}
       data-chapter
       data-theme="light"
-      className="marble relative z-10 lg:-mt-[100vh] bg-ivory shadow-[0_-40px_80px_-20px_oklch(0.215_0_0/0.35)]"
+      className="marble relative z-10 bg-ivory"
     >
       <div className="mx-auto grid grid-cols-12 gap-x-6 px-6 pb-12 pt-20 md:px-12 lg:px-20 lg:pb-14 lg:pt-32">
         <div data-side className="col-span-12 mb-7 flex items-start justify-between lg:col-span-2 lg:mb-0 lg:flex-col">
