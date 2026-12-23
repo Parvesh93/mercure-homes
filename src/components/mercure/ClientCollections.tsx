@@ -1,8 +1,9 @@
 "use client";
+import { SITE_IMAGES } from "./siteImages";
 import Link from "next/link";
 import { InnerLayout } from "./InnerPages";
 import { Action, HeroBrief, Section, FAQ, Closing, frame, prose, eyebrow, sectionTitle, useEnquire } from "./ClientBriefShared";
-const photo="/lovable/assets/legacy-experience.jpg";
+const photo=SITE_IMAGES.experienceHero;
 const modularFaq:[string,string][]=[
  ["What makes a Mercure modular kitchen different from a standard one?","A Mercure modular kitchen is planned and made in-house by Mercure Homes, sized to the room rather than assembled from standard modules, and finished to match the furniture and lighting around it. Countertops can be cut from natural stone sourced through SDP Stones from 38+ countries."],
  ["How long does a modular kitchen or wardrobe take?","The standard lead time for Mercure Homes’ made-to-order units is 6–8 weeks."],
@@ -44,7 +45,7 @@ export function ModularPage() {
  const enquire=useEnquire(); const preset="Kitchen or wardrobes (Modular Solutions)";
  return <InnerLayout showEndBand={false}>
   <HeroBrief eyebrowText="Modular Solutions · Kitchens and wardrobes" title="Luxury modular kitchens and wardrobes in Bangalore, made to measure"
-   lead="Kitchens and wardrobes planned around your space and what you own, built in-house and finished with natural stone from the SDP Group." image={photo} alt="Mercure Homes interior, reference photography pending final kitchen image">
+   lead="Kitchens and wardrobes planned around your space and what you own, built in-house and finished with natural stone from the SDP Group." image={SITE_IMAGES.collections.modular} alt="Mercure Homes modular kitchens and wardrobes">
     <div className="flex flex-wrap gap-3"><Action onClick={()=>enquire(preset)}>Schedule a consultation</Action><Link href="/experience-centre" className="border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[.15em]">Book a visit</Link></div>
   </HeroBrief>
   <Section title="What Mercure Modular Solutions are" className="bg-ivory">
@@ -60,7 +61,7 @@ export function ModularPage() {
   <div className="border-y border-ochre/20 bg-ivory py-9"><div className={frame+" flex flex-wrap items-center justify-between gap-5"}><p className={prose}>Every Mercure project follows the same six core steps, with your sign-off at the end of each.</p><Link href="/process" className="border-b border-ochre pb-2 text-xs uppercase tracking-[.15em]">See the full process →</Link></div></div>
   <Section title="Projects with Mercure Modular Solutions" className="bg-ivory">
    <Link href="/projects/shriyaamvita-kanakapura" className="group block max-w-3xl">
-    <img src="/lovable/assets/project-shriyaamvita.jpg" alt="Shriyaamvita residence, Kanakapura" className="aspect-[16/9] w-full object-cover" loading="lazy"/>
+    <img src={SITE_IMAGES.shriyaamvita[0]} alt="Shriyaamvita residence, Kanakapura" className="aspect-[16/9] w-full object-cover" loading="lazy"/>
     <h3 className="mt-5 font-display text-2xl">Shriyaamvita, Kanakapura · 50,000 sq ft · Modular · Sculpt · Miraé →</h3>
    </Link>
    <div className="mt-8 flex flex-wrap gap-8 text-xs uppercase tracking-[.12em]"><Link href="/projects">See projects →</Link><Link href="/collections/turnkey-interiors">Planning the whole home? See Turnkey interiors →</Link></div>
@@ -73,7 +74,7 @@ export function TurnkeyPage() {
  const enquire=useEnquire(); const preset="Complete home (Turnkey)";
  return <InnerLayout showEndBand={false}>
   <HeroBrief eyebrowText="Turnkey · Complete interiors" title="Turnkey interior design in Bangalore, from first sketch to handover"
-    lead="One Mercure team designs, makes and installs your whole home." image={photo} alt="Mercure Homes finished interior, reference photography pending final turnkey image">
+    lead="One Mercure team designs, makes and installs your whole home." image={SITE_IMAGES.grandPavilion[0]} alt="The Grand Pavilion interior by Mercure Homes">
    <div className="flex flex-wrap gap-3"><Action onClick={()=>enquire(preset)}>Schedule a consultation</Action><a href="#turnkey-projects" className="border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[.15em]">Explore projects</a></div>
   </HeroBrief>
   <Section title="One team. Every detail considered." className="bg-ivory">
@@ -97,7 +98,7 @@ export function TurnkeyPage() {
   </Section>
   <Section id="turnkey-projects" title="Inside our turnkey homes" className="bg-ivory">
    <div className="grid gap-6 md:grid-cols-2">
-    {[["Hello Bali","Tamil Nadu","20,000 sq ft","/projects/hello-bali-tamil-nadu","/lovable/assets/project-hello-bali.jpg"],["The Grand Pavilion","Chandapura","40,000 sq ft","/projects/grand-pavilion-chandapura","/lovable/assets/legacy-experience.jpg"]].map(([name,location,size,href,image])=><Link key={name} href={href} className="group"><img src={image} alt={name+" project visual"} loading="lazy" className="aspect-[4/3] w-full object-cover"/><h3 className="mt-5 font-display text-3xl">{name} ↗</h3><p className="mt-2 text-sm">{location} · {size}</p></Link>)}
+    {[["Hello Bali","Tamil Nadu","20,000 sq ft","/projects/hello-bali-tamil-nadu",SITE_IMAGES.helloBali[0]],["The Grand Pavilion","Chandapura","40,000 sq ft","/projects/grand-pavilion-chandapura",SITE_IMAGES.grandPavilion[0]]].map(([name,location,size,href,image])=><Link key={name} href={href} className="group"><img src={image} alt={name+" project visual"} loading="lazy" className="aspect-[4/3] w-full object-cover"/><h3 className="mt-5 font-display text-3xl">{name} ↗</h3><p className="mt-2 text-sm">{location} · {size}</p></Link>)}
    </div><Link href="/projects" className="mt-10 inline-block border-b border-ochre pb-2 text-xs uppercase tracking-[.15em]">Explore all projects →</Link>
   </Section>
   <Section title="How a turnkey project works, from brief to handover" className="bg-alabaster">
