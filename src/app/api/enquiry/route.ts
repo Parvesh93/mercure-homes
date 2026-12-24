@@ -24,6 +24,7 @@ export async function POST(request: Request) {
     const projectType = clean(data.projectType, 160);
     const source = clean(data.source, 100);
     const message = clean(data.message, 3000);
+    const marketing = data.marketing === true;
 
     if (!name || !/^[+\d()\s-]{10,35}$/.test(phone) || phone.replace(/\D/g, "").length < 10 ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !projectType) {
@@ -45,6 +46,7 @@ export async function POST(request: Request) {
       "Project type: " + projectType,
       "How they heard about us: " + (source || "Not specified"),
       "Message: " + (message || "Not provided"),
+      "Marketing updates requested: " + (marketing ? "Yes" : "No"),
     ].join("\n");
     const result = await fetch("https://api.resend.com/emails", {
       method: "POST",
