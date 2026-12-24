@@ -13,30 +13,46 @@ const experienceFaq:[string,string][]=[
  ["What should I bring to my visit?","Bring a floor plan or your architect’s drawings, photos or a short video of the space, and pictures of rooms or pieces you like. It also helps to know which rooms are in scope and when you’d like to move in. With these, a designer can suggest pieces and finishes for your home during the visit, not just show you the rooms."]
 ];
 export function AddressBlock(){
- return <div className="grid gap-8 md:grid-cols-[1fr_.9fr]">
-   <address className={prose+" not-italic"}>
-    <strong className="block font-display text-2xl text-obsidian">Mercure Homes Experience Centre</strong>
-    1st and 3rd Floor, Axis Inspiron, BTM 4th Stage, Bengaluru, Karnataka 560076
-    <a className="mt-3 block underline" href={CONTACT.phoneHref}>+91 84310 01900</a>
-    <a className="block underline" href={"mailto:"+CONTACT.email}>{CONTACT.email}</a>
-    <p className="mt-5">Monday to Saturday, 10 am–7 pm. Sundays by prior appointment only.</p>
-    <p className="mt-3">Near IIM Bangalore, with basement parking. Reception is on the 1st floor.</p>
-    <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="mt-7 inline-block border-b border-ochre pb-2 text-xs uppercase tracking-[.15em]">Get directions →</a>
+ return (
+  <div className="grid items-stretch gap-10 lg:grid-cols-2 lg:gap-14">
+   <address className="flex h-full flex-col justify-between border-t border-ochre/40 pt-7 not-italic lg:min-h-[440px]">
+    <div>
+     <p className="type-eyebrow text-bronze">Visit our studio</p>
+     <h3 className="mt-5 font-display text-[clamp(25px,2.3vw,34px)] leading-[1.2] tracking-[-.035em] text-obsidian">
+      Mercure Homes Experience Centre
+     </h3>
+     <p className="mt-5 max-w-xl text-[15px] leading-[1.85] text-walnut/80 md:text-base">
+      1st and 3rd Floor, Axis Inspiron, BTM 4th Stage,<br className="hidden sm:block" /> Bengaluru, Karnataka 560076
+     </p>
+     <div className="mt-7 flex flex-col items-start gap-2 text-[15px] text-walnut/85">
+      <a className="transition-colors hover:text-bronze" href={CONTACT.phoneHref}>+91 84310 01900</a>
+      <a className="transition-colors hover:text-bronze" href={"mailto:"+CONTACT.email}>{CONTACT.email}</a>
+     </div>
+     <div className="mt-8 border-t border-walnut/15 pt-6 text-[14px] leading-[1.8] text-walnut/75">
+      <p><span className="font-medium text-obsidian">Opening hours</span> · Monday–Saturday, 10 am–7 pm</p>
+      <p className="mt-1">Sunday visits by prior appointment.</p>
+      <p className="mt-3">Near IIM Bangalore · Basement parking available · Reception on the 1st floor</p>
+     </div>
+    </div>
+    <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex w-fit items-center gap-5 border-b border-ochre pb-2 text-[11px] font-semibold uppercase tracking-[.17em] text-bronze transition-colors hover:text-obsidian">
+     Get directions <span aria-hidden="true">↗</span>
+    </a>
    </address>
-   <div className="overflow-hidden border border-ochre/35 bg-alabaster">
+   <div className="flex min-h-[440px] flex-col overflow-hidden border border-ochre/30 bg-alabaster">
     <iframe
      title="Map showing Mercure Homes Experience Centre at Axis Inspiron, BTM 4th Stage, Bengaluru"
      src="https://maps.google.com/maps?q=Axis%20Inspiron%2C%20BTM%204th%20Stage%2C%20Bengaluru%2C%20Karnataka%20560076%2C%20India&z=16&output=embed"
      loading="lazy"
      referrerPolicy="no-referrer-when-downgrade"
-     className="h-[320px] w-full border-0 md:h-[360px]"
+     className="min-h-[350px] w-full flex-1 border-0"
      allowFullScreen
     />
-    <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 border-t border-ochre/25 px-5 py-4 text-xs font-semibold uppercase tracking-[.13em] text-bronze transition-colors hover:bg-ivory">
+    <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="flex min-h-[60px] items-center justify-between gap-4 border-t border-ochre/25 px-6 py-4 text-[11px] font-semibold uppercase tracking-[.13em] text-bronze transition-colors hover:bg-ivory">
      <span>Open directions in Google Maps</span><span aria-hidden="true">↗</span>
     </a>
    </div>
- </div>;
+  </div>
+ );
 }
 export function ContactBrief(){
  return <InnerLayout showEndBand={false}>
