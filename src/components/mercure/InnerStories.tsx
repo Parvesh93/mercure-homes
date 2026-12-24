@@ -86,9 +86,67 @@ const faq=[
 ];
 export function ProcessPage(){
  const {setEnquiryOpen}=useSite();
+ const journeyRef=useRef<HTMLDivElement>(null);
+ const [activeStep,setActiveStep]=useState(0);
+ const [progress,setProgress]=useState(0);
+
+ useEffect(()=>{
+  registerGsap();
+  const root=journeyRef.current;
+  if(!root)return;
+  const rows=Array.from(root.querySelectorAll<HTMLElement>("[data-process-step]"));
+  if(!rows.length)return;
+  const calculate=()=>{
+   // Fill the timeline as its rows pass the viewport's reading position.
+   const center=window.innerHeight*0.48;
+   let current=0;
+   rows.forEach((row,index)=>{
+    if(row.getBoundingClientRect().top<=center)current=index;
+   });
+   setActiveStep(previous=>previous===current?previous:current);
+  };
+  const trigger=gsap.to({value:0},{value:1,ease:"none",
+   scrollTrigger:{
+    trigger:root,
+    start:"top 48%",
+    end:"bottom 48%",
+    invalidateOnRefresh:true,
+    onUpdate:self=>{
+     setProgress(self.progress);
+     calculate();
+    },
+    onEnter:calculate,
+    onEnterBack:calculate,
+    onLeave:()=>{setActiveStep(rows.length-1);setProgress(1);},
+    onLeaveBack:()=>{setActiveStep(0);setProgress(0);},
+   }
+  });
+  calculate();
+  return()=>{trigger.scrollTrigger?.kill();trigger.kill();};
+ },[]);
+
  return <InnerLayout>
   <PageHero eyebrow="Our process" title="From the first conversation to the final detail." lead="Every Mercure project is shaped through a considered process — personal, collaborative and precise." image={SITE_IMAGES.experiencePhotos[4]}/>
-  <section className={frame+" py-24 md:py-32"}><div className="relative border-l border-ochre/50 pl-6 md:pl-14">{journey.map(([name,subtitle,text,image],i)=><motion.article {...rise} key={name} className="relative grid gap-8 border-b border-walnut/15 py-14 lg:grid-cols-[.55fr_.45fr] lg:gap-16"><span className="absolute -left-[30px] top-16 h-2 w-2 rounded-full bg-ochre md:-left-[60px]"/><div><p className={eyebrow}>{String(i+1).padStart(2,"0")} / 06</p><h2 className={display+" mt-5"}>{name}</h2><h3 className="mt-5 font-display text-2xl not-italic text-bronze">{subtitle}</h3><p className={copy+" mt-6 max-w-xl"}>{text}</p></div><img src={image} alt={name+" process stage visual"} loading="lazy" className="aspect-[4/3] w-full object-cover"/></motion.article>)}</div></section>
+  <section className={frame+" py-24 md:py-32"}>
+   <div ref={journeyRef} className="relative pl-6 md:pl-14">
+    <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 top-0 w-px bg-ochre/30"/>
+    <span aria-hidden="true" className="pointer-events-none absolute left-0 top-0 w-[2px] origin-top bg-bronze" style={{height:(progress*100)+"%"}}/>
+    {journey.map(([name,subtitle,text,image],i)=>(
+     <motion.article {...rise} data-process-step key={name} className="relative grid gap-8 border-b border-walnut/15 py-14 lg:grid-cols-[.55fr_.45fr] lg:gap-16">
+      <span aria-hidden="true" className={"absolute -left-[30px] top-16 z-10 flex h-2.5 w-2.5 items-center justify-center rounded-full transition-colors duration-300 md:-left-[60px] "+(activeStep===i?"bg-bronze":"bg-ochre/65")}>
+       {activeStep===i&&<span className="absolute inset-[-5px] rounded-full border border-bronze/60 motion-safe:animate-ping motion-reduce:animate-none"/>}
+      </span>
+      <div>
+       <p className={eyebrow}>{String(i+1).padStart(2,"0")} / 06</p>
+       <h2 className={display+" mt-5 transition-colors duration-300 "+(activeStep===i?"text-obsidian":"text-walnut/75")}>{name}</h2>
+       <h3 className="mt-5 font-display text-2xl not-italic text-bronze">{subtitle}</h3>
+       <p className={copy+" mt-6 max-w-xl"}>{text}</p>
+      </div>
+      <img src={image} alt={name+" process stage visual"} loading="lazy" className="aspect-[4/3] w-full object-cover"/>
+     </motion.article>
+    ))}
+   </div>
+  </section>
   <section className="bg-alabaster py-24"><div className={frame+" grid gap-12 lg:grid-cols-[.4fr_.6fr]"}><div><p className={eyebrow}>FAQ</p><h2 className={display+" mt-5"}>Questions, <span className="font-display not-italic text-obsidian">answered.</span></h2></div><div>{faq.map(([q,a],i)=><details className="group border-b border-walnut/25 py-7" key={q} open={i===0}><summary className="flex cursor-pointer items-center justify-between gap-7 font-display text-[clamp(17px,2vw,23px)]"><span>{q}</span><span className="text-ochre">+</span></summary><p className={copy+" mt-5 max-w-2xl"}>{a}</p></details>)}<p className="mt-9 font-accent text-2xl">Still have a question?</p><button onClick={()=>setEnquiryOpen(true)} className="mt-5 border-b border-ochre pb-2 text-sm uppercase tracking-[.15em]">Write to us ↗</button></div></div></section>
  </InnerLayout>;
 }
