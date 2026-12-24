@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSite } from "./motion";
 import { CONTACT } from "./data";
 
@@ -17,6 +17,7 @@ export function EnquiryModal() {
   const { enquiryOpen, setEnquiryOpen, enquirySubject, setEnquirySubject } = useSite();
   const [form, setForm] = useState({ name: "", phone: "", email: "", projectType: "", source: "", message: "", marketing: false });
   const [error, setError] = useState("");
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!enquiryOpen) return;
@@ -30,7 +31,9 @@ export function EnquiryModal() {
   useEffect(() => {
     if (!enquiryOpen) return;
     const previous = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
+    dialogRef.current?.focus({ preventScroll: true });
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setEnquiryOpen(false);
     };
@@ -38,6 +41,7 @@ export function EnquiryModal() {
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", escape);
+      previousFocus?.focus({ preventScroll: true });
     };
   }, [enquiryOpen, setEnquiryOpen]);
 
@@ -63,7 +67,7 @@ export function EnquiryModal() {
   const field = "mt-2 w-full rounded-none border border-walnut/20 bg-transparent p-3 text-[15px] normal-case tracking-normal outline-none focus:border-ochre";
   return (
     <div role="presentation" className="fixed inset-0 z-[110] flex items-center justify-center bg-obsidian/85 p-3 backdrop-blur-md sm:p-4" onMouseDown={e=>{ if(e.target===e.currentTarget) close(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="enquiry-title" className="relative max-h-[92svh] w-full max-w-[720px] overflow-y-auto bg-ivory p-6 text-obsidian sm:p-10">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="enquiry-title" tabIndex={-1} data-lenis-prevent className="relative max-h-[92dvh] w-full max-w-[720px] overflow-y-auto overscroll-y-contain touch-pan-y bg-ivory p-6 text-obsidian outline-none [-webkit-overflow-scrolling:touch] sm:p-10">
         <button type="button" onClick={close} aria-label="Close enquiry form" className="absolute right-5 top-3 text-3xl text-walnut/70 hover:text-obsidian">×</button>
         <p className="type-eyebrow">Mercure Homes</p>
         <h2 id="enquiry-title" className="mt-3 font-display text-[clamp(28px,4vw,42px)] leading-tight">Begin your project</h2>
