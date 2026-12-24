@@ -85,7 +85,6 @@ export function ExperienceCentreBrief(){
    lead="Custom furniture, Miraé lighting, wardrobes and materials, set out as finished rooms you can walk through, sit in and touch."
    image={SITE_IMAGES.experienceHero} alt="Mercure Homes Experience Centre in Bengaluru">
    <div className="flex flex-wrap gap-4"><Action onClick={()=>enquire(preset)}>Book a visit</Action><a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[.15em]">Get directions</a></div>
-   <p className="mt-7 text-xs uppercase tracking-[.15em] text-ivory/80">18,000 sq ft · BTM 4th Stage · Open Monday to Saturday, 10 am–7 pm</p>
   </HeroBrief>
   <Section title="Walk through it before you visit" className="bg-ivory">
    <p className={prose+" mb-8"}>A four-minute film of the Experience Centre, from the entrance through its rooms and back.</p>
