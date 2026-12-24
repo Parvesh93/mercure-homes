@@ -99,7 +99,6 @@ export function InlineEnquiry({defaultType="",title="Tell us about your home",in
      <div className="bg-[#FFFCF6] px-7 py-9 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
       <div className="mb-9 flex items-center justify-between gap-4 border-b border-walnut/15 pb-6">
        <div><p className="text-[10px] uppercase tracking-[0.2em] text-bronze">Your enquiry</p><h3 className="mt-2 font-display text-2xl tracking-[-0.03em] sm:text-[28px]">Tell us about your space.</h3></div>
-       <span className="font-accent text-[36px] italic text-ochre" aria-hidden="true">01</span>
       </div>
       {sent ? <div role="status" className="border-l-2 border-ochre bg-ivory/50 px-7 py-8"><h4 className="font-display text-[clamp(25px,3vw,36px)]">Thank you for your enquiry.</h4><p className="mt-4 text-sm leading-relaxed text-walnut/75">Your details have been submitted to Mercure Homes. Our team will get in touch.</p><button type="button" onClick={()=>setSent(false)} className="mt-7 border-b border-ochre pb-2 text-xs uppercase tracking-[.12em]">Send another enquiry ↗</button></div> : <form onSubmit={submit} className="grid min-w-0 gap-x-7 gap-y-8 sm:grid-cols-2">
        <div className="absolute -left-[10000px]" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)}/></label></div>
