@@ -21,7 +21,7 @@ export function BrandFooter() {
                   </button>
                 </li>
               ))}
-              <li><a href="/journal" className="link-underline text-sm text-ivory/70 hover:text-ivory">Journal</a></li>
+              <li><button type="button" onClick={() => scrollTo("/journal")} className="link-underline text-sm text-ivory/70 hover:text-ivory">Journal</button></li>
             </ul>
           </div>
           <div className="md:col-span-3">
