@@ -131,7 +131,7 @@ export default function ArtOfMaking() {
 
       {/* Desktop: a single pinned-looking editorial spread, achieved with CSS sticky.
           Only the active photo and copy update. No GPU-heavy 3D or ScrollTrigger pins. */}
-      <section id="making-journey" ref={runway} className="relative hidden bg-[#F7F2E8] lg:block" style={{ height: "600svh" }}>
+      <section id="making-journey" ref={runway} className="relative hidden bg-[#F7F2E8] lg:block motion-reduce:lg:hidden" style={{ height: "600svh" }}>
         <div data-theme="light" data-chapter className="sticky top-0 flex h-[100svh] min-h-[650px] w-full overflow-hidden">
           <div className="relative flex w-[48%] flex-col justify-between bg-[#F7F2E8] px-[clamp(40px,6vw,112px)] pb-[6vh] pt-[10vh] text-obsidian">
             <div>
@@ -182,7 +182,7 @@ export default function ArtOfMaking() {
 
       {/* Mobile, reduced-motion and smaller viewports: the same six chapters in a
           readable, naturally scrolling editorial sequence with no pinned effects. */}
-      <section data-theme="light" className="bg-[#F7F2E8] text-obsidian lg:hidden">
+      <section data-theme="light" className="bg-[#F7F2E8] text-obsidian lg:hidden motion-reduce:lg:block">
         {chapters.map((chapter, index) => (
           <article key={chapter.number} className="border-b border-walnut/15 pb-14 pt-14">
             <div className={frame}>
