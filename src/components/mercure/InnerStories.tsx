@@ -166,7 +166,7 @@ const milestones=[
  ["2001","SDP Granites","Bengaluru, Karnataka","Expansion into Red Multi-Colour Granite, producing what became recognised as South India's finest finished granite.",SITE_IMAGES.legacy.quarry],
  ["2002","SDP Machines","Ajmer, Rajasthan","World-class stone-processing machinery, engineered to reduce India's reliance on expensive imports.",machine],
  ["2018","SDP Stones","Shoolgiri, Tamil Nadu","Exotic natural stone curated from 38 countries, including an exclusive partnership securing Benetton Beige marble from a premier Turkish quarry.",SITE_IMAGES.legacy.stones],
- ["2023","Mercure Homes","Bengaluru, Karnataka","The culmination of the legacy — where the timeless beauty of natural stone meets the precision of the Group's machines, in bespoke interiors for the home.",SITE_IMAGES.legacy.centre],
+ ["2023","Mercure Homes","Bengaluru, Karnataka","The culmination of the legacy — where the timeless beauty of natural stone meets the precision of the Group's machines, in bespoke interiors for the home.",SITE_IMAGES.experiencePhotos[3]],
 ] as const;
 export function SDPGroupPage(){
   return <InnerLayout>
