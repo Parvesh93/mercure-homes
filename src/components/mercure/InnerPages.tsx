@@ -131,8 +131,15 @@ export function AboutPage() {
   </InnerLayout>;
 }
 
-export type Item = { name:string; category:string; kind:string; description:string; image:string };
-export const products:Item[] = [
+export type Item = { name:string; category:string; kind:string; description:string; image:string; gallery?:string[] };
+type ProductRow = [name:string, category:string, kind:string, description:string, image:string, gallery?:string[]];
+
+function terrainRow(name:string, description:string, references:number[]): ProductRow {
+  const gallery = references.map(SITE_IMAGES.terrainPhoto);
+  return [name, "terrain", "Outdoor", description + " Enquire about made-to-order finishes and dimensions.", gallery[0], gallery];
+}
+
+const productRows:ProductRow[] = [
   ["Marmo Island Kitchen","modular","Kitchen","An island kitchen built around a single slab of stone, engineered for the way a home actually gathers around food.",SITE_IMAGES.collections.modular],
   ["Vetro Handleless Kitchen","modular","Kitchen","Clean, handle-free cabinetry in soft-close precision — designed to disappear into the architecture around it.",SITE_IMAGES.collections.modular],
   ["Custodia Walk-In Wardrobe","modular","Wardrobe","A walk-in wardrobe planned around what you actually own, not a standard module stretched to fit.",SITE_IMAGES.collections.modular],
@@ -149,9 +156,19 @@ export const products:Item[] = [
   ["Miraé Light 95","lighting","Miraé Lighting","Miraé decorative lighting · reference 95. Available for custom enquiries.",SITE_IMAGES.miraeLights[9]],
   ["Miraé Light 96","lighting","Miraé Lighting","Miraé decorative lighting · reference 96. Available for custom enquiries.",SITE_IMAGES.miraeLights[10]],
   ["Miraé Light 98","lighting","Miraé Lighting","Miraé decorative lighting · reference 98. Available for custom enquiries.",SITE_IMAGES.miraeLights[11]],
-  ["Terrain Lounge Chair","terrain","Outdoor","A weather-rated lounge chair in teak and woven rope, built for balconies and poolside decks.",SITE_IMAGES.collections.furniture],
-  ["Terrain Daybed","terrain","Outdoor","An outdoor daybed sized for long afternoons, finished to withstand Indian coastal climates.",SITE_IMAGES.collections.furniture],
-  ["Terrain Dining Set","terrain","Outdoor","A full outdoor dining set for terraces and courtyards, made to the proportions of your space.",SITE_IMAGES.collections.furniture],
+  terrainRow("Terrain Rocking Lounge Chair 1948","A curved lounge chair with a generous seated profile.",[1948,1954]),
+  terrainRow("Terrain Lounge Chair 1960","A lounge chair with broad arms and a cushioned seat.",[1960,1963]),
+  terrainRow("Terrain Sofa 1969","A low-profile sofa with deep seating and a streamlined silhouette.",[1969]),
+  terrainRow("Terrain Rocking Lounger 1981","A low rocking lounger with a gently curved frame.",[1981,1984]),
+  terrainRow("Terrain Lounge Seat 1990","A relaxed low seat with a rounded upholstered profile.",[1990,1993]),
+  terrainRow("Terrain Armchair 2005","An inviting armchair with generous cushioning.",[2005]),
+  terrainRow("Terrain Sofa 2008","A relaxed sofa with loose cushions and a substantial silhouette.",[2008,2011]),
+  terrainRow("Terrain Striped Lounge Chair 2017","A lounge chair with distinctive striped upholstery.",[2017,2020]),
+  terrainRow("Terrain Dining Chair 2023","An open-frame chair with a compact seating profile.",[2023,2026]),
+  terrainRow("Terrain Cushioned Chair 2035","A compact chair with a cushioned seat and enveloping arms.",[2035,2038]),
+  terrainRow("Terrain Woven Chair 2041","A dark-toned chair with an open woven silhouette.",[2041]),
+  terrainRow("Terrain Curved Chair 2044","A sculpted chair with a curved seat and slender legs.",[2044,2047]),
+  terrainRow("Terrain Lounge Sofa 2059","A low lounge sofa with a contemporary framed silhouette.",[2059,2062]),
   ["Sculpt Sofa","sculpt","Indoor","A sofa built to the proportion of your living room, upholstered in fabrics and leathers chosen with you.",SITE_IMAGES.collections.softFurnishings],
   ["Sculpt Armchair","sculpt","Indoor","A single accent chair, sculpted for reading corners and quiet rooms.",SITE_IMAGES.collections.furniture],
   ["Sculpt Coffee Table","sculpt","Indoor","A coffee table in stone or wood, sized to sit at the centre of a considered living space.",SITE_IMAGES.collections.furniture],
@@ -163,7 +180,8 @@ export const products:Item[] = [
   ["Hand-Knotted Silk Rug","soft-furnishings","Carpet","A fine hand-knotted silk rug, woven to your room’s exact dimensions and palette.",SITE_IMAGES.collections.softFurnishings],
   ["Hand-Tufted Wool Rug","soft-furnishings","Carpet","A hand-tufted wool rug in custom pattern and scale, built for daily, family-home use.",SITE_IMAGES.collections.softFurnishings],
   ["Custom Dhurrie","soft-furnishings","Carpet","A flat-weave dhurrie for casual and outdoor-adjacent spaces, made to measure.",SITE_IMAGES.collections.softFurnishings],
-].map(([name,category,kind,description,image])=>({name,category,kind,description,image}));
+];
+export const products:Item[] = productRows.map(([name,category,kind,description,image,gallery])=>({name,category,kind,description,image,gallery}));
 const filters=[["all","All"],["modular","Modular"],["lighting","Miraé"],["sculpt","Sculpt"],["terrain","Terrain"],["soft-furnishings","Soft Furnishings"],["turnkey","Turnkey"]];
 export function CollectionsPage(){
   const {setEnquiryOpen,setEnquirySubject}=useSite();

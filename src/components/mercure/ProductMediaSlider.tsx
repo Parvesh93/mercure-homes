@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import type { TouchEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Item } from "./InnerPages";
@@ -9,14 +10,15 @@ export type ProductMedia =
   | { type: "image"; src: string; alt?: string }
   | { type: "video"; src: string; poster?: string; alt?: string };
 
-// No product-specific photography is present in the connected repository yet.
-// Never substitute texture studies or unrelated walkthrough footage for products.
-// Once approved product files exist, add them by exact product name here.
+// Optional product-specific media overrides. Ordinary photo galleries are
+// supplied by the catalogue item; never substitute unrelated images.
 export const productGalleries: Record<string, ProductMedia[]> = {};
 
 export function mediaForProduct(item: Item): ProductMedia[] {
   const configured = productGalleries[item.name];
-  return configured?.length ? configured : [{type:"image",src:item.image,alt:item.category+" collection reference"}];
+  if (configured?.length) return configured;
+  if (item.gallery?.length) return item.gallery.map((src, index) => ({type:"image",src,alt:`${item.name}, view ${index + 1}`}));
+  return [{type:"image",src:item.image,alt:item.name}];
 }
 
 type Props = {
@@ -59,7 +61,18 @@ export default function ProductMediaSlider({ item, className = "", onOpen, eager
     if (Math.abs(difference) > 45) move(difference > 0 ? 1 : -1);
   };
 
-  const active = slides[index];
+  const active = slides[index] ?? slides[0];
+  const renderPhoto = (src: string, alt: string, zoom = false) => {
+    const photoClass = "h-full w-full object-contain" + (zoom ? " transition-transform duration-700 group-hover/slider:scale-[1.025]" : "");
+    if (item.category === "terrain") {
+      // The supplied camera originals are 5–8 MB each. Serve appropriately sized
+      // images on demand, while retaining the original assets and image framing.
+      return <Image fill src={src} alt={alt} loading={eager ? "eager" : "lazy"}
+        sizes={onOpen ? "(max-width: 1023px) 50vw, (max-width: 1680px) 25vw, 400px" : "(max-width: 710px) 100vw, 650px"}
+        className={photoClass} />;
+    }
+    return <img loading={eager ? "eager" : "lazy"} src={src} alt={alt} className={photoClass} />;
+  };
   return (
     <div
       className={`group/slider relative aspect-[4/5] w-full overflow-hidden bg-[#EFE8D9] ${className}`}
@@ -116,22 +129,12 @@ export default function ProductMediaSlider({ item, className = "", onOpen, eager
               type="button"
               onClick={onOpen}
               aria-label={`View details for ${item.name}`}
-              className="block h-full w-full cursor-zoom-in"
+              className="relative block h-full w-full cursor-zoom-in"
             >
-              <img
-                loading={eager ? "eager" : "lazy"}
-                src={active.src}
-                alt={active.alt || item.name}
-                className="h-full w-full object-contain transition-transform duration-700 group-hover/slider:scale-[1.025]"
-              />
+              {renderPhoto(active.src, active.alt || item.name, true)}
             </button>
           ) : (
-            <img
-              loading={eager ? "eager" : "lazy"}
-              src={active.src}
-              alt={active.alt || item.name}
-              className="h-full w-full object-contain"
-            />
+            renderPhoto(active.src, active.alt || item.name)
           )}
         </motion.div>
       </AnimatePresence>
