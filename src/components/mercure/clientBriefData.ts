@@ -15,7 +15,7 @@ export const CASE_STUDIES: Record<string,CaseStudy> = {
     eyebrow:"Case study · Turnkey",h1:"Hello Bali, Tamil Nadu",displayLine:"Balinese / SANCTUARY",
     outcome:"Turnkey interiors for a 20,000 sq ft villa project, designed so that coming home feels like arriving in Ubud.",
     facts:"90 mins from Electronic City · 20,000 sq ft · Turnkey · 2024",
-    image:SITE_IMAGES.helloBali[0],imageAlt:"Hello Bali villa, Tamil Nadu, interiors by Mercure Homes",gallery:SITE_IMAGES.helloBali,
+    image:encodeURI("/images/projects/Hello Bali/Renders- Design Phase/reelScene 15.png"),imageAlt:"Hello Bali villa poolside architectural render, Tamil Nadu",gallery:SITE_IMAGES.helloBali,
     brief:[
       "For people who live at the pace of the city, silence has become the ultimate luxury. The brief for Hello Bali was a home that answers it: you shouldn’t need a flight to find paradise. You should come home to it. Mercure Homes delivered turnkey interiors for both villa types, from the floors to the final styling.",
       "Tropical Modernism with a Balinese soul, made for slow living. Indoors and outdoors run together in open-plan rooms, so the garden is part of every day, not just a view. The palette follows the tropics. Textured travertine and honed limestone stay cool underfoot. Warm timber softens them, and custom metal accents, made in-house, give the rooms their strength."
