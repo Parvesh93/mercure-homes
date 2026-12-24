@@ -23,9 +23,19 @@ export function AddressBlock(){
     <p className="mt-3">Near IIM Bangalore, with basement parking. Reception is on the 1st floor.</p>
     <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="mt-7 inline-block border-b border-ochre pb-2 text-xs uppercase tracking-[.15em]">Get directions →</a>
    </address>
-   <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" aria-label="Open Mercure Homes Experience Centre directions" className="flex min-h-64 items-center justify-center border border-ochre/35 bg-alabaster p-8 text-center">
-    <span className="font-display text-2xl text-bronze"><span className="block text-5xl">⌖</span> BTM 4th Stage, Bengaluru<br/><span className="mt-4 block text-sm underline">Open directions</span></span>
-   </a>
+   <div className="overflow-hidden border border-ochre/35 bg-alabaster">
+    <iframe
+     title="Map showing Mercure Homes Experience Centre at Axis Inspiron, BTM 4th Stage, Bengaluru"
+     src="https://maps.google.com/maps?q=Axis%20Inspiron%2C%20BTM%204th%20Stage%2C%20Bengaluru%2C%20Karnataka%20560076%2C%20India&z=16&output=embed"
+     loading="lazy"
+     referrerPolicy="no-referrer-when-downgrade"
+     className="h-[320px] w-full border-0 md:h-[360px]"
+     allowFullScreen
+    />
+    <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 border-t border-ochre/25 px-5 py-4 text-xs font-semibold uppercase tracking-[.13em] text-bronze transition-colors hover:bg-ivory">
+     <span>Open directions in Google Maps</span><span aria-hidden="true">↗</span>
+    </a>
+   </div>
  </div>;
 }
 export function ContactBrief(){
