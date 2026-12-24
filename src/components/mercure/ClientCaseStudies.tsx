@@ -71,10 +71,20 @@ export function CaseStudyBrief({slug}:{slug:string}) {
   <Section title="Gallery" className="bg-alabaster">
    {project.gallery?.length ? <PhotoGallery images={project.gallery} alt={project.name+" interiors"} /> : <p className={prose}>Approved project photographs pending.</p>}
   </Section>
-  {project.quote&&<Section title="Client story" className="bg-ivory">
-   <blockquote className="mx-auto max-w-[760px] font-display text-[clamp(22px,2.6vw,38px)] not-italic leading-[1.45]">“{project.quote}”</blockquote>
-   <p className="mx-auto mt-7 max-w-[760px] text-sm text-walnut/65">— {project.attribution}</p>
-  </Section>}
+  {project.quote&&(
+   <section data-theme="light" className="bg-ivory py-16 md:py-24" aria-labelledby="project-client-story">
+    <div className={frame}>
+     <div className="border-t border-walnut/20 pt-8 md:pt-12">
+      <p className={eyebrow}>In their words</p>
+      <h2 id="project-client-story" className={sectionTitle+" mt-5 mb-10 md:mb-12"}>Client story</h2>
+      <blockquote className="w-full font-display text-[clamp(21px,2.15vw,32px)] leading-[1.55] tracking-[-0.025em] text-obsidian">
+       “{project.quote}”
+      </blockquote>
+      <p className="mt-8 border-l-2 border-ochre pl-5 text-sm tracking-[0.025em] text-walnut/70 md:mt-10">— {project.attribution}</p>
+     </div>
+    </div>
+   </section>
+  )}
   <InlineEnquiry defaultType={project.formType} title={project.closeTitle} intro={project.closeLine} />
   <div className={frame+" flex flex-wrap gap-8 py-8 text-xs uppercase tracking-[.14em]"}>
    {project.secondary&&<Link href={project.secondary.href} className="border-b border-ochre pb-2">{project.secondary.label} →</Link>}
