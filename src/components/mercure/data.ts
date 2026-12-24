@@ -83,7 +83,7 @@ export const PROJECTS: Project[] = [
     sqft: "20,000",
     copy:
       "A 20,000 sq ft villa project in Tamil Nadu, designed in Tropical Modernism so that coming home feels like arriving in Ubud. Open-plan rooms dissolve into the gardens, finished in textured travertine, honed limestone, warm timber and metal accents made in-house.",
-    image: helloBali,
+    image: encodeURI("/images/projects/Hello Bali/Renders- Design Phase/reelScene 15.png"),
     details: [
       ...SITE_IMAGES.helloBali.slice(1, 5).map((src, i) => ({ src, caption: `Hello Bali · Project photograph ${i + 2}` })),
     ],
