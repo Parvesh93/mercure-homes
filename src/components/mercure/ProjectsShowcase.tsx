@@ -58,26 +58,7 @@ const projects: ShowcaseProject[] = [
     image: "/lovable/assets/legacy-experience.jpg",
     description: "A 40,000 sq ft corporate office furnished and lit to the architect’s intent, delivered in 20 days.",
   },
-  {
-    slug: "model-flat-marketing-offices",
-    name: "Model Flat & Marketing Offices",
-    category: "Turnkey",
-    location: "Bengaluru",
-    scope: "Turnkey · Furniture · Styling",
-    size: "Varies by unit",
-    image: "/lovable/assets/legacy-experience.jpg",
-    description: "Considered show spaces designed to communicate a way of living through architecture, furniture, and detail.",
-  },
-  {
-    slug: "mercure-studio",
-    name: "The Mercure Studio",
-    category: "Experience Centre",
-    location: "Bengaluru",
-    scope: "Experience Centre",
-    size: "18,000 sq ft",
-    image: "/lovable/assets/legacy-experience.jpg",
-    description: "The Bengaluru atelier and Experience Centre — a material expression of the Mercure point of view.",
-  },
+
 ];
 
 function number(index: number) {
