@@ -63,7 +63,7 @@ export default function ProductMediaSlider({ item, className = "", onOpen, eager
 
   const active = slides[index] ?? slides[0];
   const renderPhoto = (src: string, alt: string, zoom = false) => {
-    const photoClass = "h-full w-full object-contain" + (zoom ? " transition-transform duration-700 group-hover/slider:scale-[1.025]" : "");
+    const photoClass = "h-full w-full object-center " + (item.category === "terrain" ? "object-cover" : "object-contain") + (zoom ? " transition-transform duration-700 group-hover/slider:scale-[1.025]" : "");
     if (item.category === "terrain") {
       // The supplied camera originals are 5–8 MB each. Serve appropriately sized
       // images on demand, while retaining the original assets and image framing.
