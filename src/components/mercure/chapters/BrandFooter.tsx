@@ -21,6 +21,7 @@ export function BrandFooter() {
                   </button>
                 </li>
               ))}
+              <li><a href="/journal" className="link-underline text-sm text-ivory/70 hover:text-ivory">Journal</a></li>
             </ul>
           </div>
           <div className="md:col-span-3">
