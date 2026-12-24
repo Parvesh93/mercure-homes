@@ -10,7 +10,7 @@ import { EASE, useSite } from "../motion";
  * it. A gold blueprint layer is revealed around the cursor.
  */
 export function Hero() {
-  const { introDone, scrollTo } = useSite();
+  const { introDone, scrollTo, setEnquiryOpen, setEnquirySubject } = useSite();
   const wrap = useRef<HTMLElement>(null);
   const film = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
@@ -149,6 +149,14 @@ export function Hero() {
               <br className="hidden lg:block" /> made in-house and backed by the SDP Group&apos;s fifty-plus years in stone and precision manufacturing.
             </p>
             <div className="flex flex-wrap gap-2.5 sm:gap-4">
+              <button
+                type="button"
+                onClick={() => { setEnquirySubject(""); setEnquiryOpen(true); }}
+                aria-haspopup="dialog"
+                className="inline-flex items-center justify-center gap-3 bg-ochre px-4 py-3 type-small uppercase tracking-[0.16em] text-obsidian transition-colors duration-300 hover:bg-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ochre sm:px-7 sm:py-4 md:hidden"
+              >
+                Begin your project <span aria-hidden="true">↗</span>
+              </button>
               <button
                 onClick={() => setWalkthroughOpen(true)}
                 aria-haspopup="dialog"
