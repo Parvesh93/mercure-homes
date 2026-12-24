@@ -88,7 +88,7 @@ export function Hero() {
 
   return (
     <section id="top" ref={wrap} data-chapter data-theme="dark" className="relative bg-obsidian md:min-h-[100svh]">
-      <div className="relative flex min-h-[clamp(420px,68svh,560px)] flex-col justify-end overflow-hidden md:block md:h-[100svh] md:min-h-0">
+      <div className="relative flex min-h-[clamp(450px,73svh,610px)] flex-col justify-end overflow-hidden md:block md:h-[100svh] md:min-h-0">
         <div ref={film} className="absolute inset-0 will-change-transform">
           {/* Physically trimmed web-ready clip begins at 00:04 of the original.
               No seek, poster image, or hold before playback. */}
