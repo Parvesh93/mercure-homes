@@ -39,13 +39,17 @@ export function BrandFooter() {
             </ul>
           </div>
         </div>
-        <div className="mx-auto flex flex-wrap items-center justify-between gap-4 px-6 pb-8 text-xs text-ivory/40 md:px-12 lg:px-20">
+        <div className="mx-auto grid items-center gap-x-8 gap-y-4 px-6 pb-8 text-xs text-ivory/40 md:px-12 lg:grid-cols-[1fr_auto_1fr] lg:px-20">
           <p>© {2026} Mercure Homes · <a href="/privacy-policy" className="underline decoration-ochre/50 underline-offset-4">Privacy policy</a></p>
-          <button onClick={() => scrollTo("#top", { duration: 2 })} className="link-underline uppercase tracking-[0.16em] hover:text-ivory">
+          <button onClick={() => scrollTo("#top", { duration: 2 })} className="link-underline w-fit uppercase tracking-[0.16em] hover:text-ivory lg:justify-self-center">
             Back to {CHAPTERS[0].name} ↑
           </button>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-ivory/50 lg:justify-self-end lg:text-right">
+            <span>An SDP Group company</span>
+            <a href="https://sdpmachines.com/" target="_blank" rel="noreferrer" className="hover:text-ivory">SDP Machines ↗</a>
+            <a href="https://sdpstones.com/" target="_blank" rel="noreferrer" className="hover:text-ivory">SDP Stones ↗</a>
+          </div>
         </div>
-        <div className="mx-auto flex flex-wrap gap-4 px-6 pb-5 text-[11px] text-ivory/50 md:px-12 lg:px-20"><span>An SDP Group company</span><a href="https://sdpmachines.com/" target="_blank" rel="noreferrer">SDP Machines ↗</a><a href="https://sdpstones.com/" target="_blank" rel="noreferrer">SDP Stones ↗</a></div>
         <div aria-label="Mercure Homes" className="mercure-logo-marquee overflow-hidden border-t border-ochre/15 py-5 md:py-6">
           <div className="mercure-logo-marquee-track">
             {[0, 1].map((copy) => (
