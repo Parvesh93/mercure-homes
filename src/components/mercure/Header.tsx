@@ -135,7 +135,6 @@ function MenuOverlay({ open, onGo }: { open: boolean; onGo: (href: string) => vo
         >
           <div className="mx-auto grid min-h-full grid-cols-1 gap-8 px-6 pb-12 pt-24 md:px-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="type-eyebrow mb-8">Menu</p>
               <ul className="space-y-1">
                 {PAGES.map((p, i) => (
                   <motion.li
