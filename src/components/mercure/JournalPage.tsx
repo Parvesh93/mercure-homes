@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SITE_IMAGES } from "./siteImages";
 import { JOURNAL_ARTICLES } from "./chapters/Journal";
 import { HeroBrief, frame, eyebrow, useEnquire } from "./ClientBriefShared";
-import { InnerLayout } from "./InnerPages";
+import { EndBand, InnerLayout } from "./InnerPages";
 
 const editorialImages = [
   { image: SITE_IMAGES.ivoryCourt[0], alt: "Contemporary interior with bespoke materials and finishes", category: "Design & investment" },
@@ -67,19 +67,15 @@ export default function JournalPage() {
           </div>
         </div>
       </section>
-      <section data-chapter data-theme="dark" className="relative overflow-hidden bg-walnut py-20 text-ivory md:py-28">
-        <div className={frame + " grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end"}>
-          <div>
-            <p className="text-[11px] uppercase tracking-[.24em] text-ochre">Beyond the page</p>
-            <h2 className="mt-5 max-w-3xl font-display text-[clamp(32px,4vw,59px)] leading-[1.12] tracking-[-.04em]">Experience the materials in person.</h2>
-            <p className="mt-6 max-w-2xl text-[15px] leading-[1.8] text-ivory/75">Visit the Mercure Homes Experience Centre in Bengaluru to explore the furniture, finishes and craftsmanship behind our work.</p>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/experience-centre" className="inline-flex items-center justify-center gap-3 bg-ochre px-7 py-4 text-[11px] font-semibold uppercase tracking-[.13em] text-obsidian transition-colors hover:bg-ivory">Explore the Experience Centre <span aria-hidden="true">↗</span></Link>
-            <button type="button" onClick={() => enquire("Experience Centre visit")} className="border border-ivory/40 px-7 py-4 text-[11px] font-semibold uppercase tracking-[.13em] text-ivory transition-colors hover:border-ochre">Book a visit ↗</button>
-          </div>
-        </div>
-      </section>
+      <EndBand
+        kicker="Beyond the page"
+        title="Experience the materials in person."
+        lead="Visit the Mercure Homes Experience Centre in Bengaluru to explore the furniture, finishes and craftsmanship behind our work."
+        actions={[
+          {label:"Explore the Experience Centre",href:"/experience-centre"},
+          {label:"Book a visit",onClick:()=>enquire("Experience Centre visit")},
+        ]}
+      />
     </InnerLayout>
   );
 }

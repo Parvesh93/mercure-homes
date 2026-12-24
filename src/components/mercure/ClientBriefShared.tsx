@@ -2,6 +2,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useSite } from "./motion";
 import { CONTACT } from "./data";
+import { EndBand } from "./InnerPages";
 
 export const frame = "mx-auto w-full max-w-[1680px] px-6 md:px-12 lg:px-20";
 export const sectionTitle = "font-display text-[clamp(30px,4vw,58px)] leading-[1.1] tracking-[-.045em]";
@@ -125,10 +126,9 @@ export function InlineEnquiry({defaultType="",title="Tell us about your home",in
 }
 export function Closing({title,lead,subject,visit=false}:{title:string;lead:string;subject:string;visit?:boolean}) {
  const enquire=useEnquire();
- return <section className="bg-walnut py-20 text-ivory"><div className={frame}>
-  <h2 className={sectionTitle}>{title}</h2><p className="mt-5 max-w-2xl text-ivory/75">{lead}</p>
-  <div className="mt-9 flex flex-wrap gap-4"><Action onClick={()=>enquire(subject)}>{visit?"Book a visit":"Schedule a consultation"}</Action>
-  <a href="/experience-centre" className="border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[.15em]">Book a visit</a>
-  <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[.15em]">WhatsApp us</a></div>
- </div></section>;
+ return <EndBand title={title} lead={lead} actions={[
+   {label:visit?"Book a visit":"Schedule a consultation",onClick:()=>enquire(subject)},
+   {label:"Visit the Experience Centre",href:"/experience-centre"},
+   {label:"WhatsApp us",href:CONTACT.whatsapp,external:true},
+ ]}/>;
 }

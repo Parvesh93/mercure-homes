@@ -1,4 +1,5 @@
 import { SITE_IMAGES } from "./siteImages";
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
@@ -35,13 +36,45 @@ export function PageHero({ eyebrow, title, lead, image, dark = false }: { eyebro
     </div>
   </section>;
 }
-export function EndBand() {
-  const { setEnquiryOpen } = useSite();
-  return <section data-theme="dark" className="bg-walnut px-6 py-24 text-center text-ivory md:py-32">
-    <p className={goldLabel}>Mercure Homes · Bengaluru</p>
-    <h2 className="mx-auto mt-5 max-w-5xl font-accent text-[clamp(36px,4.68vw,72px)] italic leading-[1.13]">Ready to begin?</h2>
-    <button className="mt-9 border border-ochre px-8 py-4 text-xs uppercase tracking-[.2em] text-ivory transition-colors hover:bg-ochre hover:text-obsidian" onClick={() => setEnquiryOpen(true)}>Begin your project ↗</button>
-  </section>;
+export type EndBandAction =
+  | { label: string; onClick: () => void }
+  | { label: string; href: string; external?: boolean };
+
+export function EndBand({
+  title = "Ready to begin?",
+  lead,
+  kicker = "Mercure Homes · Bengaluru",
+  actions,
+}: {
+  title?: string;
+  lead?: string;
+  kicker?: string;
+  actions?: EndBandAction[];
+}) {
+  const { setEnquiryOpen, setEnquirySubject } = useSite();
+  const buttons: EndBandAction[] = actions ?? [{
+    label: "Begin your project",
+    onClick: () => { setEnquirySubject(""); setEnquiryOpen(true); },
+  }];
+  return (
+    <section data-chapter data-theme="dark" className="bg-walnut px-6 py-16 text-center text-ivory md:px-12 md:py-20">
+      <p className={goldLabel}>{kicker}</p>
+      <h2 className="mx-auto mt-4 max-w-5xl font-display text-[clamp(30px,3.5vw,54px)] font-normal not-italic leading-[1.12] tracking-[-.045em]">{title}</h2>
+      {lead && <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-[1.8] text-ivory/75 md:text-base">{lead}</p>}
+      <div className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-3 sm:gap-4">
+        {buttons.map((action, index) => {
+          const className = "group inline-flex min-h-[48px] max-w-full items-center justify-center gap-3 border px-6 py-4 text-[11px] font-semibold uppercase tracking-[.15em] text-ivory transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ochre sm:px-8 " +
+            (index === 0 ? "border-ochre hover:bg-ochre hover:text-obsidian" : "border-ivory/40 hover:border-ochre hover:text-ochre");
+          const content = <>{action.label}<span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5">↗</span></>;
+          return "href" in action ? (
+            action.external ? <a key={action.label} href={action.href} className={className} target="_blank" rel="noopener noreferrer">{content}</a> : <Link key={action.label} href={action.href} className={className}>{content}</Link>
+          ) : (
+            <button key={action.label} type="button" className={className} onClick={action.onClick}>{content}</button>
+          );
+        })}
+      </div>
+    </section>
+  );
 }
 export function InnerLayout({ children, showEndBand = true }: { children: ReactNode; showEndBand?: boolean }) {
   const { setIntroDone } = useSite();

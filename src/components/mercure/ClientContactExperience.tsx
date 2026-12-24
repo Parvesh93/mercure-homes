@@ -1,8 +1,8 @@
 "use client";
 import { SITE_IMAGES } from "./siteImages";
 import Link from "next/link";
-import { InnerLayout } from "./InnerPages";
-import { HeroBrief, Section, InlineEnquiry, Action, FAQ, frame, eyebrow, prose, sectionTitle, useEnquire, DIRECTIONS } from "./ClientBriefShared";
+import { EndBand, InnerLayout } from "./InnerPages";
+import { HeroBrief, Section, InlineEnquiry, Action, FAQ, frame, eyebrow, prose, useEnquire, DIRECTIONS } from "./ClientBriefShared";
 import { CONTACT } from "./data";
 import { PhotoGallery } from "./PhotoGallery";
 const experienceFaq:[string,string][]=[
@@ -96,6 +96,9 @@ export function ExperienceCentreBrief(){
   <Section title="Walk in, or book a time" className="bg-alabaster !pt-8 md:!pt-10"><p className={prose+" mb-8 max-w-3xl"}>Walk in any time during opening hours, or book a time so a designer is free to take you round.</p><Action onClick={()=>enquire(preset)}>Book a visit</Action></Section>
   <Section title="Hours and directions" className="bg-ivory"><AddressBlock/></Section>
   <FAQ title="Experience Centre: common questions" items={experienceFaq}/>
-  <section className="bg-walnut py-20 text-ivory"><div className={frame}><h2 className={sectionTitle}>Experience Mercure in person.</h2><div className="mt-8 flex flex-wrap gap-4"><Action onClick={()=>enquire(preset)}>Book a visit</Action><Link href="/contact" className="border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[.15em]">Begin your project</Link></div></div></section>
+  <EndBand title="Experience Mercure in person." actions={[
+     {label:"Book a visit",onClick:()=>enquire(preset)},
+     {label:"Begin your project",href:"/contact"},
+   ]}/>
  </InnerLayout>;
 }

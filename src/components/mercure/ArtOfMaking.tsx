@@ -5,7 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { SITE_IMAGES } from "./siteImages";
 import { registerGsap, useSite } from "./motion";
-import { InnerLayout } from "./InnerPages";
+import { EndBand, InnerLayout } from "./InnerPages";
 
 const chapters = [
   {
@@ -200,18 +200,15 @@ export default function ArtOfMaking() {
         ))}
       </section>
 
-      <section data-chapter data-theme="dark" className="relative overflow-hidden bg-walnut py-24 text-ivory md:py-36">
-        <div className={frame + " relative z-10"}>
-          <p className="text-[11px] uppercase tracking-[.25em] text-ochre">The final detail is yours</p>
-          <h2 className="mt-7 max-w-[1050px] font-display text-[clamp(44px,6.6vw,100px)] leading-[1.03] tracking-[-.055em]">Let's make something <span className="font-accent italic text-[#D3B56F]">personal.</span></h2>
-          <p className="mt-8 max-w-xl text-[16px] leading-[1.85] text-ivory/75">Every home begins with a conversation. Tell us what you have in mind.</p>
-          <div className="mt-10 flex flex-wrap gap-5">
-            <button type="button" onClick={() => setEnquiryOpen(true)} className="bg-ochre px-8 py-4 text-[11px] font-semibold uppercase tracking-[.18em] text-obsidian transition-colors hover:bg-ivory">Begin your project ↗</button>
-            <Link href="/process" className="border border-ivory/40 px-8 py-4 text-[11px] uppercase tracking-[.18em] text-ivory transition-colors hover:border-ochre">Compare original process ↗</Link>
-          </div>
-        </div>
-        <span aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-16 select-none font-display text-[clamp(250px,35vw,600px)] leading-none text-ivory/[.035]">M</span>
-      </section>
+      <EndBand
+        kicker="The final detail is yours"
+        title="Let's make something personal."
+        lead="Every home begins with a conversation. Tell us what you have in mind."
+        actions={[
+          {label:"Begin your project",onClick:()=>setEnquiryOpen(true)},
+          {label:"Compare original process",href:"/process"},
+        ]}
+      />
     </InnerLayout>
   );
 }
