@@ -29,7 +29,7 @@ export function Begin() {
         <div className="absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian/50 to-obsidian" />
         <div className="relative mx-auto w-full max-w-[1100px] px-6 py-14 text-center md:px-12 md:py-20">
           <p className="type-eyebrow">Begin your project</p>
-          <h2 className="mx-auto mt-4 max-w-5xl font-display text-[clamp(36px,5.4vw,84px)] leading-[1.08] tracking-[-.055em] text-ivory">
+          <h2 className="mx-auto mt-4 max-w-5xl font-display text-[clamp(30px,3.5vw,54px)] leading-[1.08] tracking-[-.055em] text-ivory">
             Let's make something personal.
           </h2>
           <p className="type-body mx-auto mt-6 max-w-2xl text-ivory/80">
