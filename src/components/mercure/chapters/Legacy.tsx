@@ -106,7 +106,7 @@ export function Legacy() {
         <div className="mt-9 grid grid-cols-2 gap-4 border-t border-ochre/35 py-7 sm:grid-cols-4">
           {STATS.map((item) => (
             <div key={item.label} className="border-l-2 border-ochre/45 pl-4 sm:pl-6">
-              <p className="font-display text-[clamp(23px,2vw,32px)] leading-none">
+              <p className="font-display font-semibold text-[clamp(23px,2vw,32px)] leading-none">
                 <span ref={(node) => { numberRefs.current[STATS.indexOf(item)] = node; }}>0</span><span className="text-ochre">{item.suffix}</span>
                 {item.unit && <span className="ml-1 text-[.42em] text-obsidian/60">{item.unit}</span>}
               </p>
