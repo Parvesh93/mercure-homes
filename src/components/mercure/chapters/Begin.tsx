@@ -4,7 +4,6 @@ import gsap from "gsap";
 const closing = SITE_IMAGES.experiencePhotos[1];
 import { CONTACT } from "../data";
 import { BrandFooter } from "./BrandFooter";
-import { RevealLines } from "../Reveal";
 import { registerGsap, useSite } from "../motion";
 
 /** 08 — Begin Your Project + footer. */
@@ -25,19 +24,18 @@ export function Begin() {
 
   return (
     <section id="begin" ref={root} data-chapter data-theme="dark" className="relative z-[70] bg-obsidian text-ivory">
-      <div className="relative flex min-h-[72svh] items-center overflow-hidden">
+      <div className="relative flex min-h-[480px] items-center overflow-hidden md:min-h-[560px]">
         <img data-bg src={closing} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40 will-change-transform" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian/50 to-obsidian" />
-        <div className="relative mx-auto w-full px-6 py-20 text-center md:px-12 md:py-24">
+        <div className="relative mx-auto w-full max-w-[1100px] px-6 py-14 text-center md:px-12 md:py-20">
           <p className="type-eyebrow">Begin your project</p>
-          <h2 className="mx-auto mt-8 max-w-5xl">
-            <RevealLines lines={["Begin your project"]} lineClassName="type-display text-ivory" />
-
+          <h2 className="mx-auto mt-4 max-w-5xl font-display text-[clamp(36px,5.4vw,84px)] leading-[1.08] tracking-[-.055em] text-ivory">
+            Let's make something personal.
           </h2>
-          <p className="type-body mx-auto mt-8 max-w-lg text-ivory/70">
+          <p className="type-body mx-auto mt-6 max-w-2xl text-ivory/80">
             Tell us about your home, or visit our 18,000 sq ft Experience Centre in Bengaluru to see the collections in person. We respond within 24 hours.
           </p>
-          <div className="mt-12 flex flex-wrap justify-center gap-4">
+          <div className="mt-9 flex flex-wrap justify-center gap-4">
             <button
               onClick={() => setEnquiryOpen(true)}
               data-cursor="Begin"
