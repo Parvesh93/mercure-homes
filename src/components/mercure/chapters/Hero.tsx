@@ -148,19 +148,19 @@ export function Hero() {
               An interior atelier specialising in personalised furniture and decorative lighting,
               <br className="hidden lg:block" /> made in-house and backed by the SDP Group&apos;s fifty-plus years in stone and precision manufacturing.
             </p>
-            <div className="flex flex-wrap gap-2.5 sm:gap-4">
+            <div className="grid w-fit max-w-full grid-cols-1 gap-2.5 sm:gap-4 md:flex md:w-auto md:flex-wrap">
               <button
                 type="button"
                 onClick={() => { setEnquirySubject(""); setEnquiryOpen(true); }}
                 aria-haspopup="dialog"
-                className="inline-flex items-center justify-center gap-3 bg-ochre px-4 py-3 type-small uppercase tracking-[0.16em] text-obsidian transition-colors duration-300 hover:bg-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ochre sm:px-7 sm:py-4 md:hidden"
+                className="inline-flex items-center justify-center gap-3 border border-ochre bg-ochre px-4 py-3 type-small uppercase tracking-[0.16em] text-obsidian transition-colors duration-300 hover:bg-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ochre sm:px-7 sm:py-4 md:hidden"
               >
                 Begin your project <span aria-hidden="true">↗</span>
               </button>
               <button
                 onClick={() => setWalkthroughOpen(true)}
                 aria-haspopup="dialog"
-                className="inline-flex items-center gap-3 border border-ivory/40 px-4 py-3 type-small sm:px-7 sm:py-4 uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:border-ochre hover:text-ochre"
+                className="inline-flex items-center justify-center gap-3 border border-ivory/40 px-4 py-3 type-small sm:px-7 sm:py-4 uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:border-ochre hover:text-ochre"
               >
                 Watch the walkthrough
               </button>
