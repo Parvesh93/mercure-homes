@@ -113,7 +113,7 @@ export function TurnkeyPage() {
 }
 export function ProfessionalPartnerships(){
  const enquire=useEnquire();
- return <section data-chapter data-theme="dark" className="relative z-[55] bg-walnut py-10 text-ivory lg:py-12"><div className={frame+" grid gap-7 lg:grid-cols-[1fr_auto] lg:items-center"}>
+ return <section data-chapter data-theme="dark" className="relative z-[55] bg-walnut py-10 text-ivory lg:-mt-[18svh] lg:py-12"><div className={frame+" grid gap-7 lg:grid-cols-[1fr_auto] lg:items-center"}>
   <div><p className={eyebrow}>Professional Partnerships</p><h2 className="mt-4 font-display text-[clamp(28px,3.6vw,48px)]">Your vision. Our craftsmanship.</h2>
    <p className="mt-4 max-w-3xl text-sm leading-7 text-ivory/75">Mercure Homes partners with architects and interior designers as a manufacturing and execution partner, bringing the SDP Group’s experience, materials and in-house production to your projects.</p>
    <p className="mt-4 text-sm text-ivory/80"><strong>Yours:</strong> Concept, design direction and client relationship. <strong className="ml-3">Ours:</strong> Manufacturing, materials and execution to your specifications.</p>
