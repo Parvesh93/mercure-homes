@@ -164,13 +164,12 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
               <p className="type-eyebrow">
                 {String(index + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")} · {p.location}
               </p>
-              <p className="mt-4 font-display text-[clamp(1.25rem,2vw,2rem)] font-normal leading-tight text-ochre">
-                {p.accent}
+              <p className="mt-5 font-display text-[clamp(1.15rem,1.8vw,1.7rem)] font-normal leading-snug tracking-[-0.02em] text-ochre">
+                {p.accent} {p.caps.charAt(0) + p.caps.slice(1).toLowerCase()}
               </p>
-              <h3 className="mt-2 font-display text-[clamp(2.25rem,4.15vw,4.4rem)] uppercase leading-[1.02] tracking-[0.01em] text-white drop-shadow-[0_2px_15px_rgba(0,0,0,.65)]">
-                {p.caps}
+              <h3 className="mt-3 max-w-[800px] font-display text-[clamp(2.8rem,5vw,5.5rem)] leading-[1.05] tracking-[-0.05em] text-white drop-shadow-[0_2px_15px_rgba(0,0,0,.65)]">
+                {p.name}
               </h3>
-              <p className="mt-4 font-display text-[clamp(17px,1.5vw,23px)] tracking-[0.08em] text-white">{p.name}</p>
               <a href={"/projects/" + p.slug} className="relative z-30 mt-5 inline-flex w-fit items-center gap-3 border-b border-ochre/70 pb-2 text-xs uppercase tracking-[.16em] text-ivory hover:text-ochre">View project <span>↗</span></a>
             </div>
 
