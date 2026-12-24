@@ -65,10 +65,10 @@ export function ExperienceCentreBrief(){
    <p className={prose+" mb-8"}>A four-minute film of the Experience Centre, from the entrance through its rooms and back.</p>
    <video className="aspect-video max-h-[80vh] w-full bg-obsidian object-contain" src={SITE_IMAGES.walkthrough} controls playsInline preload="metadata" poster={SITE_IMAGES.experienceHero} aria-label="Mercure Homes Experience Centre walkthrough" />
   </Section>
-  <Section title="Inside the Experience Centre" className="bg-alabaster">
+  <Section title="Inside the Experience Centre" className="bg-alabaster !pb-0">
     <PhotoGallery images={SITE_IMAGES.experiencePhotos} alt="Mercure Homes Experience Centre" />
   </Section>
-  <Section title="Walk in, or book a time" className="bg-alabaster"><p className={prose+" mb-8 max-w-3xl"}>Walk in any time during opening hours, or book a time so a designer is free to take you round.</p><Action onClick={()=>enquire(preset)}>Book a visit</Action></Section>
+  <Section title="Walk in, or book a time" className="bg-alabaster !pt-8 md:!pt-10"><p className={prose+" mb-8 max-w-3xl"}>Walk in any time during opening hours, or book a time so a designer is free to take you round.</p><Action onClick={()=>enquire(preset)}>Book a visit</Action></Section>
   <Section title="Hours and directions" className="bg-ivory"><AddressBlock/></Section>
   <FAQ title="Experience Centre: common questions" items={experienceFaq}/>
   <section className="bg-walnut py-20 text-ivory"><div className={frame}><h2 className={sectionTitle}>Experience Mercure in person.</h2><div className="mt-8 flex flex-wrap gap-4"><Action onClick={()=>enquire(preset)}>Book a visit</Action><Link href="/contact" className="border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[.15em]">Begin your project</Link></div></div></section>
