@@ -1,4 +1,4 @@
-import { CHAPTERS, CONTACT, PAGES } from "../data";
+import { CONTACT, PAGES } from "../data";
 import { useSite } from "../motion";
 
 /** Shared branded footer for the homepage and every interior page. */
@@ -39,11 +39,8 @@ export function BrandFooter() {
             </ul>
           </div>
         </div>
-        <div className="mx-auto grid items-center gap-x-8 gap-y-4 px-6 pb-8 text-xs text-ivory/40 md:px-12 lg:grid-cols-[1fr_auto_1fr] lg:px-20">
+        <div className="mx-auto grid items-center gap-x-8 gap-y-4 px-6 pb-8 text-xs text-ivory/40 md:px-12 lg:grid-cols-[1fr_auto] lg:px-20">
           <p>© {2026} Mercure Homes · <a href="/privacy-policy" className="underline decoration-ochre/50 underline-offset-4">Privacy policy</a></p>
-          <button onClick={() => scrollTo("#top", { duration: 2 })} className="link-underline w-fit uppercase tracking-[0.16em] hover:text-ivory lg:justify-self-center">
-            Back to {CHAPTERS[0].name} ↑
-          </button>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-ivory/50 lg:justify-self-end lg:text-right">
             <span>An SDP Group company</span>
             <a href="https://sdpmachines.com/" target="_blank" rel="noreferrer" className="hover:text-ivory">SDP Machines ↗</a>
