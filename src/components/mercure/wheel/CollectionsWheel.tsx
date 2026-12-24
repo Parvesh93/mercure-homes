@@ -267,7 +267,7 @@ export function CollectionsWheel() {
         {/* Mobile / tablet: wheel + object in a correctly sized flow layout */}
         <div className="relative z-10 order-2 mt-4 lg:hidden">
           <div className="relative isolate mx-auto aspect-square w-full max-w-[360px] overflow-hidden sm:max-w-[430px]" style={{ perspective: "900px" }}>
-            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[49%] -translate-y-1/2 select-none text-center font-display text-[clamp(35px,10vw,68px)] font-light leading-none tracking-[-.075em] text-transparent" style={{ WebkitTextStroke: "1px rgba(70,43,22,.14)" }}>{current.word}</span>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[6%] select-none text-center font-display text-[clamp(35px,10vw,68px)] font-light leading-none tracking-[-.075em] text-transparent" style={{ WebkitTextStroke: "1px rgba(70,43,22,.23)" }}>{current.word}</span>
             <div className="absolute inset-[7%] transition-transform duration-700" style={{ transform: modeTransform }}>
               <div className="absolute inset-0 transition-transform duration-700" style={{ transform: `rotate(${rotation}deg)` }}>
                 <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
