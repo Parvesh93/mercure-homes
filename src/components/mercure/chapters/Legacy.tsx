@@ -73,11 +73,10 @@ export function Legacy() {
             <div className="relative grid grid-cols-4 pt-3">
               <div aria-hidden="true" className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[18px] h-[3px] rounded-full bg-bronze/20"><div ref={lineRef} className="h-full w-0 rounded-full bg-ochre shadow-[0_0_9px_rgba(202,165,68,0.45)]" /></div>
               {milestones.map((item, index) => (
-                <button type="button" key={item.year} onClick={() => { if (window.matchMedia("(max-width: 767px)").matches) setActive(index); }} aria-current={index === active ? "step" : undefined} aria-label={`View ${item.year} milestone`} className="group relative flex min-h-[70px] flex-col items-center px-1 text-center md:px-3"
+                <button type="button" key={item.year} onClick={() => { if (window.matchMedia("(max-width: 767px)").matches) setActive(index); }} aria-current={index === active ? "step" : undefined} aria-label={`View ${item.year} milestone`} className="group relative flex flex-col items-center px-1 pb-1 text-center md:px-3"
                 >
                   <span aria-hidden="true" className={"relative z-10 block h-[13px] w-[13px] rounded-full border-2 border-ochre transition-[background-color,transform] duration-300 " + (index <= active ? "scale-125 bg-ochre shadow-[0_0_0_3px_rgba(202,165,68,0.14)]" : "bg-ivory")} />
                   <span className={"mt-4 font-accent text-[clamp(18px,2.4vw,38px)] leading-none transition-colors " + (index === active ? "text-bronze" : "text-obsidian/55")}>{item.year}</span>
-                  <span className={"mt-2 font-display text-[12px] leading-snug transition-colors md:text-[13px] " + (index === active ? "text-obsidian" : "text-obsidian/60")}>{item.title}</span>
                 </button>
               ))}
             </div>
