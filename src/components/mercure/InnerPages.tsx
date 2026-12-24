@@ -29,10 +29,10 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   return <motion.div {...fade} className={className}>{children}</motion.div>;
 }
 export function PageHero({ eyebrow, title, lead, image, dark = false }: { eyebrow: string; title: string; lead: string; image?: string; dark?: boolean }) {
-  return <section data-chapter data-header-theme={dark || image ? "dark" : "light"} data-theme={dark || image ? "dark" : "light"} className={"relative flex min-h-[70svh] items-end overflow-hidden pb-14 pt-28 md:min-h-[88svh] md:pt-40 md:pb-24 " + (dark || image ? "bg-obsidian text-ivory" : "bg-ivory text-obsidian")}>
+  return <section data-chapter data-header-theme={dark || image ? "dark" : "light"} data-theme={dark || image ? "dark" : "light"} className={"relative flex min-h-[clamp(350px,54svh,470px)] items-end overflow-hidden pb-9 pt-24 md:min-h-[88svh] md:pt-40 md:pb-24 " + (dark || image ? "bg-obsidian text-ivory" : "bg-ivory text-obsidian")}>
     {image && <><img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-obsidian/55 to-obsidian/20" /></>}
     <div className={frame + " relative z-10"}>
-      <Reveal><p className={goldLabel}>{eyebrow}</p><h1 className={editorial + " mt-5 max-w-[1150px] md:mt-8"}>{title}</h1><p className={"mt-5 max-w-[750px] text-[15px] leading-[1.8] md:mt-8 md:text-[16px] " + (dark || image ? "text-ivory/80" : "text-walnut/70")}>{lead}</p></Reveal>
+      <Reveal><p className={goldLabel}>{eyebrow}</p><h1 className="mt-4 max-w-[1150px] font-display text-[clamp(30px,7.8vw,38px)] leading-[1.1] tracking-[-.055em] md:mt-8 md:text-[clamp(35px,4.84vw,81px)] md:leading-[1.08]">{title}</h1><p className={"mt-4 max-w-[750px] text-[14px] leading-[1.65] md:mt-8 md:text-[16px] md:leading-[1.8] " + (dark || image ? "text-ivory/80" : "text-walnut/70")}>{lead}</p></Reveal>
     </div>
   </section>;
 }
@@ -57,7 +57,7 @@ export function EndBand({
     onClick: () => { setEnquirySubject(""); setEnquiryOpen(true); },
   }];
   return (
-    <section data-chapter data-theme="dark" className="bg-walnut px-6 py-16 text-center text-ivory md:px-12 md:py-20">
+    <section data-chapter data-theme="dark" className="bg-walnut px-6 py-12 text-center text-ivory md:px-12 md:py-20">
       <p className={goldLabel}>{kicker}</p>
       <h2 className="mx-auto mt-4 max-w-5xl font-display text-[clamp(30px,3.5vw,54px)] font-normal not-italic leading-[1.12] tracking-[-.045em]">{title}</h2>
       {lead && <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-[1.8] text-ivory/75 md:text-base">{lead}</p>}
@@ -111,7 +111,7 @@ export function AboutPage() {
   },[]);
   return <InnerLayout>
     <PageHero eyebrow="About · Mercure Homes" title="A home is never simply furnished; it is composed." lead="Italian contemporary design meets Indian craftsmanship." image={heroPhoto}/>
-    <section ref={storyRef} className="overflow-hidden bg-alabaster py-24 lg:py-0">
+    <section ref={storyRef} className="overflow-hidden bg-alabaster py-14 md:py-24 lg:py-0">
       <div ref={trackRef} className="flex w-full flex-col gap-14 px-6 md:px-12 lg:h-screen lg:w-max lg:flex-row lg:items-center lg:gap-28 lg:px-[8vw]">
         <div className="w-full lg:w-[55vw]"><p className={goldLabel}>The atelier</p><h2 className={editorial+" mt-8"}>Every decision <em className="font-accent text-bronze">deliberate.</em></h2><p className={paragraph+" mt-8 max-w-xl"}>Mercure Homes is a luxury interior atelier based in Bengaluru, India, where Italian contemporary design meets Indian craftsmanship. We believe a home is never simply furnished; it is composed. Every decision is deliberate, nothing is ornamental for its own sake, and every piece that leaves our atelier carries the story of the family it was made for.</p></div>
         <img className="h-[360px] w-full object-cover lg:h-[72vh] lg:w-[35vw]" src={SITE_IMAGES.experiencePhotos[4]} alt="Mercure Homes Experience Centre interior"/>
@@ -119,15 +119,15 @@ export function AboutPage() {
         <div className="flex w-full flex-col gap-6 lg:w-[43vw]"><img className="h-56 w-full object-cover" src={foundry} alt="SDP foundry"/><img className="h-56 w-full object-cover" src={SITE_IMAGES.legacy.machines} alt="SDP precision machinery"/></div>
       </div>
     </section>
-    <section className={frame+" py-24 md:py-32"}><div className="grid gap-12 lg:grid-cols-12">
+    <section className={frame+" py-14 md:py-32"}><div className="grid gap-12 lg:grid-cols-12">
       <div className="lg:col-span-5"><Reveal><p className={goldLabel}>The Experience Centre</p><h2 className={editorial+" mt-6"}>18,000 <span className="font-accent italic text-bronze">sq ft.</span></h2><p className={paragraph+" mt-7"}>Our 18,000 sq ft Experience Centre in Bengaluru is where the Mercure world is meant to be walked through, not just described. Kitchens, wardrobes, furniture, lighting and carpets are staged as lived-in spaces rather than showroom displays — every material within arm’s reach, every finish visible in daylight.</p><button className={anchor+" mt-8"} onClick={()=>setEnquiryOpen(true)}>Schedule a visit ↗</button></Reveal></div>
       <div className="lg:col-span-7"><div className="relative aspect-video overflow-hidden bg-alabaster"><img src={SITE_IMAGES.experiencePhotos[3]} className="h-full w-full object-cover" alt="Experience Centre interior"/></div></div>
     </div></section>
-    <section className="bg-alabaster py-24"><div className={frame}><p className={goldLabel}>Visit by appointment</p><div className="mt-8 grid gap-8 lg:grid-cols-2"><div><h2 className="font-accent text-3xl text-obsidian">Find our atelier.</h2><p className={paragraph+" mt-5"}>{CONTACT.address}</p><a className={anchor+" mt-7"} href="https://share.google/vGOtdEqAQjiubA23Y" target="_blank" rel="noreferrer">Open Google Maps ↗</a></div><div className="min-h-[260px] overflow-hidden bg-ivory"><iframe title="Mercure Homes Experience Centre location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-full min-h-[260px] w-full" src="https://maps.google.com/maps?q=Axis%20Inspiron%20BTM%204th%20Stage%20Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed" /></div></div></div></section>
-    <section className={frame+" py-24 md:py-32"}><p className={goldLabel}>Part of the SDP Group</p><div className="mt-9 grid gap-5 md:grid-cols-3">
+    <section className="bg-alabaster py-14 md:py-24"><div className={frame}><p className={goldLabel}>Visit by appointment</p><div className="mt-8 grid gap-8 lg:grid-cols-2"><div><h2 className="font-accent text-3xl text-obsidian">Find our atelier.</h2><p className={paragraph+" mt-5"}>{CONTACT.address}</p><a className={anchor+" mt-7"} href="https://share.google/vGOtdEqAQjiubA23Y" target="_blank" rel="noreferrer">Open Google Maps ↗</a></div><div className="min-h-[260px] overflow-hidden bg-ivory"><iframe title="Mercure Homes Experience Centre location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-full min-h-[260px] w-full" src="https://maps.google.com/maps?q=Axis%20Inspiron%20BTM%204th%20Stage%20Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed" /></div></div></div></section>
+    <section className={frame+" py-14 md:py-32"}><p className={goldLabel}>Part of the SDP Group</p><div className="mt-9 grid gap-5 md:grid-cols-3">
       {[["SDP Machines","Based in Ajmer, Rajasthan, South Asia’s leading stone-processing machine manufacturer, exported globally.",machine],["SDP Stones","Importers and processors of exotic natural stone, sourced from thirty-eight countries — Diamond Sponsors of the IIID.",quarry],["Mercure Homes","The group’s interior atelier, where every material and machine the SDP Group has mastered finally becomes a home.",SITE_IMAGES.experiencePhotos[5]]].map(([name,copy,image])=><a href="/sdp-group" key={name} className="group block bg-alabaster"><img src={image} alt="" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"/><div className="p-6"><h3 className="font-display text-2xl">{name}</h3><p className={paragraph+" mt-4 !text-sm"}>{copy}</p><span className="mt-6 block text-xs text-bronze">Discover the group ↗</span></div></a>)}
     </div></section>
-    <section className="bg-alabaster py-24"><div className={frame}><p className={goldLabel}>Our values</p><div className="mt-8 grid gap-3 md:grid-cols-5">{values.map(([name,meaning])=><div className="group min-h-40 border-t border-ochre/40 py-5"><h3 className="font-display text-lg">{name}</h3><p className="mt-5 text-sm leading-7 text-walnut/65 opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100">{meaning}</p></div>)}</div></div></section>
+    <section className="bg-alabaster py-14 md:py-24"><div className={frame}><p className={goldLabel}>Our values</p><div className="mt-8 grid gap-3 md:grid-cols-5">{values.map(([name,meaning])=><div className="group min-h-40 border-t border-ochre/40 py-5"><h3 className="font-display text-lg">{name}</h3><p className="mt-5 text-sm leading-7 text-walnut/65 opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100">{meaning}</p></div>)}</div></div></section>
   </InnerLayout>;
 }
 

@@ -160,20 +160,20 @@ export function CollectionsWheel() {
       ref={sectionRef}
       data-chapter
       data-theme="light"
-      className="mh-wheel-section relative z-20 isolate min-h-[100svh] overflow-hidden bg-ivory text-obsidian"
+      className="mh-wheel-section relative z-20 isolate overflow-hidden bg-ivory lg:min-h-[100svh] text-obsidian"
       style={{ background: current.theme === "dark" ? "#f0e8dc" : "#fff9f1" }}
     >
       {/* Architectural backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.16]" style={{
         backgroundImage: "repeating-linear-gradient(125deg, transparent 0px, transparent 190px, rgba(133,91,43,.09) 191px, transparent 192px)"
       }} />
-      <span aria-hidden="true" className="mh-wheel-ghost pointer-events-none absolute left-1/2 top-[43%] w-full -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[clamp(54px,12vw,100px)] lg:text-[clamp(160px,13vw,240px)] font-light leading-none tracking-[-.085em] text-transparent" style={{ WebkitTextStroke: "1px rgba(70,43,22,.17)" }}>
+      <span aria-hidden="true" className="mh-wheel-ghost pointer-events-none absolute hidden lg:block left-1/2 top-[43%] w-full -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[clamp(54px,12vw,100px)] lg:text-[clamp(160px,13vw,240px)] font-light leading-none tracking-[-.085em] text-transparent" style={{ WebkitTextStroke: "1px rgba(70,43,22,.17)" }}>
         {current.word}
       </span>
 
-      <div className="relative mx-auto min-h-[100svh] max-w-[1920px] px-6 pb-16 pt-[90px] md:px-12 lg:px-[3.2vw] lg:pb-9 lg:pt-[105px]">
+      <div className="relative mx-auto flex max-w-[1920px] flex-col px-6 py-12 md:px-12 lg:block lg:min-h-[100svh] lg:px-[3.2vw] lg:pb-9 lg:pt-[105px]">
         {/* Top-left: same copy hierarchy as Lovable reference */}
-        <div className="relative z-20 max-w-[520px]">
+        <div className="relative z-20 order-1 max-w-[520px]">
           <p className="type-eyebrow">Collections</p>
           <h2 className="mt-4 font-display text-[clamp(26px,2.5vw,38px)] font-normal leading-[1.12] tracking-[-.045em] text-obsidian">
             Five collections,<br />
@@ -183,7 +183,7 @@ export function CollectionsWheel() {
         </div>
 
         {/* Collection position; orbit orientation is fixed by design. */}
-        <div className="mh-wheel-settings absolute right-6 top-[92px] z-30 text-right md:right-12 lg:right-[7.5vw]">
+        <div className="mh-wheel-settings absolute right-6 top-[92px] z-30 hidden text-right lg:block md:right-12 lg:right-[7.5vw]">
           <div className="font-display text-[35px] leading-none tracking-[-.05em]">
             {String(active + 1).padStart(2, "0")}
             <span className="ml-3 text-[13px] tracking-normal text-walnut/60">/ 05</span>
@@ -253,20 +253,21 @@ export function CollectionsWheel() {
         </div>
 
         {/* Active details anchored bottom left */}
-        <div className="mh-wheel-details relative z-20 mt-8 max-w-[430px] lg:absolute lg:bottom-[7.5vh] lg:left-[3.2vw] lg:mt-0">
+        <div className="mh-wheel-details relative z-20 order-3 mt-5 max-w-[520px] lg:absolute lg:max-w-[430px] lg:bottom-[7.5vh] lg:left-[3.2vw] lg:mt-0">
           <h3 key={current.id} className="mh-wheel-name font-display text-[clamp(30px,3.28vw,55px)] leading-none tracking-[-.055em] text-obsidian">
             {current.name}
           </h3>
           <p className="mt-3 text-[12px] font-semibold uppercase tracking-[.17em] text-ochre">{current.kind}</p>
-          <p className="mt-5 max-w-[420px] text-[15px] leading-[1.9] text-obsidian/65">{current.teaser}</p>
-          <button type="button" onClick={() => scrollTo(current.href)} className="group mt-5 inline-flex items-center gap-5 text-[12px] font-semibold uppercase tracking-[.17em]">
+          <p className="mt-3 max-w-[420px] text-[15px] leading-[1.75] text-obsidian/65 lg:mt-5 lg:leading-[1.9]">{current.teaser}</p>
+          <button type="button" onClick={() => scrollTo(current.href)} className="group mt-4 inline-flex items-center gap-5 text-[12px] lg:mt-5 font-semibold uppercase tracking-[.17em]">
             Explore {current.name} <span className="text-ochre transition-transform duration-300 group-hover:translate-x-1">→</span>
           </button>
         </div>
 
         {/* Mobile / tablet: wheel + object in a correctly sized flow layout */}
-        <div className="relative z-10 mt-8 lg:hidden">
-          <div className="relative mx-auto aspect-square w-full max-w-[490px]" style={{ perspective: "900px" }}>
+        <div className="relative z-10 order-2 mt-4 lg:hidden">
+          <div className="relative isolate mx-auto aspect-square w-full max-w-[360px] overflow-hidden sm:max-w-[430px]" style={{ perspective: "900px" }}>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[49%] -translate-y-1/2 select-none text-center font-display text-[clamp(35px,10vw,68px)] font-light leading-none tracking-[-.075em] text-transparent" style={{ WebkitTextStroke: "1px rgba(70,43,22,.14)" }}>{current.word}</span>
             <div className="absolute inset-[7%] transition-transform duration-700" style={{ transform: modeTransform }}>
               <div className="absolute inset-0 transition-transform duration-700" style={{ transform: `rotate(${rotation}deg)` }}>
                 <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
@@ -288,13 +289,13 @@ export function CollectionsWheel() {
                 })}
               </div>
             </div>
-            <div className="absolute bottom-[-9%] left-1/2 z-20 h-[68%] w-[74%] -translate-x-1/2">{!desktop && viewerNear && <CollectionModel model={current.model} label={current.name} />}</div>
+            <div className="absolute bottom-[0%] left-1/2 z-20 h-[72%] w-[78%] -translate-x-1/2">{!desktop && viewerNear && <CollectionModel model={current.model} label={current.name} />}</div>
           </div>
-          <div className="mt-12 flex items-center justify-center gap-6">
+        </div>
+        <div className="order-4 mt-7 flex items-center justify-center gap-6 lg:hidden" aria-label="Browse collections">
             <button onClick={()=>select(active-1)} type="button" aria-label="Previous collection" className="flex h-12 w-12 items-center justify-center rounded-full border border-ochre/60 text-lg">←</button>
             <span className="type-eyebrow">{String(active+1).padStart(2,"0")} / 05</span>
             <button onClick={()=>select(active+1)} type="button" aria-label="Next collection" className="flex h-12 w-12 items-center justify-center rounded-full border border-ochre/60 text-lg">→</button>
-          </div>
         </div>
 
         {/* Collection index on desktop */}

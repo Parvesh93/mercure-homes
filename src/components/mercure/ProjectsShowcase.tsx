@@ -284,17 +284,17 @@ export default function ProjectsShowcase() {
         </div>
 
         {/* Small screens & reduced-motion desktop: readable normal-flow version. */}
-        <div className="bg-[#FFF9F1] px-6 pb-20 pt-40 md:px-12 lg:hidden motion-reduce:lg:block">
+        <div className="bg-[#FFF9F1] px-6 pb-14 pt-24 md:px-12 md:pb-20 md:pt-40 lg:hidden motion-reduce:lg:block">
           <p className="text-[11px] uppercase tracking-[.22em] text-[#855B2B]">
             Mercure Homes / Selected Projects
           </p>
-          <h1 className="mt-6 font-display text-[clamp(40px,7.02vw,65px)] leading-[1.12] tracking-[-.055em]">
+          <h1 className="mt-4 font-display text-[clamp(32px,7.8vw,38px)] leading-[1.12] tracking-[-.055em] md:mt-6 md:text-[clamp(40px,7.02vw,65px)]">
             Designed to <span className="font-accent italic text-[#855B2B]">belong.</span>
           </h1>
-          <p className="mt-7 max-w-xl text-[15px] leading-[1.8] text-[#462B16]/75">
+          <p className="mt-4 max-w-xl text-[14px] leading-[1.65] text-[#462B16]/75 md:mt-7 md:text-[15px] md:leading-[1.8]">
             Explore residences, hospitality interiors and bespoke spaces, each shaped around its own story.
           </p>
-          <div className="mt-12 space-y-16">
+          <div className="mt-8 space-y-12 md:mt-12 md:space-y-16">
             {projects.map((project, index) => (
               <a key={project.slug} href={"/projects/" + project.slug} className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#EFE8D9]">

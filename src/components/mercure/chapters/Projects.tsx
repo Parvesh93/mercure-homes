@@ -158,7 +158,7 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
 
         {/* Content is confined to the upper part on desktop, leaving a
             dedicated bottom runway for the horizontal image gallery. */}
-        <div className="relative z-10 mx-auto flex min-h-[550px] max-w-[1680px] flex-col px-6 pb-9 pt-20 md:px-12 lg:h-full lg:min-h-0 lg:pb-0 lg:pt-[clamp(105px,13vh,165px)] lg:px-20">
+        <div className="relative z-10 mx-auto flex max-w-[1680px] flex-col px-6 pb-9 pt-14 md:min-h-[550px] md:px-12 md:pt-20 lg:h-full lg:min-h-0 lg:pb-0 lg:pt-[clamp(105px,13vh,165px)] lg:px-20">
           <div ref={copyRef} className="grid gap-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:gap-[clamp(24px,4vw,72px)]">
             <div className="min-w-0 max-w-[770px]">
               <p className="type-eyebrow">
@@ -167,7 +167,7 @@ function ProjectPanel({ p, index }: { p: Project; index: number }) {
               <p className="mt-5 font-display text-[clamp(1.15rem,1.8vw,1.7rem)] font-normal leading-snug tracking-[-0.02em] text-ochre">
                 {p.accent} {p.caps.charAt(0) + p.caps.slice(1).toLowerCase()}
               </p>
-              <h3 className="mt-3 max-w-[800px] font-display text-[clamp(2.8rem,5vw,5.5rem)] leading-[1.05] tracking-[-0.05em] text-white drop-shadow-[0_2px_15px_rgba(0,0,0,.65)]">
+              <h3 className="mt-3 max-w-[800px] font-display text-[clamp(2rem,8vw,2.8rem)] leading-[1.05] md:text-[clamp(2.8rem,5vw,5.5rem)] tracking-[-0.05em] text-white drop-shadow-[0_2px_15px_rgba(0,0,0,.65)]">
                 {p.name}
               </h3>
               <a href={"/projects/" + p.slug} className="relative z-30 mt-5 inline-flex w-fit items-center gap-3 border-b border-ochre/70 pb-2 text-xs uppercase tracking-[.16em] text-ivory hover:text-ochre">View project <span>↗</span></a>

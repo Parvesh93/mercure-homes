@@ -22,17 +22,17 @@ export function useEnquire() {
  return (subject="")=>{setEnquirySubject(subject);setEnquiryOpen(true);};
 }
 export function Section({title,kicker,children,id,className=""}:{title:string;kicker?:string;children:ReactNode;id?:string;className?:string}) {
- return <section id={id} className={"py-20 md:py-28 "+className}><div className={frame}>{kicker&&<p className={eyebrow}>{kicker}</p>}<h2 className={sectionTitle+" mt-5 mb-10"}>{title}</h2>{children}</div></section>;
+ return <section id={id} className={"py-12 md:py-28 "+className}><div className={frame}>{kicker&&<p className={eyebrow}>{kicker}</p>}<h2 className={sectionTitle+" mt-4 mb-6 md:mt-5 md:mb-10"}>{title}</h2>{children}</div></section>;
 }
 export function HeroBrief({eyebrowText,title,lead,image,alt,children,compact=false}:{eyebrowText:string;title:string;lead:string;image?:string;alt?:string;children?:ReactNode;compact?:boolean}) {
- return <section data-chapter data-theme="dark" className={"relative flex items-end overflow-hidden bg-obsidian text-ivory "+(compact?"min-h-[60svh]":"min-h-[83svh]")}>
+ return <section data-chapter data-theme="dark" className={"relative flex items-end overflow-hidden bg-obsidian text-ivory "+(compact?"min-h-[clamp(320px,46svh,410px)] md:min-h-[60svh]":"min-h-[clamp(350px,54svh,470px)] md:min-h-[83svh]")}>
   {image&&<img src={image} alt={alt??""} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />}
   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/50 to-obsidian/40" />
-  <div className={frame+" relative z-10 pb-14 pt-36 md:pb-20"}>
+  <div className={frame+" relative z-10 pb-9 pt-24 md:pb-20 md:pt-36"}>
    <p className={eyebrow}>{eyebrowText}</p>
-   <h1 className="mt-6 max-w-[1250px] font-display text-[clamp(38px,4.8vw,74px)] leading-[1.05] tracking-[-.05em]">{title}</h1>
-   <p className="mt-7 max-w-[790px] text-[15px] leading-[1.8] text-ivory/85 md:text-lg">{lead}</p>
-   {children&&<div className="mt-8">{children}</div>}
+   <h1 className="mt-4 max-w-[1250px] font-display text-[clamp(30px,7.8vw,38px)] leading-[1.1] tracking-[-.05em] md:mt-6 md:text-[clamp(38px,4.8vw,74px)] md:leading-[1.05]">{title}</h1>
+   <p className="mt-4 max-w-[790px] text-[14px] leading-[1.65] text-ivory/85 md:mt-7 md:text-lg md:leading-[1.8]">{lead}</p>
+   {children&&<div className="mt-5 md:mt-8">{children}</div>}
   </div>
  </section>;
 }

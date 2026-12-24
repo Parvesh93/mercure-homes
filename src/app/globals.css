@@ -104,3 +104,13 @@ p { overflow-wrap: break-word; }
 @media (prefers-reduced-motion: reduce) {
   .mercure-logo-marquee-track { animation: none; will-change: auto; }
 }
+
+/* Compact mobile entrance: keep the full message in flow at narrow/short sizes. */
+@media (max-width: 767px) {
+  #top .type-display { font-size: clamp(30px, 8vw, 40px); }
+  #top .type-body { font-size: 14px; line-height: 1.65; }
+}
+
+@media (max-width: 767px) {
+  .mh-testimonial-track::-webkit-scrollbar { display: none; }
+}

@@ -110,18 +110,18 @@ export default function ArtOfMaking() {
 
   return (
     <InnerLayout showEndBand={false}>
-      <section data-chapter data-theme="dark" data-header-theme="dark" className="relative flex min-h-[85svh] items-end overflow-hidden bg-obsidian text-ivory">
+      <section data-chapter data-theme="dark" data-header-theme="dark" className="relative flex min-h-[clamp(350px,54svh,470px)] items-end overflow-hidden bg-obsidian text-ivory md:min-h-[85svh]">
         <img src={SITE_IMAGES.grandPavilion[1]} alt="A completed Mercure Homes interior" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#17130F]/90 via-[#17130F]/50 to-[#17130F]/15" />
-        <div className={frame + " relative z-10 pb-16 pt-36 md:pb-24"}>
-          <div className="flex flex-wrap items-center gap-5">
+        <div className={frame + " relative z-10 pb-9 pt-24 md:pb-24 md:pt-36"}>
+          <div className="flex flex-wrap items-center gap-2 md:gap-5">
             <p className="text-[11px] font-semibold uppercase tracking-[.25em] text-ochre">Mercure Homes / Our Process</p>
             <span className="h-px w-12 bg-ochre/60" />
             <span className="text-xs tracking-[.12em] text-ivory/75">Concept 02 — Preview</span>
           </div>
-          <h1 className="mt-8 max-w-[1100px] font-display text-[clamp(56px,8.4vw,148px)] leading-[.94] tracking-[-.07em]">The Art<br />of <span className="font-accent italic text-[#D3B56F]">Making.</span></h1>
-          <p className="mt-9 max-w-xl text-[16px] leading-[1.85] text-ivory/80 md:text-lg">From the first conversation to the final detail, discover how a vision becomes a place to belong.</p>
-          <div className="mt-12 flex flex-wrap items-center gap-8">
+          <h1 className="mt-5 max-w-[1100px] font-display text-[clamp(42px,10vw,58px)] leading-[.98] tracking-[-.07em] md:mt-8 md:text-[clamp(56px,8.4vw,148px)] md:leading-[.94]">The Art<br />of <span className="font-accent italic text-[#D3B56F]">Making.</span></h1>
+          <p className="mt-4 max-w-xl text-[14px] leading-[1.65] text-ivory/80 md:mt-9 md:text-lg md:leading-[1.85]">From the first conversation to the final detail, discover how a vision becomes a place to belong.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-4 md:mt-12 md:gap-8">
             <a href="#making-journey" className="inline-flex items-center gap-4 border-b border-ochre pb-3 text-[11px] uppercase tracking-[.2em] text-ivory">Explore the journey <span className="text-ochre">↓</span></a>
             <Link href="/process" className="text-[11px] uppercase tracking-[.16em] text-ivory/70 underline decoration-ochre/60 underline-offset-8 hover:text-ivory">View original process ↗</Link>
           </div>

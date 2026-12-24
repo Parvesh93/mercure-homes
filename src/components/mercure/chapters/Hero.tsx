@@ -87,8 +87,8 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="top" ref={wrap} data-chapter data-theme="dark" className="relative min-h-[100svh] bg-obsidian">
-      <div className="relative h-[100svh] overflow-hidden">
+    <section id="top" ref={wrap} data-chapter data-theme="dark" className="relative bg-obsidian md:min-h-[100svh]">
+      <div className="relative flex min-h-[clamp(420px,68svh,560px)] flex-col justify-end overflow-hidden md:block md:h-[100svh] md:min-h-0">
         <div ref={film} className="absolute inset-0 will-change-transform">
           {/* Physically trimmed web-ready clip begins at 00:04 of the original.
               No seek, poster image, or hold before playback. */}
@@ -124,9 +124,9 @@ export function Hero() {
 
         <div ref={shade} className="pointer-events-none absolute inset-0 bg-obsidian opacity-0" />
 
-        <div ref={copy} className="relative flex h-full flex-col justify-end px-6 pb-[max(80px,12svh)] pt-24 md:px-12 lg:px-20 lg:pb-[14vh]">
+        <div ref={copy} className="relative flex w-full flex-col justify-end px-6 pb-9 pt-24 md:h-full md:px-12 md:pb-[max(80px,12svh)] lg:px-20 lg:pb-[14vh]">
           <motion.p
-            className="type-eyebrow mb-3 sm:mb-6"
+            className="type-eyebrow mb-3 md:mb-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: introDone ? 1 : 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
@@ -139,7 +139,7 @@ export function Hero() {
           </div>
           <h1 className="sr-only">Luxury interior design and custom furniture in Bangalore</h1>
           <motion.div
-            className="mt-5 flex flex-col items-start gap-6 sm:mt-8"
+            className="mt-4 flex flex-col items-start gap-4 md:mt-8 md:gap-6"
             initial={{ opacity: 0, y: 20 }}
             animate={introDone ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, ease: EASE.settle, delay: 0.6 }}
