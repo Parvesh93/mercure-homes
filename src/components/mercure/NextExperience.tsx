@@ -21,9 +21,10 @@ import { CASE_STUDIES } from "./clientBriefData";
 import { AboutPage, InnerLayout } from "./InnerPages";
 import CollectionsArchive from "./CollectionsArchive";
 import ProjectsShowcase from "./ProjectsShowcase";
+import ArtOfMaking from "./ArtOfMaking";
 import { ProjectDetailPage, ProcessPage, TeamPage, SDPGroupPage, ContactPage } from "./InnerStories";
 
-type Page = "home" | "about" | "collections" | "projects" | "project" | "process" | "team" | "sdp-group" | "contact" | "experience-centre" | "modular" | "turnkey";
+type Page = "home" | "about" | "collections" | "projects" | "project" | "process" | "process-art-of-making" | "team" | "sdp-group" | "contact" | "experience-centre" | "modular" | "turnkey";
 export default function NextExperience({ page = "home", slug }: { page?: Page; slug?: string }) {
   return (
     <SmoothScroll>
@@ -40,6 +41,7 @@ export default function NextExperience({ page = "home", slug }: { page?: Page; s
         : page === "projects" ? <InnerLayout><ProjectsShowcase /></InnerLayout>
         : page === "project" ? (slug && CASE_STUDIES[slug] ? <CaseStudyBrief slug={slug} /> : <ProjectDetailPage slug={slug ?? ""} />)
         : page === "process" ? <ProcessPage />
+        : page === "process-art-of-making" ? <ArtOfMaking />
         : page === "team" ? <TeamPage />
         : page === "sdp-group" ? <SDPGroupPage />
         : page === "modular" ? <ModularPage />
