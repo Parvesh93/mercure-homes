@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Logo } from "./Logo";
-import { CHAPTERS, CONTACT, PAGES } from "./data";
+import { CONTACT, PAGES } from "./data";
 import { EASE, useSite } from "./motion";
 import { cn } from "@/lib/utils";
 
@@ -164,31 +164,6 @@ function MenuOverlay({ open, onGo }: { open: boolean; onGo: (href: string) => vo
                 ))}
               </ul>
 
-              <div className="mt-9 grid gap-8 sm:grid-cols-2">
-                <div>
-                  <p className="type-eyebrow mb-4">On this page</p>
-                  <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
-                    {CHAPTERS.map((c) => (
-                      <li key={c.id}>
-                        <a
-                          href={`#${c.id}`}
-                          onClick={(e) => (e.preventDefault(), onGo(`#${c.id}`))}
-                          className="link-underline type-small text-ivory/70 hover:text-ivory"
-                        >
-                          {c.num} {c.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="space-y-2 type-small text-ivory/70">
-                  <p className="type-eyebrow mb-4">Visit by appointment</p>
-                  <a href={CONTACT.phoneHref} className="block hover:text-ivory">{CONTACT.phone}</a>
-                  <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="block hover:text-ivory">WhatsApp</a>
-                  <a href={CONTACT.instagram} target="_blank" rel="noreferrer" className="block hover:text-ivory">Instagram</a>
-                  <p className="max-w-xs pt-2 font-normal leading-relaxed">{CONTACT.address}</p>
-                </div>
-              </div>
             </div>
             <div className="relative hidden lg:col-span-5 lg:block">
               <div className="sticky top-28 aspect-[4/5] w-full overflow-hidden">
